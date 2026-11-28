@@ -1,35 +1,44 @@
-# GYM EVOLUTION — Pendientes reales
+# GYM EVOLUTION — Lista maestra de pendientes reales
 
 Última actualización: 28/11/2026
 
-Esta lista evita repetir comprobaciones ya realizadas. Solo se marcará una tarea como completada cuando exista confirmación verificable.
+Esta lista se contrasta con el historial de conversación y las pruebas confirmadas. No se repiten pruebas ya realizadas. Una función implementada no se considera validada en un flujo real si solo se probó con datos ficticios.
 
-## 1. Copia de seguridad y restauración en modo de pruebas
-- [x] Generar una copia JSON desde Progreso y confirmar que el archivo se descarga correctamente.
-- [x] Comprobar el contenido básico del JSON sin compartir datos privados.
-- [x] Restaurar esa copia únicamente con el modo de pruebas activo.
-- [x] Salir del modo de pruebas y comprobar que el peso real permanece y que no aparecen sesiones ni ejercicios ficticios.
+## Completado: no repetir
 
-## 2. Recuperación de cuenta en otro dispositivo
-- [ ] Probar el acceso/recuperación desde otro dispositivo o una sesión privada, sin cerrar la sesión principal.
-- [ ] Confirmar que la cuenta puede recuperar sus datos desde Supabase.
+- [x] Cambio real de contraseña desde una sesión autenticada y nuevo inicio de sesión con la contraseña nueva. La app confirmó «Contraseña actualizada» y después la cuenta volvió a sincronizar.
+- [x] Exportación de copia de seguridad JSON: descarga realizada y contenido revisado.
+- [x] Restauración de esa copia en modo de pruebas: mensaje de restauración correcta y recuperación de sesiones y registros ficticios.
+- [x] Aislamiento: al salir del modo de pruebas se conservaron los datos reales; peso 49,9 kg (26/11/2026), objetivo 70 kg y cuenta sincronizada, sin sesiones ni ejercicios ficticios.
+- [x] Entrenamiento completo en modo de pruebas: varios ejercicios, finalización, guardado e historial.
+- [x] Temporizador y registro de ejercicios durante la sesión.
+- [x] Selector RIR 0–5+, consejos y persistencia de registros.
+- [x] Misión diaria y persistencia.
+- [x] Modo Supervivencia, retos y contador.
+- [x] Revisión visual de textos y botones en ES, EN, FR, DE, IT y PT, según confirmación del usuario.
+- [x] Sistema de actualización manual: el mecanismo «Actualizar ahora» ya se había probado en una publicación anterior y se conservaron cuenta y peso.
+- [x] Publicación V7.4 completada (Actions #255 correcto); la app muestra V7.4 arriba y abajo y mantiene esa versión tras cerrar y volver a abrir.
+- [x] El aviso «Más tarde» se ocultó al pulsarlo en la comprobación de V7.4.
 
-## 3. Cambio real de contraseña
-- [ ] Realizar un cambio real de contraseña desde una sesión autenticada.
-- [ ] Verificar el acceso con la nueva contraseña. No compartir la contraseña en el chat.
+## Pendiente real / por validar
 
-## 4. Actualización manual en una versión posterior
-- [ ] Cuando haya una actualización real posterior disponible, comprobar «Más tarde».
-- [ ] Después, pulsar «Actualizar ahora» y confirmar que instala la nueva versión sin perder sesión ni datos.
+1. [ ] Recuperación de cuenta en otro dispositivo o sesión privada y recuperación de los datos desde Supabase. No se ha hecho porque no se dispone de otro dispositivo para la prueba.
+2. [ ] Primer flujo completo de entrenamiento con datos reales: registrar, finalizar y comprobar la sesión real en Progreso. No repetir la sesión ficticia ya validada.
+3. [ ] Verificar que esa sesión real se sincroniza con Supabase y vuelve a estar disponible tras volver a entrar. La integración y la cuenta activa ya están implementadas; falta validar el flujo con un registro real.
+4. [ ] Revisar el alcance de EVO AI conectado a una IA remota frente a las funciones locales ya probadas. No repetir las pruebas locales de órdenes, consejos, progresión, cansancio, alimentación ni voz.
+5. [ ] Validación en iPhone/Safari y, si procede, instalación como PWA en iOS.
+6. [ ] Cierre del modelo de negocio gratuito y de pago: límites, funciones incluidas y comprobación técnica del acceso de cada modalidad.
 
-## No repetir
-- Misión diaria y persistencia.
-- Modo Supervivencia y contador.
-- Sesión completa con varios ejercicios, guardado e historial.
-- Selector RIR, recomendaciones y persistencia.
-- Temporizador y registro de ejercicios.
-- Revisión visual de los seis idiomas.
-- Actualización manual anterior: se pulsó «Actualizar ahora» y se conservó la cuenta y el peso registrado.
-- Exportación JSON, inspección, restauración en modo de pruebas y comprobación de aislamiento real (28/11/2026).
+## Prueba de actualización V7.4: resultado con matiz
 
-Estas pruebas constan como realizadas en el historial del proyecto. Si se detecta un fallo nuevo, se abrirá una incidencia concreta en lugar de repetir toda la batería.
+- El aviso apareció y «Más tarde» lo ocultó.
+- Después la aplicación mostró V7.4 arriba y abajo, y siguió mostrando V7.4 tras cerrar y reabrir.
+- No se anotó qué versión se mostraba antes de pulsar «Más tarde»; por tanto, no se puede afirmar que esa pulsación aplazara la instalación. Tampoco se debe hacer otra publicación solo para repetir esta prueba.
+- La función «Actualizar ahora» ya se había probado en una publicación anterior; no volver a probarla sin un fallo concreto.
+
+## Reglas para no repetir ni poner en riesgo los datos
+
+- No borrar registros, restablecer datos reales, borrar caché ni desinstalar la PWA para estas comprobaciones.
+- No restaurar copias de prueba sobre datos reales.
+- No pedir ni guardar contraseñas, tokens o claves privadas.
+- Cuando se complete una tarea pendiente, actualizar esta lista y el registro de pruebas.
