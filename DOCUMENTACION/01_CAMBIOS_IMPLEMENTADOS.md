@@ -59,3 +59,13 @@ Este documento recoge las funciones implementadas y las comprobaciones registrad
 - La app consulta el plan autenticado y Perfil muestra «CREADOR · PREMIUM VITALICIO», comprobado por el usuario en el móvil.
 - Esto acredita la lectura y presentación del beneficio, no un panel administrativo ni el funcionamiento completo de todas las funciones Premium.
 - Pagos, pruebas gratuitas y controles de acceso a módulos Premium siguen desactivados o pendientes de implementación.
+
+
+## Aislamiento local por cuenta — primera fase (29/11/2026)
+- Se introdujeron espacios separados: ge_v5_user_<uid>, ge_v5_guest y el espacio de pruebas existente ge_test_v1.
+- El arranque normal espera a resolver la sesión antes de mostrar los datos personales.
+- Al cambiar de cuenta o cerrar sesión se carga el espacio correspondiente, evitando mantener visible el conjunto de la cuenta anterior.
+- La migración desde ge_v5 exige coincidencia exacta del UID con ge_cloud_sync_user; la clave antigua se conserva sin borrarla.
+- Se mantiene activeSession en almacenamiento local de la cuenta.
+- Service Worker actualizado a gym-evolution-v100.
+- Estado: implementado en código, pendiente de pruebas funcionales en navegador/móvil y con dos identidades de prueba. No declarar validado todavía.
