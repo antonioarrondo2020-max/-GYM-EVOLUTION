@@ -72,3 +72,13 @@ ES, EN, FR, DE, IT y PT.
 - Documento interno de auditoría: `DOCUMENTACION/08_AUDITORIA_PRIVACIDAD_Y_SUPRESION.md`.
 - La eliminación de cuenta no está implementada. No borrar `localStorage` al cerrar sesión ni exponer `service_role`.
 - La revisión de retención/proveedores y la revisión legal especializada siguen pendientes.
+
+
+## Almacenamiento local por identidad — 29/11/2026
+- Datos autenticados: ge_v5_user_<uid>.
+- Datos de invitado: ge_v5_guest.
+- Modo de pruebas: ge_test_v1 y ge_test_mode.
+- Clave heredada ge_v5: se conserva como origen/backup; migración automática solo cuando el marcador ge_cloud_sync_user coincide con el UID autenticado. No se elimina automáticamente.
+- La carga inicial normal espera a resolver la sesión Supabase antes de presentar datos personales.
+- Service Worker actual: gym-evolution-v100.
+- Estado: primera fase implementada; validación en dispositivos y prueba con dos cuentas pendientes. Los datos invitados no se asignan automáticamente a una cuenta al registrarse/iniciar sesión.
