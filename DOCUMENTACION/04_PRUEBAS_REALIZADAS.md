@@ -1,6 +1,6 @@
 # GYM EVOLUTION — Registro de pruebas
 
-Última actualización: 28/11/2026
+Última actualización: 29/11/2026
 
 ## Pruebas funcionales registradas como correctas
 
@@ -20,7 +20,7 @@
 | Cuenta y nube | Tras el nuevo inicio, Perfil mostró «Sincronización activa» para la cuenta | Correcto |
 | Recuperación remota en incógnito | En ventana privada del mismo móvil, inicio de sesión, detección de copia en Supabase, descarga de backup local previo, restauración y verificación de peso 49,9 kg y objetivo 70 kg | Correcto; almacenamiento independiente del navegador normal. No prueba aún otro teléfono físico |
 | Actualización anterior | Se pulsó «Actualizar ahora» en una publicación anterior; se conservaron cuenta y peso | Correcto |
-| Publicación V7.4 | GitHub Actions #255 completado con éxito; archivos de versión y caché verificados | Correcto |
+| Publicación V7.4 | GitHub Actions #255 completado con éxito; archivos de versión y caché verificados | Correcto como hito histórico |
 | Aviso V7.4 | «Más tarde» ocultó el aviso | Correcto: aviso ocultado |
 | Versión instalada | La app mostró V7.4 arriba y abajo y siguió mostrándola tras cerrar y reabrir | Correcto |
 | Prueba específica «Más tarde» | No se anotó la versión visible justo antes de pulsar el botón; no puede demostrarse si aplazó la instalación o si V7.4 ya estaba instalada | Resultado no concluyente |
@@ -103,3 +103,20 @@ La auditoría de código es estática; no equivale a una prueba en un dispositiv
 | Safari real en iPhone / Añadir a pantalla de inicio | No probado: el usuario no dispone de iPhone. Sigue pendiente; no se certifica compatibilidad física |
 
 La revisión estática no sustituye las pruebas de instalación, apertura standalone, almacenamiento, voz y sincronización en Safari de iOS.
+
+
+## Validación de planes — 28/11/2026
+
+| Comprobación | Resultado |
+|---|---|
+| Entitlement del creador en Supabase | Correcto: `plan=premium`, `status=active`, `source=admin`, `current_period_ends_at=NULL` |
+| Rol del creador | Correcto: `role=admin`; este dato no acredita un panel administrativo ni permisos de administración adicionales |
+| Consulta autenticada del plan desde la app | Integrada y publicada según la versión verificada |
+| Presentación en Perfil | El usuario confirmó que aparece «CREADOR · PREMIUM VITALICIO» y el mensaje de beneficio activo |
+| Pagos y prueba gratuita | No activados |
+| Funciones Premium diferenciadas y control de acceso | Pendientes de implementación y validación; no asumir que están habilitadas |
+
+## Estado de versión documental — 29/11/2026
+- Versión visible: V7.5.
+- Caché Service Worker vigente según `sw.js` revisado: `gym-evolution-v99`.
+- Las referencias a V7.4/v97 describen pruebas y publicaciones anteriores.
