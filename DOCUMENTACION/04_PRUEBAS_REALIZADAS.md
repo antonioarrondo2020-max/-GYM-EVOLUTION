@@ -7,7 +7,7 @@
 | Área | Comprobación | Resultado |
 |---|---|---|
 | Modo de pruebas | Activar, usar datos ficticios y salir sin mezclar datos reales | Correcto |
-| Datos reales | Conservación de peso y objetivo reales al trabajar en pruebas | Correcto en pruebas anteriores; pendiente de verificación específica tras restauración |
+| Datos reales | Tras restaurar el JSON de prueba y salir del modo de pruebas, el peso real 49,9 kg (26/11/2026) seguía presente y no aparecían sesiones ni ejercicios ficticios | Correcto |
 | Temporizador | Iniciar sesión, avance del cronómetro y registrar ejercicios | Correcto |
 | Misión diaria | Marcar tarea, navegar y reabrir conservando el estado | Correcto |
 | Supervivencia | Generar retos, navegar, marcar reto y actualizar contador | Correcto |
@@ -19,6 +19,7 @@
 | Actualización | Instalación manual anterior conservó cuenta y peso | Correcto |
 | Exportación JSON | Archivo descargado desde Progreso y contenido básico revisado | Correcto |
 | Restauración JSON | Mensaje «Copia restaurada correctamente»; modo de pruebas siguió activo y reaparecieron 2 sesiones y 5 registros ficticios | Correcto |
+| Aislamiento tras restauración | Al volver al modo normal se conservó el peso real y no se mezclaron los registros ficticios | Correcto |
 
 ## Ejemplo de sesión RIR comprobada
 - Press de pecho: 30 kg, 12/12 repeticiones, RIR 3; consejo de esfuerzo adecuado.
@@ -26,7 +27,6 @@
 - Remo: 40 kg, 12/12 repeticiones, RIR 5+; recomendación de probar un incremento mínimo.
 
 ## Pendiente de ejecución
-- Verificar que los datos reales siguen intactos después de la restauración de la copia de prueba.
 - Recuperación de cuenta desde otro dispositivo.
 - Cambio real de contraseña y verificación del acceso.
 - Prueba de «Más tarde» y «Actualizar ahora» cuando exista una versión posterior.
