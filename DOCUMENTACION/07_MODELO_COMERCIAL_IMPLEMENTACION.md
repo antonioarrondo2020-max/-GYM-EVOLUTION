@@ -1,7 +1,7 @@
 # GYM EVOLUTION — Especificación técnica Gratis/Premium
 
 Fecha: 28/11/2026  
-Estado: matriz aprobada e interfaz informativa V7.5 publicada; permisos de servidor, RLS, prueba y pagos todavía pendientes.
+Estado: matriz aprobada e interfaz informativa V7.5; tablas user_entitlements y user_roles aplicadas en Supabase el 28/11/2026; asignación del creador verificada como ADMIN + Premium activo sin caducidad. La app consulta estos estados y muestra el plan en Perfil (cambio pendiente de publicación y validación móvil). Pagos y pruebas siguen desactivados.
 
 ## Decisiones de producto vigentes
 - Gratis: perfil y objetivos básicos; rutinas y registro de entrenamientos; historial básico y seguimiento de peso; retos básicos; guía general de alimentación y calculadora básica/orientativa de calorías.
@@ -74,3 +74,12 @@ El usuario aprobó la distribución recomendada Gratis/Premium. La modalidad Gra
 - La asignación se hará en Supabase mediante `SUPABASE/002_owner_lifetime_premium.sql`, después de aplicar `001_user_entitlements.sql`.
 - El script requiere el UUID exacto de `auth.users`, comprueba que existe y aborta si sigue el marcador de sustitución. No confía en el navegador ni expone credenciales.
 - No está ejecutado todavía. La interfaz V7.5 aún no consulta el entitlement para mostrar el estado real; la asignación de base de datos y su integración visual quedan pendientes de validación.
+
+
+## 28/11/2026 — Activación del beneficio del creador
+- El propietario ejecutó manualmente las migraciones SUPABASE/001_user_entitlements.sql y SUPABASE/002_owner_lifetime_premium.sql en SQL Editor.
+- Consulta de verificación devolvió una fila para la cuenta creadora: role=admin, plan=premium, status=active, source=admin, current_period_ends_at=NULL.
+- El beneficio es Premium vitalicio, sin cuota mensual y sin consumir la prueba gratuita.
+- El frontend consulta user_roles y user_entitlements usando la sesión autenticada y RLS; si no puede verificar el plan, muestra estado no verificado y no presume Premium.
+- Esta lectura actualiza la tarjeta de Perfil, pero no concede aún capacidades administrativas de producto ni activa pagos, checkout o pruebas.
+- Pendiente: publicación y comprobación en el móvil; después, validar un usuario Gratis independiente para asegurar la presentación por defecto.
