@@ -1,55 +1,114 @@
-# GYM EVOLUTION — Cambios implementados
+# GYM EVOLUTION — Lista maestra de pendientes reales
 
-Última actualización: 28/11/2026
+Última actualización: 29/11/2026
 
-Este documento recoge las funciones implementadas y las comprobaciones registradas. No sustituye a una prueba nueva cuando se modifica el código.
+Esta lista se contrasta con el historial de conversación y las pruebas confirmadas. No se repiten pruebas ya realizadas. Una función implementada no se considera validada en un flujo real si solo se probó con datos ficticios.
 
-## Datos, cuenta y sincronización
-- Persistencia local de la aplicación.
-- Integración con Supabase para guardar y recuperar los datos de la cuenta autenticada.
-- Copia en la nube en `public.user_app_data`, con RLS habilitado.
-- Guardado en nube con lectura posterior para verificar la escritura.
-- Antes de recuperar datos remotos, se genera una copia local preventiva.
-- El respaldo excluye la sesión activa.
-- El correo de la cuenta aparece en Perfil cuando la sincronización está activa.
-- Cambio de contraseña con sesión iniciada mediante Supabase Auth; el formulario valida un mínimo de 8 caracteres.
+## Completado: no repetir
 
-## Modo de pruebas
-- Datos ficticios separados de los datos reales mediante almacenamiento propio.
-- Activación y salida del modo de pruebas.
-- Restablecimiento de los datos ficticios sin borrar los datos reales.
-- Al salir del modo de pruebas se recuperan los datos reales locales.
-- Las operaciones de guardado y exportación respetan el aislamiento del modo de pruebas.
+- [x] Cambio real de contraseña desde una sesión autenticada y nuevo inicio de sesión con la contraseña nueva. La app confirmó «Contraseña actualizada» y después la cuenta volvió a sincronizar.
+- [x] Exportación de copia de seguridad JSON: descarga realizada y contenido revisado.
+- [x] Restauración de esa copia en modo de pruebas: mensaje de restauración correcta y recuperación de sesiones y registros ficticios.
+- [x] Aislamiento: al salir del modo de pruebas se conservaron los datos reales; peso 49,9 kg (26/11/2026), objetivo 70 kg y cuenta sincronizada, sin sesiones ni ejercicios ficticios.
+- [x] Entrenamiento completo en modo de pruebas: varios ejercicios, finalización, guardado e historial.
+- [x] Temporizador y registro de ejercicios durante la sesión.
+- [x] Selector RIR 0–5+, consejos y persistencia de registros.
+- [x] Misión diaria y persistencia.
+- [x] Modo Supervivencia, retos y contador.
+- [x] Revisión visual de textos y botones en ES, EN, FR, DE, IT y PT, según confirmación del usuario.
+- [x] Sistema de actualización manual: el mecanismo «Actualizar ahora» ya se había probado en una publicación anterior y se conservaron cuenta y peso.
+- [x] Publicación V7.5 verificada mediante GitHub Actions #46178485333; la versión visible V7.5 y caché v98 quedaron publicadas. Posteriormente se publicó la integración de lectura de planes con caché v99.
+- [x] El aviso «Más tarde» se ocultó al pulsarlo. No se ha demostrado que aplazara la instalación; véase el apartado de resultado con matiz.
 
-## Entrenamiento y progreso
-- Temporizador de sesión y registro de ejercicios durante el entrenamiento.
-- Guardado de sesiones completas y consulta posterior en Progreso.
-- Eliminación individual de sesiones con confirmación.
-- Registro de carga, repeticiones y RIR.
-- Recomendaciones de carga según el RIR y la fase de entrenamiento.
-- Misión diaria persistente.
-- Modo Supervivencia con retos y contador de cumplimiento.
+## Pendiente real / por validar
 
-## Actualización de la aplicación
-- Service Worker con aviso de nueva versión.
-- El usuario elige «Actualizar ahora» o «Más tarde».
-- «Más tarde» oculta el aviso y no activa la actualización.
-- La nueva versión se activa tras la acción expresa de «Actualizar ahora».
-- La recarga tras el cambio de controlador se controla para evitar bucles.
+1. [ ] Primer flujo completo de entrenamiento con datos reales: registrar, finalizar y comprobar la sesión real en Progreso. No repetir la sesión ficticia ya validada.
+2. [ ] Verificar que esa sesión real se sincroniza con Supabase y vuelve a estar disponible tras volver a entrar. La integración y la cuenta activa ya están implementadas; falta validar el flujo con un registro real.
+3. [x] Auditoría del alcance actual de EVO AI: el código publicado confirma que las órdenes son respuestas locales programadas y que la voz usa las voces del dispositivo. No hay integración con un motor de IA remoto. Esta situación coincide con la decisión previa: presupuesto de IA 0 €/mes y no contratar servicios de pago sin autorización. La integración remota y la personalización avanzada quedan aplazadas a una fase futura; no repetir las pruebas locales ya realizadas.
+4. [ ] Validación real en iPhone/Safari y prueba de instalación como PWA mediante «Añadir a pantalla de inicio». La revisión del código confirma una base PWA (manifest, display standalone, icono Apple touch, metadatos iOS y Service Worker), pero no sustituye una prueba en un iPhone físico.
+5. [x] Entitlements y rol de creador aplicados manualmente en Supabase el 28/11/2026. La consulta devolvió `role=admin`, `plan=premium`, `status=active`, `source=admin` y `current_period_ends_at=NULL`. RLS permite al usuario leer solo su propio rol/plan y el cliente no puede modificarlos. [x] La app consulta `user_roles` y `user_entitlements`; el usuario confirmó en el móvil que Perfil muestra «CREADOR · PREMIUM VITALICIO». Este rol no equivale a un panel ni concede capacidades administrativas adicionales. No hay pagos ni prueba gratuita activa; los módulos Premium diferenciados y sus controles de acceso siguen pendientes. La matriz aprobada está en `DOCUMENTACION/07_MODELO_COMERCIAL_IMPLEMENTACION.md`.
+6. [ ] Elegir proveedor de pagos y definir checkout, webhooks, prueba de 7 días, renovación y cancelación; solo después de autorizarlo y validar registro, datos y permisos. No hay proveedor elegido ni cobros activos.
+7. [ ] Diseñar e implementar estadísticas avanzadas y retos/recompensas Premium; hoy no existen como módulos diferenciados.
+8. [ ] Mantener pendiente la prueba física Safari/PWA en iPhone: el usuario no dispone de ese dispositivo.
 
-## Idiomas
-- La aplicación contempla español, inglés, francés, alemán, italiano y portugués.
-- La revisión visual de botones y textos en los seis idiomas se da por realizada según las comprobaciones comunicadas por el usuario.
+## Prueba de actualización V7.4: resultado con matiz
 
-## Separación de datos
-- Datos reales: `ge_v5`.
-- Datos de prueba: `ge_test_v1`.
-- Indicador del modo de prueba: `ge_test_mode`.
-- El respaldo de datos no debe contener contraseñas ni claves privadas.
+- El aviso apareció y «Más tarde» lo ocultó.
+- Después la aplicación mostró V7.4 arriba y abajo, y siguió mostrando V7.4 tras cerrar y reabrir.
+- No se anotó qué versión se mostraba antes de pulsar «Más tarde»; por tanto, no se puede afirmar que esa pulsación aplazara la instalación. Tampoco se debe hacer otra publicación solo para repetir esta prueba.
+- La función «Actualizar ahora» ya se había probado en una publicación anterior; no volver a probarla sin un fallo concreto.
+
+## Reglas para no repetir ni poner en riesgo los datos
+
+- No borrar registros, restablecer datos reales, borrar caché ni desinstalar la PWA para estas comprobaciones.
+- No restaurar copias de prueba sobre datos reales.
+- No pedir ni guardar contraseñas, tokens o claves privadas.
+- Cuando se complete una tarea pendiente, actualizar esta lista y el registro de pruebas.
 
 
-## Sincronización con Supabase
-- Se corrigió la gestión de cambios que llegan mientras ya hay una subida en curso: quedan marcados como pendientes y, tras una subida correcta, se programa otro envío.
-- Se conserva el estado final de sincronización para que un error no quede oculto por el mensaje genérico de sesión activa.
-- Publicado con Service Worker `gym-evolution-v97`.
-- La corrección de código no sustituye la prueba real de extremo a extremo, que sigue pendiente.
+## Recuperación remota comprobada el 28/11/2026
+- En una ventana de incógnito del mismo móvil se inició sesión con la cuenta existente.
+- La app detectó «Hay datos en la nube» y ofreció las opciones de guardar local o recuperar desde la nube.
+- Al elegir recuperar, se descargó primero una copia local de seguridad; después terminó la restauración y la app mostró el estado de copia guardada/sincronización activa.
+- Se comprobaron los datos recuperados: peso 49,9 kg (26/11/2026) y objetivo 70 kg.
+- Resultado: recuperación remota confirmada en almacenamiento privado independiente del navegador normal. No equivale todavía a una prueba en otro dispositivo físico.
+
+## Sincronización: corrección publicada el 28/11/2026
+- La gestión de cambios durante una subida y la conservación del mensaje de error se han corregido en el código y publicado mediante GitHub Actions #46171949300 (resultado success).
+- La caché de esa publicación inicial fue `gym-evolution-v97`; posteriormente la app avanzó a `gym-evolution-v99` (versión visible V7.5).
+- Sigue pendiente comprobar con datos reales que un cambio llega a Supabase y permanece disponible al recuperar la cuenta. No se considera completada por la revisión del código ni por la publicación.
+
+
+## Resultado de auditoría — 28/11/2026
+
+- EVO AI: alcance actual local confirmado. La conexión remota no está implementada y permanece aplazada deliberadamente con presupuesto de IA 0 €/mes.
+- iOS/PWA: los archivos incluyen configuración básica compatible con instalación PWA en iOS, pero falta la prueba funcional en Safari de un iPhone físico.
+- Modelo comercial: decisiones de producto y precio ya estaban acordadas; falta implementar y probar técnicamente suscripciones y permisos. No hay que volver a decidir desde cero el precio ni las funciones acordadas.
+
+
+### Límite de validación iOS
+El usuario no dispone de un iPhone. Se completa la auditoría estática de los archivos, pero queda pendiente la prueba física en Safari y la instalación/apertura standalone. No comprar ni solicitar un dispositivo para esta comprobación.
+
+
+## Avance de implementación Gratis/Premium — 28/11/2026
+- Se inspeccionaron las secciones actuales del frontend y se creó `DOCUMENTACION/07_MODELO_COMERCIAL_IMPLEMENTACION.md` con inventario, matriz de funciones, arquitectura segura, fases y decisiones pendientes.
+- No se modificó `index.html`, `sw.js`, autenticación, datos de usuario ni configuración de Supabase. No se activaron pagos.
+- El usuario aprobó la distribución concreta de nutrición Gratis/Premium: guía general y calculadora básica/orientativa Gratis; personalización de objetivos/macros, menú con cantidades, sustituciones y lista de compra Premium. Se mantiene la app sin restricciones hasta implementar y probar permisos de servidor y RLS.
+
+
+## Aprobación de matriz Gratis/Premium — 28/11/2026
+- [x] Distribución funcional aprobada: Gratis conserva guía general y calculadora básica/orientativa; Premium incorpora nutrición personalizada (objetivos/macros, menú con cantidades, sustituciones y lista de compra), además de estadísticas avanzadas, retos especiales y EVO AI personalizado cuando exista IA real.
+- [ ] Pendiente técnico: diseñar/revisar SQL y RLS, establecer Gratis por defecto y validar el entitlement en la app y en los servicios de servidor. Sin cobros ni bloqueos hasta superar esas pruebas.
+
+
+## Interfaz Gratis/Premium — 28/11/2026
+- [x] Tarjeta informativa de planes añadida al Perfil: Gratis permanente, Premium 4,99 €/mes, prueba voluntaria de 7 días y estado bloqueado temporalmente.
+- [x] Aviso explícito de que no hay cobros ni activación automática de la prueba.
+- [x] Traducciones añadidas para ES, EN, FR, DE, IT y PT.
+- [ ] Pendiente: aplicar y validar la migración SQL/RLS en Supabase y conectar el entitlement de servidor. La tarjeta visual no se considera seguridad ni restringe herramientas actuales.
+- [ ] Pendiente: implementar inicio voluntario y expiración segura de la prueba mediante servicio de servidor; elegir pasarela solo con autorización expresa.
+
+
+## Beneficio del creador — estado final verificado el 28/11/2026
+- [x] La cuenta creadora tiene rol `admin` y Premium vitalicio: `plan=premium`, `status=active`, `source=admin`, `current_period_ends_at=NULL`.
+- [x] La app consulta el entitlement con la sesión autenticada y Perfil muestra «CREADOR · PREMIUM VITALICIO», confirmado por el usuario.
+- El rol `admin` registrado no implica que exista un panel administrativo ni que estén habilitadas capacidades administrativas adicionales.
+- Pagos, prueba gratuita y bloqueo de módulos Premium siguen desactivados/no implementados.
+
+
+## Auditoría de privacidad y eliminación de cuentas — 29/11/2026
+
+- [x] Inventario de tablas públicas: `user_app_data`, `user_entitlements`, `user_roles`.
+- [x] Relaciones a `auth.users` verificadas: las tres tablas de aplicación usan `ON DELETE CASCADE`.
+- [x] Funciones y trigger de creación revisados: `handle_new_user_entitlement`, `rls_auto_enable` y trigger AFTER INSERT en `auth.users`.
+- [x] Almacenamiento local inspeccionado: `ge_v5`, claves antiguas `ge_v4/ge_v3/ge_v2`, modo prueba `ge_test_v1` y metadatos de sincronización.
+- [ ] Diseñar e implementar aislamiento local por cuenta, con migración segura de los datos existentes y sin sobrescribir conflictos.
+- [ ] Crear y desplegar una Supabase Edge Function segura para eliminar únicamente la cuenta autenticada; secreto service_role solo en servidor.
+- [ ] Integrar solicitud, explicación, confirmación y resultado de eliminación en Perfil.
+- [ ] Limpiar datos locales y metadatos de esa cuenta solo después de confirmación remota; preservar otras cuentas y modo de pruebas.
+- [ ] Revisar retención de copias de seguridad, logs, Auth y proveedores (Supabase, GitHub Pages y jsDelivr).
+- [ ] Preparar documentación legal interna y obtener revisión de abogado especializado antes de publicar/monetizar.
+
+Documento técnico interno: `DOCUMENTACION/08_AUDITORIA_PRIVACIDAD_Y_SUPRESION.md`. No es una política legal ni debe publicarse como tal.
+
+**Regla de seguridad:** no borrar datos locales al cerrar sesión, no ejecutar borrados desde el navegador y no exponer `service_role`. La eliminación de cuenta sigue sin estar implementada.
