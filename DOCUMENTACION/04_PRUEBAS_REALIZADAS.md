@@ -7,31 +7,42 @@
 | Área | Comprobación | Resultado |
 |---|---|---|
 | Modo de pruebas | Activar, usar datos ficticios y salir sin mezclar datos reales | Correcto |
-| Datos reales | Tras restaurar el JSON de prueba y salir del modo de pruebas, se conservaron el peso real 49,9 kg (26/11/2026) y el objetivo de 70 kg; no aparecían sesiones ni ejercicios ficticios | Correcto |
-| Temporizador | Iniciar sesión, avance del cronómetro y registrar ejercicios | Correcto |
+| Datos reales | Tras restaurar el JSON de prueba y salir del modo de pruebas, se conservaron peso real 49,9 kg (26/11/2026) y objetivo 70 kg; no aparecían sesiones ni ejercicios ficticios | Correcto |
+| Temporizador | Iniciar sesión, avance del cronómetro y registrar ejercicios | Correcto en modo de pruebas |
 | Misión diaria | Marcar tarea, navegar y reabrir conservando el estado | Correcto |
 | Supervivencia | Generar retos, navegar, marcar reto y actualizar contador | Correcto |
-| Sesión completa | Guardar varios ejercicios y verlos en Progreso | Correcto |
+| Sesión completa | Guardar varios ejercicios y verlos en Progreso | Correcto en modo de pruebas |
 | Persistencia | Cerrar y reabrir la app y conservar la sesión ficticia | Correcto |
 | RIR | Selector 0–5+, guardado y consejos asociados | Correcto |
 | Historial de cargas | Mostrar carga, repeticiones, RIR y recomendación | Correcto |
 | Idiomas | Revisión visual de ES, EN, FR, DE, IT y PT | Realizada según confirmación del usuario |
-| Actualización | Instalación manual anterior conservó cuenta y peso | Correcto |
+| Contraseña | Cambio real desde Perfil; la app confirmó «Contraseña actualizada»; cierre de sesión e inicio posterior con la contraseña nueva | Correcto |
+| Cuenta y nube | Tras el nuevo inicio, Perfil mostró «Sincronización activa» para la cuenta | Correcto |
+| Actualización anterior | Se pulsó «Actualizar ahora» en una publicación anterior; se conservaron cuenta y peso | Correcto |
+| Publicación V7.4 | GitHub Actions #255 completado con éxito; archivos de versión y caché verificados | Correcto |
+| Aviso V7.4 | «Más tarde» ocultó el aviso | Correcto: aviso ocultado |
+| Versión instalada | La app mostró V7.4 arriba y abajo y siguió mostrándola tras cerrar y reabrir | Correcto |
+| Prueba específica «Más tarde» | No se anotó la versión visible justo antes de pulsar el botón; no puede demostrarse si aplazó la instalación o si V7.4 ya estaba instalada | Resultado no concluyente |
 | Exportación JSON | Archivo descargado desde Progreso y contenido básico revisado | Correcto |
 | Restauración JSON | Mensaje «Copia restaurada correctamente»; modo de pruebas siguió activo y reaparecieron 2 sesiones y 5 registros ficticios | Correcto |
 | Aislamiento tras restauración | Al volver al modo normal se conservaron peso y objetivo reales y no se mezclaron los registros ficticios | Correcto |
 
-## Ejemplo de sesión RIR comprobada
+## Ejemplo de sesión RIR comprobada (modo de pruebas)
+
 - Press de pecho: 30 kg, 12/12 repeticiones, RIR 3; consejo de esfuerzo adecuado.
 - Jalón: 35 kg, 12/12 repeticiones, RIR 1; consejo de esfuerzo alto.
 - Remo: 40 kg, 12/12 repeticiones, RIR 5+; recomendación de probar un incremento mínimo.
 
 ## Pendiente de ejecución
-- Recuperación de cuenta desde otro dispositivo.
-- Cambio real de contraseña y verificación del acceso.
-- Prueba de «Más tarde» y «Actualizar ahora» cuando exista una versión posterior.
+
+- Recuperación de cuenta desde otro dispositivo o sesión privada y recuperación de los datos remotos.
+- Primer entrenamiento completo con datos reales y comprobación de su sincronización/recuperación desde Supabase.
+- Determinar y validar el alcance de EVO AI remoto; no repetir las funciones locales ya comprobadas.
+- Validación en iPhone/Safari/PWA iOS.
+- Revisión técnica de las modalidades gratuita y de pago.
 
 ## Seguridad durante las pruebas
+
 - No usar «Borrar registros» ni restablecer datos reales.
 - No probar restauraciones sobre datos reales.
 - No introducir contraseñas, tokens ni claves privadas en documentación o capturas compartidas.
