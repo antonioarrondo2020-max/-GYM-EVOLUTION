@@ -1,6 +1,6 @@
 # GYM EVOLUTION — Historial de cambios y decisiones
 
-Última actualización: 28/11/2026
+Última actualización: 29/11/2026
 
 ## Decisiones de organización
 - Se mantiene el código funcional en sus ubicaciones actuales.
@@ -29,11 +29,17 @@
 - La prueba de entrenamiento real y sincronización de una sesión real sigue pendiente; no confundirla con la sesión ficticia ya validada.
 - La recuperación en almacenamiento privado/incógnito del mismo móvil se completó el 28/11/2026; una prueba en otro dispositivo físico sigue pendiente. iPhone/Safari y cierre técnico de planes gratuito/de pago también siguen pendientes.
 
-## Referencias técnicas
+## Estado técnico vigente — 29/11/2026
 - Rama: `main`.
-- Versión publicada: V7.4.
-- Service Worker: caché `gym-evolution-v97`.
+- Versión visible de la aplicación: V7.5.
+- Service Worker: caché `gym-evolution-v99`.
+- Publicación V7.5 verificada mediante Actions #46178485333; integración de lectura de planes posteriormente publicada con caché v99.
 - El sistema de actualización requiere acción expresa del usuario para activar una versión pendiente.
+- Beneficio de creador verificado en Supabase y mostrado en Perfil como «CREADOR · PREMIUM VITALICIO».
+- La eliminación de cuentas no está implementada; auditoría técnica y revisión jurídica continúan abiertas.
+
+## Referencias históricas
+- La publicación V7.4 y la caché v97 corresponden a hitos anteriores, no al estado actual.
 
 
 ## 28/11/2026 — Corrección de sincronización
@@ -91,10 +97,18 @@
 - No se ejecutó en Supabase: requiere sustituir el marcador por el UUID real y aplicar primero `001_user_entitlements.sql`. Por tanto, el beneficio está preparado pero todavía no está activado ni visible en la app.
 
 
-## 28/11/2026 — Premium vitalicio del creador y lectura de planes
+## 28/11/2026 — Premium vitalicio del creador y lectura de planes (hito histórico)
 - Se ejecutaron las migraciones de entitlements y roles en Supabase SQL Editor.
 - Verificación de la cuenta creadora: `admin`, `premium`, `active`, origen `admin` y fecha de fin `NULL`.
 - Se conectó la tarjeta de Perfil con consultas autenticadas a `user_roles` y `user_entitlements`, respetando RLS. En caso de error, la interfaz indica que el plan no se ha podido verificar.
 - Se añadieron traducciones del estado de plan y del beneficio de creador para ES, EN, FR, DE, IT y PT.
 - Se incrementó la caché del Service Worker a `gym-evolution-v99`; la versión visible de producto permanece V7.5 porque es un cambio interno.
-- Pendiente: publicación correcta y validación visual en el móvil. No se activaron pagos, pruebas gratuitas ni funciones administrativas adicionales.
+- En ese momento quedaba pendiente la publicación y validación visual; posteriormente se completó y el usuario confirmó «CREADOR · PREMIUM VITALICIO» en Perfil. No se activaron pagos, pruebas gratuitas ni funciones administrativas adicionales.
+
+
+## 29/11/2026 — Revisión y saneamiento documental
+- Revisión cruzada de los documentos de implementación, pendientes, historial, pruebas, configuración, manual y modelo comercial.
+- Se corrigieron referencias de estado obsoletas que seguían indicando V7.4/v97 como versiones vigentes.
+- Se aclaró que la lectura del plan y el beneficio vitalicio del creador están verificados, pero no equivalen a disponer de panel administrativo, pagos o módulos Premium completos.
+- Se precisó el resultado no concluyente de «Más tarde»: solo está comprobado que oculta el aviso.
+- Se mantiene abierta la auditoría de privacidad/supresión y la revisión por abogado especializado antes de publicar textos legales.
