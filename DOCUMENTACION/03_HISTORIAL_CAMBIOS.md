@@ -89,3 +89,12 @@
 - Preparado `SUPABASE/002_owner_lifetime_premium.sql`: asignación de rol admin y Premium activo vitalicio para el UUID exacto del creador; sin fecha de caducidad ni consumo de prueba.
 - El script crea tabla de roles con RLS de solo lectura para el propio usuario y revoca escrituras desde clientes. No contiene correo, contraseña ni claves privadas.
 - No se ejecutó en Supabase: requiere sustituir el marcador por el UUID real y aplicar primero `001_user_entitlements.sql`. Por tanto, el beneficio está preparado pero todavía no está activado ni visible en la app.
+
+
+## 28/11/2026 — Premium vitalicio del creador y lectura de planes
+- Se ejecutaron las migraciones de entitlements y roles en Supabase SQL Editor.
+- Verificación de la cuenta creadora: `admin`, `premium`, `active`, origen `admin` y fecha de fin `NULL`.
+- Se conectó la tarjeta de Perfil con consultas autenticadas a `user_roles` y `user_entitlements`, respetando RLS. En caso de error, la interfaz indica que el plan no se ha podido verificar.
+- Se añadieron traducciones del estado de plan y del beneficio de creador para ES, EN, FR, DE, IT y PT.
+- Se incrementó la caché del Service Worker a `gym-evolution-v99`; la versión visible de producto permanece V7.5 porque es un cambio interno.
+- Pendiente: publicación correcta y validación visual en el móvil. No se activaron pagos, pruebas gratuitas ni funciones administrativas adicionales.
