@@ -88,3 +88,18 @@
 | Pagos | Búsqueda de pasarela/checkout/suscripciones | No se encontró integración; no hay cobros activos identificados en el frontend revisado |
 
 La auditoría de código es estática; no equivale a una prueba en un dispositivo iOS ni a una validación de pagos.
+
+
+## Auditoría iOS ampliada — 28/11/2026
+| Comprobación | Resultado |
+|---|---|
+| Manifest: nombre, start_url, scope y standalone | Revisado; configurado |
+| Iconos PWA 192x192 y 512x512 | Declarados en manifest |
+| Icono Apple touch | Enlazado desde index.html |
+| Metadatos Apple y viewport-fit | Presentes |
+| Adaptación safe-area | Presente en CSS |
+| Service Worker y recursos cacheados | Presentes; caché gym-evolution-v97 |
+| Auditoría estática | Completada; sin incompatibilidad evidente detectada en los archivos revisados |
+| Safari real en iPhone / Añadir a pantalla de inicio | No probado: el usuario no dispone de iPhone. Sigue pendiente; no se certifica compatibilidad física |
+
+La revisión estática no sustituye las pruebas de instalación, apertura standalone, almacenamiento, voz y sincronización en Safari de iOS.
