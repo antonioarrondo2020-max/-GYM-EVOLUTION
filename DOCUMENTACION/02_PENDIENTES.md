@@ -103,7 +103,9 @@ El usuario no dispone de un iPhone. Se completa la auditoría estática de los a
 - [x] Funciones y trigger de creación revisados: `handle_new_user_entitlement`, `rls_auto_enable` y trigger AFTER INSERT en `auth.users`.
 - [x] Almacenamiento local inspeccionado: `ge_v5`, claves antiguas `ge_v4/ge_v3/ge_v2`, modo prueba `ge_test_v1` y metadatos de sincronización.
 - [x] Segunda pasada de inspección del arranque, persistencia, autenticación, sincronización y modo de pruebas: confirmado que `ge_v5` se carga antes de resolver la sesión y es una clave global. Diseño conservador de migración documentado en `DOCUMENTACION/08_AUDITORIA_PRIVACIDAD_Y_SUPRESION.md`.
-- [ ] Implementar aislamiento local por cuenta y migración segura de los datos existentes, sin sobrescribir conflictos ni borrar las claves antiguas antes de validar.
+- [x] Primera fase de aislamiento local implementada en index.html: espacios por UID, invitado y pruebas; pantalla de espera hasta resolver Auth; cierre de sesión cambia a invitado; ge_v5 se conserva.
+- [ ] Validar en navegador/móvil con la cuenta actual, dos UID de prueba, invitado, cambio de cuenta, modo prueba, sesión activa, restauración y falta de espacio local.
+- [ ] Diseñar importación voluntaria de datos invitados a una cuenta; nunca asignarlos automáticamente.
 - [ ] Crear y desplegar una Supabase Edge Function segura para eliminar únicamente la cuenta autenticada; secreto service_role solo en servidor.
 - [ ] Integrar solicitud, explicación, confirmación y resultado de eliminación en Perfil.
 - [ ] Limpiar datos locales y metadatos de esa cuenta solo después de confirmación remota; preservar otras cuentas y modo de pruebas.
@@ -112,4 +114,4 @@ El usuario no dispone de un iPhone. Se completa la auditoría estática de los a
 
 Documento técnico interno: `DOCUMENTACION/08_AUDITORIA_PRIVACIDAD_Y_SUPRESION.md`. No es una política legal ni debe publicarse como tal.
 
-**Regla de seguridad:** no borrar datos locales al cerrar sesión, no ejecutar borrados desde el navegador y no exponer `service_role`. La eliminación de cuenta sigue sin estar implementada.
+**Regla de seguridad:** no borrar datos locales al cerrar sesión, no ejecutar borrados desde el navegador y no exponer `service_role`. El aislamiento local está implementado en primera fase, pero aún no validado funcionalmente. La eliminación de cuenta sigue sin estar implementada.
