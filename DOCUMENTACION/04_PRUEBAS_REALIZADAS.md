@@ -46,3 +46,14 @@
 - No usar «Borrar registros» ni restablecer datos reales.
 - No probar restauraciones sobre datos reales.
 - No introducir contraseñas, tokens ni claves privadas en documentación o capturas compartidas.
+
+
+## Revisión técnica de sincronización — 28/11/2026
+| Comprobación | Resultado |
+|---|---|
+| Cambio durante una subida: se marca como pendiente | Código verificado |
+| Tras una subida correcta se programa otro envío si hubo cambios nuevos | Código verificado |
+| El estado final de error no queda oculto por el mensaje genérico | Código verificado |
+| Publicación GitHub Actions #46171949300 | Correcta |
+| `index.html` y `sw.js` en `main`, caché v97 | Verificados |
+| Sincronización real de un cambio y recuperación posterior desde Supabase | Pendiente; no se ha probado en el móvil |
