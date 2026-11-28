@@ -79,3 +79,11 @@ El usuario no dispone de un iPhone. Se completa la auditoría estática de los a
 ## Aprobación de matriz Gratis/Premium — 28/11/2026
 - [x] Distribución funcional aprobada: Gratis conserva guía general y calculadora básica/orientativa; Premium incorpora nutrición personalizada (objetivos/macros, menú con cantidades, sustituciones y lista de compra), además de estadísticas avanzadas, retos especiales y EVO AI personalizado cuando exista IA real.
 - [ ] Pendiente técnico: diseñar/revisar SQL y RLS, establecer Gratis por defecto y validar el entitlement en la app y en los servicios de servidor. Sin cobros ni bloqueos hasta superar esas pruebas.
+
+
+## Interfaz Gratis/Premium — 28/11/2026
+- [x] Tarjeta informativa de planes añadida al Perfil: Gratis permanente, Premium 4,99 €/mes, prueba voluntaria de 7 días y estado bloqueado temporalmente.
+- [x] Aviso explícito de que no hay cobros ni activación automática de la prueba.
+- [x] Traducciones añadidas para ES, EN, FR, DE, IT y PT.
+- [ ] Pendiente: aplicar y validar la migración SQL/RLS en Supabase y conectar el entitlement de servidor. La tarjeta visual no se considera seguridad ni restringe herramientas actuales.
+- [ ] Pendiente: implementar inicio voluntario y expiración segura de la prueba mediante servicio de servidor; elegir pasarela solo con autorización expresa.
