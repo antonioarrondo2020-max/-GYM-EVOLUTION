@@ -22,12 +22,11 @@ Esta lista se contrasta con el historial de conversación y las pruebas confirma
 
 ## Pendiente real / por validar
 
-1. [ ] Recuperación de cuenta en otro dispositivo o sesión privada y recuperación de los datos desde Supabase. No se ha hecho porque no se dispone de otro dispositivo para la prueba.
-2. [ ] Primer flujo completo de entrenamiento con datos reales: registrar, finalizar y comprobar la sesión real en Progreso. No repetir la sesión ficticia ya validada.
-3. [ ] Verificar que esa sesión real se sincroniza con Supabase y vuelve a estar disponible tras volver a entrar. La integración y la cuenta activa ya están implementadas; falta validar el flujo con un registro real.
-4. [ ] Revisar el alcance de EVO AI conectado a una IA remota frente a las funciones locales ya probadas. No repetir las pruebas locales de órdenes, consejos, progresión, cansancio, alimentación ni voz.
-5. [ ] Validación en iPhone/Safari y, si procede, instalación como PWA en iOS.
-6. [ ] Cierre del modelo de negocio gratuito y de pago: límites, funciones incluidas y comprobación técnica del acceso de cada modalidad.
+1. [ ] Primer flujo completo de entrenamiento con datos reales: registrar, finalizar y comprobar la sesión real en Progreso. No repetir la sesión ficticia ya validada.
+2. [ ] Verificar que esa sesión real se sincroniza con Supabase y vuelve a estar disponible tras volver a entrar. La integración y la cuenta activa ya están implementadas; falta validar el flujo con un registro real.
+3. [ ] Revisar el alcance de EVO AI conectado a una IA remota frente a las funciones locales ya probadas. No repetir las pruebas locales de órdenes, consejos, progresión, cansancio, alimentación ni voz.
+4. [ ] Validación en iPhone/Safari y, si procede, instalación como PWA en iOS.
+5. [ ] Cierre del modelo de negocio gratuito y de pago: límites, funciones incluidas y comprobación técnica del acceso de cada modalidad.
 
 ## Prueba de actualización V7.4: resultado con matiz
 
@@ -43,6 +42,13 @@ Esta lista se contrasta con el historial de conversación y las pruebas confirma
 - No pedir ni guardar contraseñas, tokens o claves privadas.
 - Cuando se complete una tarea pendiente, actualizar esta lista y el registro de pruebas.
 
+
+## Recuperación remota comprobada el 28/11/2026
+- En una ventana de incógnito del mismo móvil se inició sesión con la cuenta existente.
+- La app detectó «Hay datos en la nube» y ofreció las opciones de guardar local o recuperar desde la nube.
+- Al elegir recuperar, se descargó primero una copia local de seguridad; después terminó la restauración y la app mostró el estado de copia guardada/sincronización activa.
+- Se comprobaron los datos recuperados: peso 49,9 kg (26/11/2026) y objetivo 70 kg.
+- Resultado: recuperación remota confirmada en almacenamiento privado independiente del navegador normal. No equivale todavía a una prueba en otro dispositivo físico.
 
 ## Sincronización: corrección publicada el 28/11/2026
 - La gestión de cambios durante una subida y la conservación del mensaje de error se han corregido en el código y publicado mediante GitHub Actions #46171949300 (resultado success).
