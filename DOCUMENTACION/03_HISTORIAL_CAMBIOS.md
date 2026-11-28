@@ -50,3 +50,10 @@
 - iOS/PWA: index.html incluye apple-mobile-web-app-capable, apple-touch-icon, viewport-fit=cover y áreas seguras; manifest.webmanifest declara display standalone y hay Service Worker. La preparación estática existe, pero falta probar Safari y «Añadir a pantalla de inicio» en un iPhone físico.
 - Modelo comercial: se recuperó la decisión acordada: modalidad Gratis y Premium; Premium 4,99 €/mes con 7 días de prueba. Gratis: perfil, rutinas básicas, registro de entrenamientos, historial básico y retos básicos. Premium: EVO AI personalizado, nutrición personalizada, estadísticas avanzadas y retos/recompensas especiales.
 - La auditoría del código no encontró integración de pagos, suscripciones ni controles técnicos de acceso Gratis/Premium. La definición comercial está acordada; la implementación técnica sigue pendiente. No activar cobros hasta validar registro, datos y pagos y recibir autorización expresa.
+
+
+## 28/11/2026 — Auditoría estática iOS completada
+- Revisados `manifest.webmanifest`, `index.html` y `sw.js`.
+- Se confirmó `display: standalone`, `start_url`/`scope`, iconos 192/512, `apple-touch-icon`, metadatos Apple, `viewport-fit=cover`, uso de safe-area y Service Worker.
+- No se detectó una incompatibilidad evidente en la inspección estática; esto no certifica el comportamiento en Safari real.
+- El usuario no dispone de iPhone. La prueba física en Safari y «Añadir a pantalla de inicio» queda pendiente por falta de dispositivo; no se considera superada.
