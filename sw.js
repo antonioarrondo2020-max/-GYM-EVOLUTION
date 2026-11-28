@@ -1,5 +1,5 @@
 
-const CACHE = "gym-evolution-v91";
+const CACHE = "gym-evolution-v92";
 
 const FILES = [
   "./",
