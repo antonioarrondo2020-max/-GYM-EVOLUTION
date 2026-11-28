@@ -31,5 +31,14 @@
 ## Referencias técnicas
 - Rama: `main`.
 - Versión publicada: V7.4.
-- Service Worker: caché `gym-evolution-v96`.
+- Service Worker: caché `gym-evolution-v97`.
 - El sistema de actualización requiere acción expresa del usuario para activar una versión pendiente.
+
+
+## 28/11/2026 — Corrección de sincronización
+- Revisión del flujo de guardado y subida a Supabase.
+- Corregida la carrera en la que un cambio producido durante una subida podía quedar sin un segundo envío programado.
+- Corregida la conservación del estado final para que los errores de sincronización no se oculten tras el mensaje genérico de sesión activa.
+- Actualizada la caché del Service Worker a `gym-evolution-v97`.
+- GitHub Actions #46171949300 finalizó con resultado success y los archivos `index.html` y `sw.js` se verificaron en `main`.
+- La prueba de sincronización real con Supabase sigue pendiente.
