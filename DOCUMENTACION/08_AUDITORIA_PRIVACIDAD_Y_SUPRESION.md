@@ -127,7 +127,33 @@ Se ha inspeccionado el flujo real de arranque, persistencia, autenticación, sin
 - [x] Se identificó el orden de arranque y el uso de la clave local global.
 - [x] Se confirmó que el cierre de sesión no cambia ni elimina el conjunto local.
 - [x] Se definió la migración conservadora y el aislamiento requerido.
-- [ ] Implementación frontend pendiente.
+- [x] Primera fase de aislamiento local implementada en index.html el 29/11/2026; pendiente validación funcional en navegador/dispositivos.
 - [ ] Pruebas con identidades separadas pendientes.
 
-Este hallazgo es una prioridad de privacidad. No se ha modificado el frontend ni ningún dato de usuario en esta pasada.
+Este hallazgo es una prioridad de privacidad. La primera fase de código se implementó después del análisis; no se han consultado, borrado ni modificado directamente datos del dispositivo del usuario durante esta intervención.
+
+
+## 10. Primera fase de implementación del aislamiento local (29/11/2026)
+
+Cambios realizados en index.html:
+- Espacio de cuenta: ge_v5_user_<uid>, usando UID de Supabase, no correo.
+- Espacio invitado: ge_v5_guest.
+- Espacio de pruebas conservado: ge_test_v1 y ge_test_mode.
+- El arranque normal comienza con datos vacíos y una pantalla de espera; la carga de datos personales se realiza después de resolver la sesión inicial.
+- Al iniciar sesión, se carga exclusivamente el espacio asociado al UID.
+- Al cerrar sesión, se cambia al espacio invitado; no se mantiene visible el conjunto de la cuenta anterior.
+- La migración automática desde ge_v5 solo se permite cuando ge_cloud_sync_user coincide exactamente con el UID autenticado. Para invitados, solo se migra si no existe marcador de propietario.
+- La clave antigua ge_v5 no se borra ni se sobrescribe. Se conserva como respaldo de origen; se guarda además un pequeño marcador de preservación, no una segunda copia completa.
+- activeSession se conserva en el conjunto local de la cuenta.
+- La restauración desde nube y la importación de copias usan el espacio activo de la cuenta/invitado mediante persist().
+- Se añadió control de época de sesión para ignorar respuestas tardías de una cuenta anterior durante cambios de sesión.
+- Se actualizó Service Worker a gym-evolution-v100.
+
+### Límites y pruebas pendientes
+- No se ha ejecutado todavía una prueba funcional en el móvil del usuario ni con dos cuentas de prueba.
+- No se ha probado cuota/espacio local lleno ni fallo de escritura durante la migración.
+- Si existen datos invitados y el usuario inicia sesión, esos datos no se asignan automáticamente a la cuenta: permanecen en ge_v5_guest. Hace falta diseñar una importación voluntaria explícita para ese caso.
+- Si el marcador ge_cloud_sync_user no coincide con el UID, la app no migra el antiguo ge_v5 a esa cuenta; se conserva el origen y se requiere recuperación/decisión controlada.
+- La eliminación de cuenta, Edge Function y limpieza selectiva siguen sin implementarse.
+
+Estado: primera fase de aislamiento implementada en código; no declararla validada ni lista para producción hasta completar pruebas controladas y revisar cualquier incidencia.
