@@ -18,6 +18,7 @@
 | Idiomas | Revisión visual de ES, EN, FR, DE, IT y PT | Realizada según confirmación del usuario |
 | Contraseña | Cambio real desde Perfil; la app confirmó «Contraseña actualizada»; cierre de sesión e inicio posterior con la contraseña nueva | Correcto |
 | Cuenta y nube | Tras el nuevo inicio, Perfil mostró «Sincronización activa» para la cuenta | Correcto |
+| Recuperación remota en incógnito | En ventana privada del mismo móvil, inicio de sesión, detección de copia en Supabase, descarga de backup local previo, restauración y verificación de peso 49,9 kg y objetivo 70 kg | Correcto; almacenamiento independiente del navegador normal. No prueba aún otro teléfono físico |
 | Actualización anterior | Se pulsó «Actualizar ahora» en una publicación anterior; se conservaron cuenta y peso | Correcto |
 | Publicación V7.4 | GitHub Actions #255 completado con éxito; archivos de versión y caché verificados | Correcto |
 | Aviso V7.4 | «Más tarde» ocultó el aviso | Correcto: aviso ocultado |
@@ -35,7 +36,7 @@
 
 ## Pendiente de ejecución
 
-- Recuperación de cuenta desde otro dispositivo o sesión privada y recuperación de los datos remotos.
+- Recuperación desde otro dispositivo físico (la sesión privada/incógnito del mismo móvil ya se ha validado).
 - Primer entrenamiento completo con datos reales y comprobación de su sincronización/recuperación desde Supabase.
 - Determinar y validar el alcance de EVO AI remoto; no repetir las funciones locales ya comprobadas.
 - Validación en iPhone/Safari/PWA iOS.
@@ -47,6 +48,17 @@
 - No probar restauraciones sobre datos reales.
 - No introducir contraseñas, tokens ni claves privadas en documentación o capturas compartidas.
 
+
+## Recuperación remota — 28/11/2026
+
+| Comprobación | Resultado |
+|---|---|
+| Inicio de sesión en incógnito con cuenta existente | Correcto |
+| Detección de datos existentes en Supabase | Correcto; se ofrecieron las dos opciones de conservación |
+| Descarga de copia local previa a la sustitución | Archivo descargado |
+| Restauración desde la nube | Terminó y la app volvió a mostrar el estado de copia guardada/sincronización activa |
+| Datos recuperados | Peso 49,9 kg (26/11/2026) y objetivo 70 kg comprobados |
+| Alcance | Almacenamiento privado independiente del navegador normal en el mismo móvil; otro dispositivo físico sigue sin probarse |
 
 ## Revisión técnica de sincronización — 28/11/2026
 | Comprobación | Resultado |
