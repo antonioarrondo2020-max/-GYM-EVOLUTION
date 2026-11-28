@@ -43,3 +43,10 @@
 - Actualizada la caché del Service Worker a `gym-evolution-v97`.
 - GitHub Actions #46171949300 finalizó con resultado success y los archivos `index.html` y `sw.js` se verificaron en `main`.
 - La prueba de sincronización real con Supabase sigue pendiente.
+
+
+## 28/11/2026 — Auditoría de EVO AI, iOS y modelo comercial
+- EVO AI: inspección del código publicado. Las órdenes usan respuestas locales programadas; la interfaz las identifica como asistente local de demostración. La voz depende de las voces disponibles en el dispositivo. No se encontró integración con API de IA remota. Esto coincide con la decisión previa de mantener coste de IA en 0 €/mes y aplazar servicios externos hasta autorización.
+- iOS/PWA: index.html incluye apple-mobile-web-app-capable, apple-touch-icon, viewport-fit=cover y áreas seguras; manifest.webmanifest declara display standalone y hay Service Worker. La preparación estática existe, pero falta probar Safari y «Añadir a pantalla de inicio» en un iPhone físico.
+- Modelo comercial: se recuperó la decisión acordada: modalidad Gratis y Premium; Premium 4,99 €/mes con 7 días de prueba. Gratis: perfil, rutinas básicas, registro de entrenamientos, historial básico y retos básicos. Premium: EVO AI personalizado, nutrición personalizada, estadísticas avanzadas y retos/recompensas especiales.
+- La auditoría del código no encontró integración de pagos, suscripciones ni controles técnicos de acceso Gratis/Premium. La definición comercial está acordada; la implementación técnica sigue pendiente. No activar cobros hasta validar registro, datos y pagos y recibir autorización expresa.
