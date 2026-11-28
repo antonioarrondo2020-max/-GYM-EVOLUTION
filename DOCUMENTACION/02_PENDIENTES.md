@@ -24,9 +24,9 @@ Esta lista se contrasta con el historial de conversación y las pruebas confirma
 
 1. [ ] Primer flujo completo de entrenamiento con datos reales: registrar, finalizar y comprobar la sesión real en Progreso. No repetir la sesión ficticia ya validada.
 2. [ ] Verificar que esa sesión real se sincroniza con Supabase y vuelve a estar disponible tras volver a entrar. La integración y la cuenta activa ya están implementadas; falta validar el flujo con un registro real.
-3. [ ] Revisar el alcance de EVO AI conectado a una IA remota frente a las funciones locales ya probadas. No repetir las pruebas locales de órdenes, consejos, progresión, cansancio, alimentación ni voz.
-4. [ ] Validación en iPhone/Safari y, si procede, instalación como PWA en iOS.
-5. [ ] Cierre del modelo de negocio gratuito y de pago: límites, funciones incluidas y comprobación técnica del acceso de cada modalidad.
+3. [x] Auditoría del alcance actual de EVO AI: el código publicado confirma que las órdenes son respuestas locales programadas y que la voz usa las voces del dispositivo. No hay integración con un motor de IA remoto. Esta situación coincide con la decisión previa: presupuesto de IA 0 €/mes y no contratar servicios de pago sin autorización. La integración remota y la personalización avanzada quedan aplazadas a una fase futura; no repetir las pruebas locales ya realizadas.
+4. [ ] Validación real en iPhone/Safari y prueba de instalación como PWA mediante «Añadir a pantalla de inicio». La revisión del código confirma una base PWA (manifest, display standalone, icono Apple touch, metadatos iOS y Service Worker), pero no sustituye una prueba en un iPhone físico.
+5. [ ] Implementación técnica del modelo gratuito/Premium ya decidido: Gratis con perfil, rutinas básicas, registro de entrenamientos, historial básico y retos básicos; Premium a 4,99 €/mes con 7 días de prueba, previsto para EVO AI personalizado, nutrición personalizada, estadísticas avanzadas y retos/recompensas especiales. La auditoría del código no encontró pasarela de pago, suscripciones ni controles de acceso por modalidad. No activar cobros hasta validar registro, datos y pagos, y sin autorización expresa.
 
 ## Prueba de actualización V7.4: resultado con matiz
 
@@ -54,3 +54,10 @@ Esta lista se contrasta con el historial de conversación y las pruebas confirma
 - La gestión de cambios durante una subida y la conservación del mensaje de error se han corregido en el código y publicado mediante GitHub Actions #46171949300 (resultado success).
 - La caché publicada del Service Worker es `gym-evolution-v97`.
 - Sigue pendiente comprobar con datos reales que un cambio llega a Supabase y permanece disponible al recuperar la cuenta. No se considera completada por la revisión del código ni por la publicación.
+
+
+## Resultado de auditoría — 28/11/2026
+
+- EVO AI: alcance actual local confirmado. La conexión remota no está implementada y permanece aplazada deliberadamente con presupuesto de IA 0 €/mes.
+- iOS/PWA: los archivos incluyen configuración básica compatible con instalación PWA en iOS, pero falta la prueba funcional en Safari de un iPhone físico.
+- Modelo comercial: decisiones de producto y precio ya estaban acordadas; falta implementar y probar técnicamente suscripciones y permisos. No hay que volver a decidir desde cero el precio ni las funciones acordadas.
