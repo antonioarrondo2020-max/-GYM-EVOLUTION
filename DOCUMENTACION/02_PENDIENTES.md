@@ -26,7 +26,10 @@ Esta lista se contrasta con el historial de conversación y las pruebas confirma
 2. [ ] Verificar que esa sesión real se sincroniza con Supabase y vuelve a estar disponible tras volver a entrar. La integración y la cuenta activa ya están implementadas; falta validar el flujo con un registro real.
 3. [x] Auditoría del alcance actual de EVO AI: el código publicado confirma que las órdenes son respuestas locales programadas y que la voz usa las voces del dispositivo. No hay integración con un motor de IA remoto. Esta situación coincide con la decisión previa: presupuesto de IA 0 €/mes y no contratar servicios de pago sin autorización. La integración remota y la personalización avanzada quedan aplazadas a una fase futura; no repetir las pruebas locales ya realizadas.
 4. [ ] Validación real en iPhone/Safari y prueba de instalación como PWA mediante «Añadir a pantalla de inicio». La revisión del código confirma una base PWA (manifest, display standalone, icono Apple touch, metadatos iOS y Service Worker), pero no sustituye una prueba en un iPhone físico.
-5. [ ] Implementación técnica del modelo gratuito/Premium ya decidido: Gratis con perfil, rutinas básicas, registro de entrenamientos, historial básico y retos básicos; Premium a 4,99 €/mes con 7 días de prueba, previsto para EVO AI personalizado, nutrición personalizada, estadísticas avanzadas y retos/recompensas especiales. La auditoría del código no encontró pasarela de pago, suscripciones ni controles de acceso por modalidad. No activar cobros hasta validar registro, datos y pagos, y sin autorización expresa.
+5. [ ] Implementar permisos Gratis/Premium de forma segura, con Supabase como fuente de verdad, estado Gratis por defecto y RLS que impida autoasignarse Premium. Especificación inicial en `DOCUMENTACION/07_MODELO_COMERCIAL_IMPLEMENTACION.md`. Antes de bloquear la calculadora/menú actual, decidir qué versión básica queda Gratis y qué personalización pasa a Premium. No activar pagos ni IA remota sin autorización expresa.
+6. [ ] Elegir proveedor de pagos y definir checkout, webhooks, prueba de 7 días, renovación y cancelación; solo después de autorizarlo y validar registro, datos y permisos. No hay proveedor elegido ni cobros activos.
+7. [ ] Diseñar e implementar estadísticas avanzadas y retos/recompensas Premium; hoy no existen como módulos diferenciados.
+8. [ ] Mantener pendiente la prueba física Safari/PWA en iPhone: el usuario no dispone de ese dispositivo.
 
 ## Prueba de actualización V7.4: resultado con matiz
 
@@ -65,3 +68,9 @@ Esta lista se contrasta con el historial de conversación y las pruebas confirma
 
 ### Límite de validación iOS
 El usuario no dispone de un iPhone. Se completa la auditoría estática de los archivos, pero queda pendiente la prueba física en Safari y la instalación/apertura standalone. No comprar ni solicitar un dispositivo para esta comprobación.
+
+
+## Avance de implementación Gratis/Premium — 28/11/2026
+- Se inspeccionaron las secciones actuales del frontend y se creó `DOCUMENTACION/07_MODELO_COMERCIAL_IMPLEMENTACION.md` con inventario, matriz de funciones, arquitectura segura, fases y decisiones pendientes.
+- No se modificó `index.html`, `sw.js`, autenticación, datos de usuario ni configuración de Supabase. No se activaron pagos.
+- No se considera implementado el control de permisos: falta aprobar el alcance concreto de nutrición Gratis/Premium y preparar/revisar el esquema de servidor y RLS antes de tocar la app.
