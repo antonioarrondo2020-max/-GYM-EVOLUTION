@@ -1,6 +1,6 @@
 # GYM EVOLUTION — Lista maestra de pendientes reales
 
-Última actualización: 28/11/2026
+Última actualización: 29/11/2026
 
 Esta lista se contrasta con el historial de conversación y las pruebas confirmadas. No se repiten pruebas ya realizadas. Una función implementada no se considera validada en un flujo real si solo se probó con datos ficticios.
 
@@ -17,8 +17,8 @@ Esta lista se contrasta con el historial de conversación y las pruebas confirma
 - [x] Modo Supervivencia, retos y contador.
 - [x] Revisión visual de textos y botones en ES, EN, FR, DE, IT y PT, según confirmación del usuario.
 - [x] Sistema de actualización manual: el mecanismo «Actualizar ahora» ya se había probado en una publicación anterior y se conservaron cuenta y peso.
-- [x] Publicación V7.4 completada (Actions #255 correcto); la app muestra V7.4 arriba y abajo y mantiene esa versión tras cerrar y volver a abrir.
-- [x] El aviso «Más tarde» se ocultó al pulsarlo en la comprobación de V7.4.
+- [x] Publicación V7.5 verificada mediante GitHub Actions #46178485333; la versión visible V7.5 y caché v98 quedaron publicadas. Posteriormente se publicó la integración de lectura de planes con caché v99.
+- [x] El aviso «Más tarde» se ocultó al pulsarlo. No se ha demostrado que aplazara la instalación; véase el apartado de resultado con matiz.
 
 ## Pendiente real / por validar
 
@@ -26,7 +26,7 @@ Esta lista se contrasta con el historial de conversación y las pruebas confirma
 2. [ ] Verificar que esa sesión real se sincroniza con Supabase y vuelve a estar disponible tras volver a entrar. La integración y la cuenta activa ya están implementadas; falta validar el flujo con un registro real.
 3. [x] Auditoría del alcance actual de EVO AI: el código publicado confirma que las órdenes son respuestas locales programadas y que la voz usa las voces del dispositivo. No hay integración con un motor de IA remoto. Esta situación coincide con la decisión previa: presupuesto de IA 0 €/mes y no contratar servicios de pago sin autorización. La integración remota y la personalización avanzada quedan aplazadas a una fase futura; no repetir las pruebas locales ya realizadas.
 4. [ ] Validación real en iPhone/Safari y prueba de instalación como PWA mediante «Añadir a pantalla de inicio». La revisión del código confirma una base PWA (manifest, display standalone, icono Apple touch, metadatos iOS y Service Worker), pero no sustituye una prueba en un iPhone físico.
-5. [x] Esquema de entitlements y rol de creador aplicado manualmente en Supabase el 28/11/2026. Se comprobó que `public.user_entitlements` existe y que la consulta de verificación devuelve para la cuenta creadora `role=admin`, `plan=premium`, `status=active`, `source=admin` y `current_period_ends_at=NULL` (Premium vitalicio, sin cuota ni consumo de prueba). RLS permite al usuario leer solo su propio rol/plan y el cliente no puede modificarlos. [ ] La app ya consulta `user_roles` y `user_entitlements` desde la sesión autenticada y representa el estado en Perfil; falta publicar y validar en el móvil que muestre «Creador · Premium vitalicio». Esta integración es informativa por ahora: no activa cobros, no bloquea funciones existentes ni implementa todavía capacidades administrativas adicionales. La matriz Gratis/Premium sigue documentada en `DOCUMENTACION/07_MODELO_COMERCIAL_IMPLEMENTACION.md`.
+5. [x] Entitlements y rol de creador aplicados manualmente en Supabase el 28/11/2026. La consulta devolvió `role=admin`, `plan=premium`, `status=active`, `source=admin` y `current_period_ends_at=NULL`. RLS permite al usuario leer solo su propio rol/plan y el cliente no puede modificarlos. [x] La app consulta `user_roles` y `user_entitlements`; el usuario confirmó en el móvil que Perfil muestra «CREADOR · PREMIUM VITALICIO». Este rol no equivale a un panel ni concede capacidades administrativas adicionales. No hay pagos ni prueba gratuita activa; los módulos Premium diferenciados y sus controles de acceso siguen pendientes. La matriz aprobada está en `DOCUMENTACION/07_MODELO_COMERCIAL_IMPLEMENTACION.md`.
 6. [ ] Elegir proveedor de pagos y definir checkout, webhooks, prueba de 7 días, renovación y cancelación; solo después de autorizarlo y validar registro, datos y permisos. No hay proveedor elegido ni cobros activos.
 7. [ ] Diseñar e implementar estadísticas avanzadas y retos/recompensas Premium; hoy no existen como módulos diferenciados.
 8. [ ] Mantener pendiente la prueba física Safari/PWA en iPhone: el usuario no dispone de ese dispositivo.
@@ -55,7 +55,7 @@ Esta lista se contrasta con el historial de conversación y las pruebas confirma
 
 ## Sincronización: corrección publicada el 28/11/2026
 - La gestión de cambios durante una subida y la conservación del mensaje de error se han corregido en el código y publicado mediante GitHub Actions #46171949300 (resultado success).
-- La caché publicada del Service Worker es `gym-evolution-v97`.
+- La caché de esa publicación inicial fue `gym-evolution-v97`; posteriormente la app avanzó a `gym-evolution-v99` (versión visible V7.5).
 - Sigue pendiente comprobar con datos reales que un cambio llega a Supabase y permanece disponible al recuperar la cuenta. No se considera completada por la revisión del código ni por la publicación.
 
 
@@ -89,11 +89,11 @@ El usuario no dispone de un iPhone. Se completa la auditoría estática de los a
 - [ ] Pendiente: implementar inicio voluntario y expiración segura de la prueba mediante servicio de servidor; elegir pasarela solo con autorización expresa.
 
 
-## Beneficio del creador — 28/11/2026
-- Decisión: la cuenta del creador tendrá rol admin y Premium vitalicio, sin pagar y sin consumir la prueba gratuita de 7 días.
-- Preparado el borrador `SUPABASE/002_owner_lifetime_premium.sql`. Requiere el UUID exacto de la cuenta en `auth.users` y ejecución manual en Supabase después de `001_user_entitlements.sql`.
-- La asignación no se realiza desde el navegador ni mediante correo/contraseña; el cliente no puede modificar roles ni planes.
-- Estado: preparado, pendiente de ejecutar en Supabase. No afirmar que Premium esté activo hasta verificar la fila.
+## Beneficio del creador — estado final verificado el 28/11/2026
+- [x] La cuenta creadora tiene rol `admin` y Premium vitalicio: `plan=premium`, `status=active`, `source=admin`, `current_period_ends_at=NULL`.
+- [x] La app consulta el entitlement con la sesión autenticada y Perfil muestra «CREADOR · PREMIUM VITALICIO», confirmado por el usuario.
+- El rol `admin` registrado no implica que exista un panel administrativo ni que estén habilitadas capacidades administrativas adicionales.
+- Pagos, prueba gratuita y bloqueo de módulos Premium siguen desactivados o no implementados.
 
 
 ## Auditoría de privacidad y eliminación de cuentas — 29/11/2026
