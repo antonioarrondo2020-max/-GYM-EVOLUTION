@@ -82,3 +82,10 @@
 - Traducciones añadidas para ES, EN, FR, DE, IT y PT.
 - Se preparó un borrador de migración SQL para crear el entitlement Gratis por defecto y RLS de solo lectura para el usuario. No se ha ejecutado en Supabase.
 - La publicación visual no activa suscripciones, pruebas, pagos ni permisos Premium reales.
+
+
+## 28/11/2026 — Verificación V7.5 y beneficio vitalicio del creador
+- Verificado el despliegue GitHub Actions `46178485333`: estado `completed`, conclusión `success`, commit `b9e2dd99c705008bdfa8481175c17ad56fb49cbb`. La actualización V7.5, traducciones y caché v98 quedaron publicadas.
+- Preparado `SUPABASE/002_owner_lifetime_premium.sql`: asignación de rol admin y Premium activo vitalicio para el UUID exacto del creador; sin fecha de caducidad ni consumo de prueba.
+- El script crea tabla de roles con RLS de solo lectura para el propio usuario y revoca escrituras desde clientes. No contiene correo, contraseña ni claves privadas.
+- No se ejecutó en Supabase: requiere sustituir el marcador por el UUID real y aplicar primero `001_user_entitlements.sql`. Por tanto, el beneficio está preparado pero todavía no está activado ni visible en la app.
