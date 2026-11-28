@@ -1,0 +1,54 @@
+# GYM EVOLUTION — Especificación técnica Gratis/Premium
+
+Fecha: 28/11/2026  
+Estado: diseño técnico inicial; todavía no hay permisos ni pagos implementados.
+
+## Decisiones de producto vigentes
+- Gratis: perfil, rutinas básicas, registro de entrenamientos, historial básico y retos básicos.
+- Premium: 4,99 €/mes, con 7 días de prueba; EVO AI personalizado, nutrición personalizada, estadísticas avanzadas y retos/recompensas especiales.
+- No activar cobros hasta validar registro, datos y pagos y recibir autorización expresa.
+- No contratar IA remota ni generar costes de IA sin autorización; el presupuesto acordado inicialmente es 0 €/mes.
+- Nutrición: contemplar alimentación omnívora y vegetariana, y planes de 3, 4 o 5 comidas. La preferencia personal de tres comidas no debe convertirse en una limitación para todos los usuarios.
+
+## Inventario funcional a partir del frontend actual
+
+| Área | Estado actual | Tratamiento propuesto |
+|---|---|---|
+| Perfil y objetivos básicos | Existe | Gratis |
+| Rutinas semanales básicas | Existe | Gratis |
+| Registro y guardado de sesiones | Existe | Gratis |
+| Historial básico de ejercicios y sesiones | Existe | Gratis |
+| Retos diarios/semanales básicos (Modo Supervivencia) | Existe | Gratis |
+| Órdenes actuales de EVO AI | Respuestas locales de demostración, no IA remota | No presentarlas como IA personalizada Premium; conservar como demostración básica mientras no exista servicio Premium real |
+| EVO AI personalizado | No existe conexión remota | Premium futuro; requiere servicio remoto y control de coste |
+| Nutrición: guía general | Existe | Mantener una guía básica gratuita |
+| Calculadora, objetivos y menú personalizado | Existe actualmente en frontend | Candidata a Premium; antes de restringirla, definir qué vista básica gratuita se mantiene y probar el flujo |
+| Estadísticas avanzadas | No se encontró un módulo avanzado independiente | Diseñar e implementar como función nueva Premium; no bloquear el historial básico |
+| Retos/recompensas especiales | No se encontró un sistema Premium separado | Diseñar como función nueva Premium; mantener retos básicos gratis |
+
+## Arquitectura necesaria para permisos reales
+
+1. **Fuente de verdad del plan en servidor.** Crear una tabla de suscripciones/entitlements vinculada a `auth.users`, con identificador de usuario, plan (`free`/`premium`), estado (`trialing`, `active`, `canceled`, `expired`), inicio/fin de prueba o periodo, origen y marcas temporales.
+2. **Alta segura por defecto.** Todo usuario nuevo debe recibir modalidad Gratis por defecto. Nunca confiar en un valor `premium` guardado en localStorage, JSON de copia de seguridad o parámetros manipulables del navegador.
+3. **RLS.** El usuario autenticado solo podrá consultar su propio estado. El cliente no podrá concederse Premium ni cambiar el estado o las fechas. Las altas/cambios de plan se harán desde un proceso de servidor con credenciales privadas.
+4. **Cliente.** Al iniciar sesión, consultar el entitlement del usuario y representar las funciones permitidas. Si no se puede consultar, aplicar el comportamiento seguro Gratis y mostrar un mensaje de error recuperable; no borrar datos ni cerrar sesión.
+5. **Protección real de servicios.** Ocultar botones en el frontend es solo una mejora de interfaz, no seguridad. Cualquier servicio Premium remoto (por ejemplo, IA personalizada) debe comprobar el entitlement en servidor antes de responder.
+6. **Prueba de 7 días y pagos.** Antes de programarlos hay que elegir y autorizar proveedor, definir el momento de inicio, renovación, cancelación, expiración, reintentos, reembolsos y tratamiento de errores. Los cambios de estado deben proceder de webhooks verificados en servidor, nunca de una respuesta del navegador.
+7. **Sin cobros en esta fase.** No crear checkout activo, no pedir datos bancarios, no iniciar pruebas de pago y no introducir claves privadas en GitHub ni en el frontend.
+
+## Fases de implementación
+
+- **Fase A — permisos sin cobros:** acordar el detalle de las funciones de nutrición gratuita/Premium; diseñar y revisar el esquema SQL y políticas RLS; crear el estado Gratis por defecto; consultar el entitlement desde la app; añadir avisos Premium sin impedir el uso de las funciones Gratis.
+- **Fase B — funciones Premium:** desarrollar estadísticas avanzadas y retos especiales; preparar el endpoint seguro para EVO AI solo cuando exista autorización de coste; validar que las funciones Premium no puedan usarse sin entitlement válido.
+- **Fase C — suscripciones:** elegir proveedor de pago con autorización expresa; implementar checkout, webhooks firmados, prueba de 7 días, renovación/cancelación y gestión de estados; probar en entorno de pruebas antes de producción.
+- **Fase D — validación:** probar alta Gratis, Premium de prueba, Premium activo, cancelación, expiración, pérdida de conexión, sesión en otro dispositivo y restauración. Confirmar que las copias de seguridad no pueden cambiar permisos.
+
+## Límites y decisiones pendientes
+- No se ha identificado ni elegido proveedor de pagos.
+- No se ha creado ni aplicado una migración SQL o política RLS de suscripciones.
+- No hay Edge Function de checkout/webhook ni servicio remoto de IA.
+- Debe decidirse expresamente qué parte de la calculadora y menú nutricional queda como herramienta básica Gratis y qué personalización exacta será Premium.
+- No se debe cambiar la versión publicada ni bloquear funciones existentes hasta aprobar y probar la matriz final.
+
+## Resultado de esta auditoría
+Se ha inspeccionado el frontend publicado y se han separado las funciones que ya existen de las funciones Premium que todavía no existen. Esta especificación no modifica datos de usuarios, autenticación, Supabase ni la aplicación publicada.
