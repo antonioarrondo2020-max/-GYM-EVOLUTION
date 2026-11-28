@@ -65,3 +65,11 @@
 - Especificada una arquitectura con entitlement en servidor, Gratis por defecto, RLS, comprobación de permisos en servicios remotos y webhooks verificados para una futura pasarela.
 - No se eligió proveedor de pagos ni se activaron cobros. No se modificó el código de la aplicación ni la base de datos.
 - Documento nuevo: `DOCUMENTACION/07_MODELO_COMERCIAL_IMPLEMENTACION.md`.
+
+
+## 28/11/2026 — Aprobación de matriz Gratis/Premium
+- El usuario aprobó la distribución recomendada de funciones.
+- Gratis: perfil/objetivos básicos, rutinas, registro de entrenamientos, historial básico, seguimiento de peso, retos básicos, guía general de alimentación y calculadora básica/orientativa.
+- Premium: nutrición personalizada (objetivos/macros adaptados, menú con cantidades, sustituciones y lista de compra), estadísticas avanzadas, retos/recompensas especiales y EVO AI personalizado cuando exista IA real.
+- La nutrición admitirá opciones omnívoras y vegetarianas, y planes de 3, 4 o 5 comidas.
+- No se modificó el frontend ni Supabase, no se bloquearon funciones y no se activaron pagos. El siguiente paso es diseñar permisos seguros en servidor y RLS.
