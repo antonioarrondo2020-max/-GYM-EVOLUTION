@@ -67,3 +67,10 @@ El usuario aprobó la distribución recomendada Gratis/Premium. La modalidad Gra
 - Se informa de que no hay cobros y de que las herramientas ya disponibles no se restringirán hasta que los permisos estén protegidos y probados en servidor.
 - La interfaz se traduce en ES, EN, FR, DE, IT y PT.
 - La pantalla no constituye todavía un control de acceso: el estado Gratis/Premium real requiere aplicar y validar la migración SQL, RLS y un servicio de servidor. No hay pagos ni prueba activa.
+
+
+## Beneficio del creador — 28/11/2026
+- La cuenta propietaria de GYM EVOLUTION tendrá rol `admin` y Premium vitalicio: sin cuota mensual, sin fecha de caducidad y sin consumir los 7 días de prueba.
+- La asignación se hará en Supabase mediante `SUPABASE/002_owner_lifetime_premium.sql`, después de aplicar `001_user_entitlements.sql`.
+- El script requiere el UUID exacto de `auth.users`, comprueba que existe y aborta si sigue el marcador de sustitución. No confía en el navegador ni expone credenciales.
+- No está ejecutado todavía. La interfaz V7.5 aún no consulta el entitlement para mostrar el estado real; la asignación de base de datos y su integración visual quedan pendientes de validación.
