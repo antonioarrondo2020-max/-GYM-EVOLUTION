@@ -17,17 +17,19 @@
 - Pruebas de misión diaria, Supervivencia, sesión completa y RIR.
 - Revisión visual de los seis idiomas.
 - Organización documental iniciada el 28/11/2026.
+- Cambio real de contraseña y nuevo inicio de sesión confirmados el 28/11/2026.
+- Exportación y restauración JSON, con aislamiento de datos reales confirmado el 28/11/2026.
+- Publicación V7.4 completada con GitHub Actions #255 (run 46169102710).
+- La aplicación mostró V7.4 en cabecera y pie y conservó esa versión después de cerrar y volver a abrir.
+- El botón «Más tarde» ocultó el aviso. La prueba no permite confirmar si aplazó la instalación porque no se registró la versión anterior al pulsarlo.
 
-## Referencias técnicas conocidas
+## Estado de pruebas
+- Las pruebas de contraseña, exportación/restauración, entrenamiento ficticio, temporizador, RIR, misión diaria, Supervivencia e idiomas constan como realizadas; no repetirlas.
+- La prueba de entrenamiento real y sincronización de una sesión real sigue pendiente; no confundirla con la sesión ficticia ya validada.
+- La recuperación de cuenta en otro dispositivo, iPhone y cierre técnico de planes gratuito/de pago siguen pendientes.
+
+## Referencias técnicas
 - Rama: `main`.
-- Interfaz mostrada: V7.3.
-- Service Worker: caché `gym-evolution-v95`.
-- `update.js`: SHA conocido en la auditoría 03efbdf0ce58041a8103f919efda5314996f7ddf.
-- `sw.js`: SHA conocido en la auditoría a0b9ad3d3092ae54d7bff61882583127a91fbe15.
-- `index.html`: SHA conocido en la auditoría 494cb135702af9e7c4d0cefaee9fc31666523773.
-- Estos SHA son referencias de la auditoría previa, no necesariamente el estado actual si hubo cambios posteriores.
-
-## Registro de pruebas recientes
-- 28/11/2026: sesión de entrenamiento ficticia guardada con ejercicios, cargas, repeticiones y RIR; se confirmó su presencia en Progreso.
-- 28/11/2026: se revisaron recomendaciones para RIR 3, RIR 1 y RIR 5+.
-- 28/11/2026: el usuario confirmó que las traducciones y botones de los seis idiomas ya se habían comprobado.
+- Versión publicada: V7.4.
+- Service Worker: caché `gym-evolution-v96`.
+- El sistema de actualización requiere acción expresa del usuario para activar una versión pendiente.
