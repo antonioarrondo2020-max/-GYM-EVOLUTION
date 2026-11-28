@@ -69,3 +69,22 @@
 | Publicación GitHub Actions #46171949300 | Correcta |
 | `index.html` y `sw.js` en `main`, caché v97 | Verificados |
 | Sincronización real de un cambio y recuperación posterior desde Supabase | Pendiente; no se ha probado en el móvil |
+
+
+## Auditoría de alcance y preparación — 28/11/2026
+
+| Área | Comprobación | Resultado |
+|---|---|---|
+| EVO AI | Revisión del código de órdenes del comandante | Respuestas locales programadas; no se llama a un motor remoto |
+| Voz | Revisión de la función de voz | Utiliza SpeechSynthesis y voces disponibles en el dispositivo; no acredita IA remota |
+| Coste IA | Contraste con la decisión previa del proyecto | Mantener 0 €/mes y no contratar servicios externos sin autorización |
+| PWA iOS | Revisión de manifest.webmanifest | Declara display standalone, iconos y ámbito; preparación estática presente |
+| Metadatos Apple | Revisión de index.html | Incluye apple-mobile-web-app-capable, apple-touch-icon y viewport-fit=cover |
+| Service Worker | Revisión de sw.js | Presente; no sustituye la prueba en Safari iOS |
+| Safari iPhone | Prueba en dispositivo físico | Pendiente |
+| Añadir a pantalla de inicio | Instalación y apertura standalone en iPhone | Pendiente |
+| Modelo comercial | Contraste de decisiones previas | Gratis y Premium acordados; Premium 4,99 €/mes y 7 días de prueba |
+| Acceso por modalidad | Búsqueda de controles de plan, suscripción y paywall en el código publicado | No se encontró implementación técnica |
+| Pagos | Búsqueda de pasarela/checkout/suscripciones | No se encontró integración; no hay cobros activos identificados en el frontend revisado |
+
+La auditoría de código es estática; no equivale a una prueba en un dispositivo iOS ni a una validación de pagos.
