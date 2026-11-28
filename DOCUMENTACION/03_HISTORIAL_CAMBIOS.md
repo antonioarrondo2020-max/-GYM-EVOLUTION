@@ -73,3 +73,12 @@
 - Premium: nutrición personalizada (objetivos/macros adaptados, menú con cantidades, sustituciones y lista de compra), estadísticas avanzadas, retos/recompensas especiales y EVO AI personalizado cuando exista IA real.
 - La nutrición admitirá opciones omnívoras y vegetarianas, y planes de 3, 4 o 5 comidas.
 - No se modificó el frontend ni Supabase, no se bloquearon funciones y no se activaron pagos. El siguiente paso es diseñar permisos seguros en servidor y RLS.
+
+
+## 28/11/2026 — Primera interfaz de planes Gratis/Premium
+- Añadida en Perfil una tarjeta de planes con Gratis permanente y Premium 4,99 €/mes.
+- Premium se muestra bloqueado temporalmente, con prueba voluntaria de 7 días anunciada para el futuro. El botón permanece deshabilitado hasta que exista el sistema seguro de suscripciones.
+- Se indica que no hay cobros y que no se bloquearán herramientas ya disponibles en esta fase.
+- Traducciones añadidas para ES, EN, FR, DE, IT y PT.
+- Se preparó un borrador de migración SQL para crear el entitlement Gratis por defecto y RLS de solo lectura para el usuario. No se ha ejecutado en Supabase.
+- La publicación visual no activa suscripciones, pruebas, pagos ni permisos Premium reales.
