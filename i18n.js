@@ -961,6 +961,55 @@ Object.assign(labels.de,{"¿Olvidaste la contraseña?":"Passwort vergessen?","Nu
 Object.assign(labels.it,{"¿Olvidaste la contraseña?":"Password dimenticata?","Nueva contraseña":"Nuova password","Guardar nueva contraseña":"Salva nuova password","Introduce tu correo electrónico para recuperar la contraseña.":"Inserisci il tuo indirizzo email per reimpostare la password.","Escribe tu nueva contraseña.":"Inserisci la nuova password.","La contraseña debe tener al menos 8 caracteres.":"La password deve contenere almeno 8 caratteri.","Contraseña actualizada.":"Password aggiornata.","La copia en la nube ha cambiado desde la última sincronización. Elige qué versión conservar.":"La copia cloud è cambiata. Scegli quale versione conservare.","Sin conexión. Tus cambios siguen guardados en este móvil y se sincronizarán cuando vuelva internet.":"Offline. Le modifiche restano salvate su questo dispositivo e verranno sincronizzate al ritorno di Internet.","Esto sustituirá los datos reales de este móvil por la copia de la nube. Antes se descargará una copia local de seguridad. ¿Continuar?":"I dati reali di questo dispositivo saranno sostituiti dalla copia cloud. Prima verrà scaricato un backup locale. Continuare?"});
 Object.assign(labels.pt,{"¿Olvidaste la contraseña?":"Esqueceste-te da palavra-passe?","Nueva contraseña":"Nova palavra-passe","Guardar nueva contraseña":"Guardar nova palavra-passe","Introduce tu correo electrónico para recuperar la contraseña.":"Introduz o teu endereço de e-mail para recuperar a palavra-passe.","Escribe tu nueva contraseña.":"Introduz a tua nova palavra-passe.","La contraseña debe tener al menos 8 caracteres.":"A palavra-passe deve ter pelo menos 8 caracteres.","Contraseña actualizada.":"Palavra-passe atualizada.","La copia en la nube ha cambiado desde la última sincronización. Elige qué versión conservar.":"A cópia na nuvem mudou. Escolhe qual versão manter.","Sin conexión. Tus cambios siguen guardados en este móvil y se sincronizarán cuando vuelva internet.":"Sem ligação. As alterações continuam guardadas neste dispositivo e serão sincronizadas quando a internet voltar.","Esto sustituirá los datos reales de este móvil por la copia de la nube. Antes se descargará una copia local de seguridad. ¿Continuar?":"Os dados reais deste dispositivo serão substituídos pela cópia da nuvem. Primeiro será descarregada uma cópia local. Continuar?"});
 
+
+Object.assign(labels.en,{
+"¿Cuántas repeticiones más podrías hacer al terminar la última serie?":"How many more reps could you do after your final set?",
+"Elige tu esfuerzo":"Choose your effort",
+"No podría hacer ninguna más (fallo)":"I could not do another rep (failure)",
+"1 repetición más":"1 more rep","2 repeticiones más":"2 more reps","3 repeticiones más":"3 more reps","4 repeticiones más":"4 more reps","5 o más repeticiones":"5 or more reps",
+"Esfuerzo muy alto: no llegues al fallo de forma habitual. Reduce un poco la carga o las repeticiones si pierdes técnica.":"Very high effort: avoid regularly training to failure. Reduce the weight or reps if your technique suffers.",
+"Has trabajado más cerca del límite de lo previsto. Mantén o reduce ligeramente la carga para respetar la fase.":"You worked closer to your limit than planned. Keep or slightly reduce the weight to respect this phase.",
+"Te han quedado muchas repeticiones. Puedes probar el incremento mínimo de carga en la próxima sesión.":"You had plenty of reps in reserve. You can try the smallest weight increase next session.",
+"Te ha quedado bastante margen. Primero intenta completar el rango de repeticiones antes de subir carga.":"You had plenty in reserve. First aim to complete the rep range before increasing the weight.",
+"Esfuerzo adecuado para esta fase. Mantén la carga y busca mejorar poco a poco, sin perder técnica.":"Effort is appropriate for this phase. Keep the weight and aim for gradual progress without losing technique."
+});
+Object.assign(labels.fr,{
+"¿Cuántas repeticiones más podrías hacer al terminar la última serie?":"Combien de répétitions pourrais-tu encore faire après ta dernière série ?",
+"Elige tu esfuerzo":"Choisis ton effort","No podría hacer ninguna más (fallo)":"Aucune répétition supplémentaire (échec)","1 repetición más":"1 répétition de plus","2 repeticiones más":"2 répétitions de plus","3 repeticiones más":"3 répétitions de plus","4 repeticiones más":"4 répétitions de plus","5 o más repeticiones":"5 répétitions ou plus",
+"Esfuerzo muy alto: no llegues al fallo de forma habitual. Reduce un poco la carga o las repeticiones si pierdes técnica.":"Effort très élevé : évite l'échec régulier. Réduis légèrement la charge ou les répétitions si ta technique se dégrade.",
+"Has trabajado más cerca del límite de lo previsto. Mantén o reduce ligeramente la carga para respetar la fase.":"Tu as travaillé plus près de ta limite que prévu. Garde ou réduis légèrement la charge pour respecter cette phase.",
+"Te han quedado muchas repeticiones. Puedes probar el incremento mínimo de carga en la próxima sesión.":"Il te restait beaucoup de répétitions. Essaie la plus petite augmentation de charge à la prochaine séance.",
+"Te ha quedado bastante margen. Primero intenta completar el rango de repeticiones antes de subir carga.":"Il te restait une bonne marge. Atteins d'abord la plage de répétitions avant d'augmenter la charge.",
+"Esfuerzo adecuado para esta fase. Mantén la carga y busca mejorar poco a poco, sin perder técnica.":"Effort adapté à cette phase. Garde la charge et progresse progressivement sans perdre la technique."
+});
+Object.assign(labels.de,{
+"¿Cuántas repeticiones más podrías hacer al terminar la última serie?":"Wie viele Wiederholungen könntest du nach deinem letzten Satz noch schaffen?",
+"Elige tu esfuerzo":"Wähle deine Anstrengung","No podría hacer ninguna más (fallo)":"Keine weitere Wiederholung möglich (Muskelversagen)","1 repetición más":"1 weitere Wiederholung","2 repeticiones más":"2 weitere Wiederholungen","3 repeticiones más":"3 weitere Wiederholungen","4 repeticiones más":"4 weitere Wiederholungen","5 o más repeticiones":"5 oder mehr Wiederholungen",
+"Esfuerzo muy alto: no llegues al fallo de forma habitual. Reduce un poco la carga o las repeticiones si pierdes técnica.":"Sehr hohe Belastung: Trainiere nicht regelmäßig bis zum Muskelversagen. Reduziere Gewicht oder Wiederholungen, wenn die Technik leidet.",
+"Has trabajado más cerca del límite de lo previsto. Mantén o reduce ligeramente la carga para respetar la fase.":"Du warst näher an deiner Grenze als geplant. Behalte das Gewicht bei oder reduziere es leicht.",
+"Te han quedado muchas repeticiones. Puedes probar el incremento mínimo de carga en la próxima sesión.":"Es waren noch viele Wiederholungen möglich. Probiere beim nächsten Training die kleinste Gewichtserhöhung.",
+"Te ha quedado bastante margen. Primero intenta completar el rango de repeticiones antes de subir carga.":"Du hattest noch viel Reserve. Erreiche zuerst den Wiederholungsbereich, bevor du das Gewicht erhöhst.",
+"Esfuerzo adecuado para esta fase. Mantén la carga y busca mejorar poco a poco, sin perder técnica.":"Die Belastung passt zu dieser Phase. Behalte das Gewicht bei und steigere dich schrittweise mit sauberer Technik."
+});
+Object.assign(labels.it,{
+"¿Cuántas repeticiones más podrías hacer al terminar la última serie?":"Quante ripetizioni in più potresti fare dopo l'ultima serie?",
+"Elige tu esfuerzo":"Scegli il tuo livello di sforzo","No podría hacer ninguna más (fallo)":"Non riuscirei a fare altre ripetizioni (cedimento)","1 repetición más":"1 ripetizione in più","2 repeticiones más":"2 ripetizioni in più","3 repeticiones más":"3 ripetizioni in più","4 repeticiones más":"4 ripetizioni in più","5 o más repeticiones":"5 o più ripetizioni",
+"Esfuerzo muy alto: no llegues al fallo de forma habitual. Reduce un poco la carga o las repeticiones si pierdes técnica.":"Sforzo molto elevato: evita di allenarti regolarmente fino al cedimento. Riduci il carico o le ripetizioni se perdi la tecnica.",
+"Has trabajado más cerca del límite de lo previsto. Mantén o reduce ligeramente la carga para respetar la fase.":"Hai lavorato più vicino al limite del previsto. Mantieni o riduci leggermente il carico.",
+"Te han quedado muchas repeticiones. Puedes probar el incremento mínimo de carga en la próxima sesión.":"Ti restavano molte ripetizioni. Prova il minimo aumento di carico nella prossima sessione.",
+"Te ha quedado bastante margen. Primero intenta completar el rango de repeticiones antes de subir carga.":"Avevi ancora molto margine. Completa prima l'intervallo di ripetizioni prima di aumentare il carico.",
+"Esfuerzo adecuado para esta fase. Mantén la carga y busca mejorar poco a poco, sin perder técnica.":"Sforzo adeguato per questa fase. Mantieni il carico e migliora gradualmente senza perdere la tecnica."
+});
+Object.assign(labels.pt,{
+"¿Cuántas repeticiones más podrías hacer al terminar la última serie?":"Quantas repetições a mais conseguirias fazer depois da última série?",
+"Elige tu esfuerzo":"Escolhe o teu esforço","No podría hacer ninguna más (fallo)":"Não conseguiria fazer mais nenhuma (falha)","1 repetición más":"Mais 1 repetição","2 repeticiones más":"Mais 2 repetições","3 repeticiones más":"Mais 3 repetições","4 repeticiones más":"Mais 4 repetições","5 o más repeticiones":"5 ou mais repetições",
+"Esfuerzo muy alto: no llegues al fallo de forma habitual. Reduce un poco la carga o las repeticiones si pierdes técnica.":"Esforço muito elevado: evita treinar regularmente até à falha. Reduz um pouco a carga ou as repetições se perderes a técnica.",
+"Has trabajado más cerca del límite de lo previsto. Mantén o reduce ligeramente la carga para respetar la fase.":"Trabalhaste mais perto do limite do que o previsto. Mantém ou reduz ligeiramente a carga.",
+"Te han quedado muchas repeticiones. Puedes probar el incremento mínimo de carga en la próxima sesión.":"Ainda tinhas muitas repetições. Experimenta o menor aumento de carga na próxima sessão.",
+"Te ha quedado bastante margen. Primero intenta completar el rango de repeticiones antes de subir carga.":"Ainda tinhas bastante margem. Primeiro completa o intervalo de repetições antes de aumentar a carga.",
+"Esfuerzo adecuado para esta fase. Mantén la carga y busca mejorar poco a poco, sin perder técnica.":"Esforço adequado para esta fase. Mantém a carga e melhora gradualmente sem perder a técnica."
+});
+
 const names={es:"Español",en:"English",fr:"Français",de:"Deutsch",it:"Italiano",pt:"Português"};
 const supportedLanguages=["es","en","fr","de","it","pt"];
  let lang=localStorage.getItem("ge_language")||"es";
