@@ -7,7 +7,7 @@
 | Área | Comprobación | Resultado |
 |---|---|---|
 | Modo de pruebas | Activar, usar datos ficticios y salir sin mezclar datos reales | Correcto |
-| Datos reales | Conservación de peso y objetivo reales al trabajar en pruebas | Correcto |
+| Datos reales | Conservación de peso y objetivo reales al trabajar en pruebas | Correcto en pruebas anteriores; pendiente de verificación específica tras restauración |
 | Temporizador | Iniciar sesión, avance del cronómetro y registrar ejercicios | Correcto |
 | Misión diaria | Marcar tarea, navegar y reabrir conservando el estado | Correcto |
 | Supervivencia | Generar retos, navegar, marcar reto y actualizar contador | Correcto |
@@ -17,6 +17,8 @@
 | Historial de cargas | Mostrar carga, repeticiones, RIR y recomendación | Correcto |
 | Idiomas | Revisión visual de ES, EN, FR, DE, IT y PT | Realizada según confirmación del usuario |
 | Actualización | Instalación manual anterior conservó cuenta y peso | Correcto |
+| Exportación JSON | Archivo descargado desde Progreso y contenido básico revisado | Correcto |
+| Restauración JSON | Mensaje «Copia restaurada correctamente»; modo de pruebas siguió activo y reaparecieron 2 sesiones y 5 registros ficticios | Correcto |
 
 ## Ejemplo de sesión RIR comprobada
 - Press de pecho: 30 kg, 12/12 repeticiones, RIR 3; consejo de esfuerzo adecuado.
@@ -24,7 +26,7 @@
 - Remo: 40 kg, 12/12 repeticiones, RIR 5+; recomendación de probar un incremento mínimo.
 
 ## Pendiente de ejecución
-- Exportación JSON y restauración en modo de pruebas.
+- Verificar que los datos reales siguen intactos después de la restauración de la copia de prueba.
 - Recuperación de cuenta desde otro dispositivo.
 - Cambio real de contraseña y verificación del acceso.
 - Prueba de «Más tarde» y «Actualizar ahora» cuando exista una versión posterior.
