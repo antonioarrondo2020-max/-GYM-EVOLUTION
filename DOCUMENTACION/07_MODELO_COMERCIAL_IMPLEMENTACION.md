@@ -1,7 +1,7 @@
 # GYM EVOLUTION — Especificación técnica Gratis/Premium
 
 Fecha: 28/11/2026  
-Estado: alcance comercial y matriz Gratis/Premium aprobados; implementación técnica de permisos y pagos todavía pendiente.
+Estado: matriz aprobada e interfaz informativa V7.5 publicada; permisos de servidor, RLS, prueba y pagos todavía pendientes.
 
 ## Decisiones de producto vigentes
 - Gratis: perfil y objetivos básicos; rutinas y registro de entrenamientos; historial básico y seguimiento de peso; retos básicos; guía general de alimentación y calculadora básica/orientativa de calorías.
@@ -50,7 +50,7 @@ Estado: alcance comercial y matriz Gratis/Premium aprobados; implementación té
 - No se ha creado ni aplicado una migración SQL o política RLS de suscripciones.
 - No hay Edge Function de checkout/webhook ni servicio remoto de IA.
 - La distribución de nutrición queda decidida: guía general y calculadora básica/orientativa Gratis; objetivos/macros personalizados, menú con cantidades, sustituciones y lista de compra Premium. Antes de bloquear funciones existentes, implementar y probar permisos seguros y comprobar la experiencia Gratis.
-- No se debe cambiar la versión publicada ni bloquear funciones existentes hasta aprobar y probar la matriz final.
+- La versión visible V7.5 incorpora la tarjeta informativa de planes. No se deben bloquear funciones existentes hasta aplicar y probar los permisos seguros de servidor.
 
 ## Resultado de esta auditoría
 Se ha inspeccionado el frontend publicado y se han separado las funciones que ya existen de las funciones Premium que todavía no existen. Esta especificación no modifica datos de usuarios, autenticación, Supabase ni la aplicación publicada.
@@ -59,3 +59,11 @@ Se ha inspeccionado el frontend publicado y se han separado las funciones que ya
 ## Aprobación de alcance — 28/11/2026
 
 El usuario aprobó la distribución recomendada Gratis/Premium. La modalidad Gratis debe seguir siendo útil para entrenar y llevar un seguimiento básico. La modalidad Premium aporta personalización nutricional, análisis avanzado, retos especiales y EVO AI personalizado cuando exista un servicio real. No se restringirá ninguna función de la app publicada hasta que los permisos estén implementados en servidor y probados. Esta aprobación no autoriza activar cobros, contratar servicios ni introducir claves privadas.
+
+
+## Actualización de interfaz — 28/11/2026
+- Se incorpora en Perfil una tarjeta informativa de planes: Gratis permanente y Premium a 4,99 €/mes.
+- Premium se presenta como bloqueado temporalmente; se muestra la prueba voluntaria de 7 días como futura, sin botón funcional ni inicio automático.
+- Se informa de que no hay cobros y de que las herramientas ya disponibles no se restringirán hasta que los permisos estén protegidos y probados en servidor.
+- La interfaz se traduce en ES, EN, FR, DE, IT y PT.
+- La pantalla no constituye todavía un control de acceso: el estado Gratis/Premium real requiere aplicar y validar la migración SQL, RLS y un servicio de servidor. No hay pagos ni prueba activa.
