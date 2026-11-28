@@ -19,6 +19,7 @@
 - Organización documental iniciada el 28/11/2026.
 - Cambio real de contraseña y nuevo inicio de sesión confirmados el 28/11/2026.
 - Exportación y restauración JSON, con aislamiento de datos reales confirmado el 28/11/2026.
+- Recuperación remota desde una ventana de incógnito del mismo móvil: la cuenta detectó los datos de Supabase, descargó una copia local previa, completó la restauración y se verificaron peso 49,9 kg y objetivo 70 kg. Resultado correcto; no equivale a probar otro teléfono físico.
 - Publicación V7.4 completada con GitHub Actions #255 (run 46169102710).
 - La aplicación mostró V7.4 en cabecera y pie y conservó esa versión después de cerrar y volver a abrir.
 - El botón «Más tarde» ocultó el aviso. La prueba no permite confirmar si aplazó la instalación porque no se registró la versión anterior al pulsarlo.
@@ -26,7 +27,7 @@
 ## Estado de pruebas
 - Las pruebas de contraseña, exportación/restauración, entrenamiento ficticio, temporizador, RIR, misión diaria, Supervivencia e idiomas constan como realizadas; no repetirlas.
 - La prueba de entrenamiento real y sincronización de una sesión real sigue pendiente; no confundirla con la sesión ficticia ya validada.
-- La recuperación de cuenta en otro dispositivo, iPhone y cierre técnico de planes gratuito/de pago siguen pendientes.
+- La recuperación en almacenamiento privado/incógnito del mismo móvil se completó el 28/11/2026; una prueba en otro dispositivo físico sigue pendiente. iPhone/Safari y cierre técnico de planes gratuito/de pago también siguen pendientes.
 
 ## Referencias técnicas
 - Rama: `main`.
