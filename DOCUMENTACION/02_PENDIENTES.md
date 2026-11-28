@@ -42,3 +42,9 @@ Esta lista se contrasta con el historial de conversación y las pruebas confirma
 - No restaurar copias de prueba sobre datos reales.
 - No pedir ni guardar contraseñas, tokens o claves privadas.
 - Cuando se complete una tarea pendiente, actualizar esta lista y el registro de pruebas.
+
+
+## Sincronización: corrección publicada el 28/11/2026
+- La gestión de cambios durante una subida y la conservación del mensaje de error se han corregido en el código y publicado mediante GitHub Actions #46171949300 (resultado success).
+- La caché publicada del Service Worker es `gym-evolution-v97`.
+- Sigue pendiente comprobar con datos reales que un cambio llega a Supabase y permanece disponible al recuperar la cuenta. No se considera completada por la revisión del código ni por la publicación.
