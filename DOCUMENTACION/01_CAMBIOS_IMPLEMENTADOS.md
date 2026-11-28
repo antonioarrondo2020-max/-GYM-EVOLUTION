@@ -46,3 +46,10 @@ Este documento recoge las funciones implementadas y las comprobaciones registrad
 - Datos de prueba: `ge_test_v1`.
 - Indicador del modo de prueba: `ge_test_mode`.
 - El respaldo de datos no debe contener contraseñas ni claves privadas.
+
+
+## Sincronización con Supabase
+- Se corrigió la gestión de cambios que llegan mientras ya hay una subida en curso: quedan marcados como pendientes y, tras una subida correcta, se programa otro envío.
+- Se conserva el estado final de sincronización para que un error no quede oculto por el mensaje genérico de sesión activa.
+- Publicado con Service Worker `gym-evolution-v97`.
+- La corrección de código no sustituye la prueba real de extremo a extremo, que sigue pendiente.
