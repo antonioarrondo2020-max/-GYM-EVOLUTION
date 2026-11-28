@@ -1,6 +1,6 @@
 # GYM EVOLUTION — Manual breve de usuario
 
-Última actualización: 28/11/2026
+Última actualización: 29/11/2026
 
 ## Navegación
 La aplicación incluye Inicio, Rutina, Nutrición, EVO AI, Progreso y Perfil.
@@ -31,7 +31,14 @@ En Perfil puedes consultar el estado de sincronización. No compartas contraseñ
 
 ## Actualizaciones
 Cuando aparezca un aviso:
-- «Más tarde» aplaza la actualización.
-- «Actualizar ahora» inicia la instalación y puede recargar la aplicación.
+- «Más tarde» oculta el aviso. En las pruebas registradas no se pudo demostrar que aplazara la instalación; no debe interpretarse como garantía de aplazamiento.
+- «Actualizar ahora» solicita la activación de la versión pendiente y puede recargar la aplicación.
 
 No cierres la aplicación mientras se está aplicando una actualización.
+
+
+## Plan de cuenta
+En Perfil puedes consultar el plan asociado a tu cuenta. La cuenta creadora muestra «CREADOR · PREMIUM VITALICIO». La tarjeta de plan no significa que estén activos los pagos, las pruebas gratuitas ni todos los módulos Premium. No compartas credenciales ni claves.
+
+## Privacidad y eliminación de cuenta
+Cerrar sesión no elimina los datos locales ni las copias JSON descargadas. La función de eliminación completa de cuenta todavía no está disponible. No interpretes el cierre de sesión como una solicitud de supresión.
