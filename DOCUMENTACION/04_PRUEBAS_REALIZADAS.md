@@ -7,7 +7,7 @@
 | Área | Comprobación | Resultado |
 |---|---|---|
 | Modo de pruebas | Activar, usar datos ficticios y salir sin mezclar datos reales | Correcto |
-| Datos reales | Tras restaurar el JSON de prueba y salir del modo de pruebas, el peso real 49,9 kg (26/11/2026) seguía presente y no aparecían sesiones ni ejercicios ficticios | Correcto |
+| Datos reales | Tras restaurar el JSON de prueba y salir del modo de pruebas, se conservaron el peso real 49,9 kg (26/11/2026) y el objetivo de 70 kg; no aparecían sesiones ni ejercicios ficticios | Correcto |
 | Temporizador | Iniciar sesión, avance del cronómetro y registrar ejercicios | Correcto |
 | Misión diaria | Marcar tarea, navegar y reabrir conservando el estado | Correcto |
 | Supervivencia | Generar retos, navegar, marcar reto y actualizar contador | Correcto |
@@ -19,7 +19,7 @@
 | Actualización | Instalación manual anterior conservó cuenta y peso | Correcto |
 | Exportación JSON | Archivo descargado desde Progreso y contenido básico revisado | Correcto |
 | Restauración JSON | Mensaje «Copia restaurada correctamente»; modo de pruebas siguió activo y reaparecieron 2 sesiones y 5 registros ficticios | Correcto |
-| Aislamiento tras restauración | Al volver al modo normal se conservó el peso real y no se mezclaron los registros ficticios | Correcto |
+| Aislamiento tras restauración | Al volver al modo normal se conservaron peso y objetivo reales y no se mezclaron los registros ficticios | Correcto |
 
 ## Ejemplo de sesión RIR comprobada
 - Press de pecho: 30 kg, 12/12 repeticiones, RIR 3; consejo de esfuerzo adecuado.
