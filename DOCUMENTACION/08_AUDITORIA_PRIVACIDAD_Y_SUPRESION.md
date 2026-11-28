@@ -85,3 +85,49 @@ Revisión de almacenamiento local: inspección estática completada; aislamiento
 Eliminación de cuenta: NO implementada.  
 Revisión jurídica: pendiente.  
 No declarar cumplimiento RGPD/LSSI completo hasta finalizar las comprobaciones y la revisión profesional.
+
+## 9. Segunda pasada de flujo frontend: aislamiento local por cuenta (29/11/2026)
+
+Se ha inspeccionado el flujo real de arranque, persistencia, autenticación, sincronización y modo de pruebas en `index.html` (rama `main`, blob SHA `18e007054d569173081029751279c2ac8b14bc88`).
+
+### Secuencia actual observada
+1. Al cargar el script, se lee `ge_test_mode`; después se carga inmediatamente `ge_test_v1` o `ge_v5` (con fallback a `ge_v4/ge_v3/ge_v2`).
+2. Se inicializan y muestran vistas con esos datos locales.
+3. Solo al final del script se ejecuta `cloudInit()`, que recupera la sesión Supabase y llama a `cloudHandleSession()`.
+4. Por tanto, el contenido local se carga y puede renderizarse antes de saber qué cuenta está autenticada.
+5. `cloudSyncEnabled()` exige cuenta, resolución y coincidencia de `ge_cloud_sync_user`; esto protege el envío automático, pero no impide que el contenido global local se muestre antes de resolver la identidad.
+6. `cloudLogout` cierra la sesión Supabase, pero mantiene `ge_v5` y los datos en memoria.
+7. `ge_test_v1` y `ge_test_mode` están separados del conjunto principal. Entrar/salir del modo prueba modifica esas claves y vuelve a cargar el conjunto principal.
+
+### Riesgo confirmado por inspección
+`ge_v5` es una clave compartida, no una clave por usuario. Si se usa el mismo perfil del navegador con distintas cuentas, los datos locales de una cuenta pueden permanecer visibles mientras se resuelve la nueva sesión o presentarse como datos locales disponibles para otra cuenta. La comprobación de sincronización reduce el riesgo de escritura automática, pero no soluciona la exposición local ni garantiza que el usuario no elija manualmente guardar el conjunto equivocado.
+
+### Diseño obligatorio antes de modificar el frontend
+- No cambiar todavía `persist()` de forma aislada: la carga inicial, el renderizado, la autenticación, los conflictos y el modo prueba deben migrar juntos.
+- Introducir almacenamiento principal separado por identidad, con claves derivadas de UID autenticado; mantener un espacio independiente para datos de invitado y conservar el modo prueba aislado.
+- No usar el correo como identificador de almacenamiento; usar el UID Supabase.
+- Bloquear la presentación/edición del conjunto principal hasta resolver la sesión inicial y seleccionar el espacio local correcto.
+- Migrar `ge_v5` al espacio de la cuenta solo si existe una asociación previa verificable `ge_cloud_sync_user === UID`. Si no hay asociación inequívoca, conservar el conjunto antiguo intacto y ofrecer una decisión explícita; nunca asignarlo automáticamente a una cuenta distinta.
+- Si no hay sesión, no mostrar un `ge_v5` que esté marcado como perteneciente a otra cuenta. Los datos antiguos sin propietario deben tratarse como legado/ invitado y no subirse a una cuenta sin consentimiento.
+- Conservar `activeSession` en la migración local aunque no se incluya en `cloudSnapshot()`.
+- No borrar las claves antiguas durante la primera migración. Mantenerlas como respaldo hasta verificar carga, guardado, restauración, cambio de cuenta, cierre de sesión y modo prueba.
+- Al cambiar de UID, detener temporizadores y guardados pendientes, cambiar el conjunto de datos en memoria y volver a renderizar antes de habilitar edición.
+- El botón de cierre de sesión debe dejar la app en espacio invitado vacío o en pantalla de acceso, sin exponer los datos de la cuenta anterior.
+- La eliminación remota de cuenta solo podrá limpiar las claves locales identificadas con ese UID, después de confirmación de servidor; no debe borrar el espacio de invitado, otras cuentas, el modo prueba ni archivos JSON descargados.
+
+### Plan de implementación y validación
+1. Preparar una copia de seguridad local antes de cualquier migración; no pedir al usuario que comparta el archivo ni su contenido.
+2. Implementar una capa única de carga/guardado con espacios `guest`, `user:<uid>` y `test`, con migración conservadora y sin borrar claves antiguas.
+3. Hacer que la resolución inicial de Auth preceda a la carga y renderizado de datos personales.
+4. Adaptar login, registro, recuperación, logout, sincronización, restauración y entrada/salida de modo prueba a esa capa.
+5. Probar con dos identidades de prueba distintas, sesión sin autenticar, cambio de cuenta, offline, conflicto nube/local, sesión activa y modo prueba. No usar la cuenta real del creador para pruebas destructivas ni borrar datos reales.
+6. Solo después de validar la migración y el aislamiento, implementar la función de eliminación de cuenta.
+
+### Estado de esta pasada
+- [x] Se identificó el orden de arranque y el uso de la clave local global.
+- [x] Se confirmó que el cierre de sesión no cambia ni elimina el conjunto local.
+- [x] Se definió la migración conservadora y el aislamiento requerido.
+- [ ] Implementación frontend pendiente.
+- [ ] Pruebas con identidades separadas pendientes.
+
+Este hallazgo es una prioridad de privacidad. No se ha modificado el frontend ni ningún dato de usuario en esta pasada.
