@@ -102,7 +102,7 @@ El usuario no dispone de un iPhone. Se completa la auditoría estática de los a
 - [x] Relaciones a `auth.users` verificadas: las tres tablas de aplicación usan `ON DELETE CASCADE`.
 - [x] Funciones y trigger de creación revisados: `handle_new_user_entitlement`, `rls_auto_enable` y trigger AFTER INSERT en `auth.users`.
 - [x] Almacenamiento local inspeccionado: `ge_v5`, claves antiguas `ge_v4/ge_v3/ge_v2`, modo prueba `ge_test_v1` y metadatos de sincronización.
-- [ ] Diseñar e implementar aislamiento local por cuenta, con migración segura de los datos existentes y sin sobrescribir conflictos.
+- [x] Segunda pasada de inspección del arranque, persistencia, autenticación, sincronización y modo de pruebas: confirmado que `ge_v5` se carga antes de resolver la sesión y es una clave global. Diseño conservador de migración documentado en `DOCUMENTACION/08_AUDITORIA_PRIVACIDAD_Y_SUPRESION.md`.\n- [ ] Implementar aislamiento local por cuenta y migración segura de los datos existentes, sin sobrescribir conflictos ni borrar las claves antiguas antes de validar.
 - [ ] Crear y desplegar una Supabase Edge Function segura para eliminar únicamente la cuenta autenticada; secreto service_role solo en servidor.
 - [ ] Integrar solicitud, explicación, confirmación y resultado de eliminación en Perfil.
 - [ ] Limpiar datos locales y metadatos de esa cuenta solo después de confirmación remota; preservar otras cuentas y modo de pruebas.
