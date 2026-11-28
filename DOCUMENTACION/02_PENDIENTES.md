@@ -5,10 +5,10 @@
 Esta lista evita repetir comprobaciones ya realizadas. Solo se marcará una tarea como completada cuando exista confirmación verificable.
 
 ## 1. Copia de seguridad y restauración en modo de pruebas
-- [ ] Generar una copia JSON desde Progreso y confirmar que el archivo se descarga correctamente.
-- [ ] Comprobar el contenido básico del JSON sin compartir datos privados.
-- [ ] Restaurar esa copia únicamente con el modo de pruebas activo.
-- [ ] Confirmar que los datos ficticios se recuperan y que los datos reales permanecen intactos.
+- [x] Generar una copia JSON desde Progreso y confirmar que el archivo se descarga correctamente.
+- [x] Comprobar el contenido básico del JSON sin compartir datos privados.
+- [x] Restaurar esa copia únicamente con el modo de pruebas activo.
+- [ ] Verificar por separado que los datos reales siguen intactos después de la restauración.
 
 ## 2. Recuperación de cuenta en otro dispositivo
 - [ ] Probar el acceso/recuperación desde otro dispositivo o una sesión privada, sin cerrar la sesión principal.
@@ -30,5 +30,6 @@ Esta lista evita repetir comprobaciones ya realizadas. Solo se marcará una tare
 - Temporizador y registro de ejercicios.
 - Revisión visual de los seis idiomas.
 - Actualización manual anterior: se pulsó «Actualizar ahora» y se conservó la cuenta y el peso registrado.
+- Exportación JSON, inspección básica y restauración en modo de pruebas (28/11/2026).
 
 Estas pruebas constan como realizadas en el historial del proyecto. Si se detecta un fallo nuevo, se abrirá una incidencia concreta en lugar de repetir toda la batería.
