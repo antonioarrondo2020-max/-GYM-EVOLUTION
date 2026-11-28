@@ -112,3 +112,13 @@
 - Se aclaró que la lectura del plan y el beneficio vitalicio del creador están verificados, pero no equivalen a disponer de panel administrativo, pagos o módulos Premium completos.
 - Se precisó el resultado no concluyente de «Más tarde»: solo está comprobado que oculta el aviso.
 - Se mantiene abierta la auditoría de privacidad/supresión y la revisión por abogado especializado antes de publicar textos legales.
+
+
+## 29/11/2026 — Primera fase de aislamiento local por cuenta
+- Se añadió almacenamiento local por UID de Supabase y un espacio separado para invitado; el modo de pruebas mantiene sus claves propias.
+- El arranque normal muestra una pantalla de espera hasta resolver la sesión y cargar el conjunto de datos correspondiente.
+- El cierre de sesión cambia al espacio invitado y evita dejar visible el conjunto de la cuenta anterior.
+- Migración conservadora desde ge_v5: solo con coincidencia del UID propietario; la clave antigua no se elimina.
+- Se conserva activeSession local. La migración voluntaria de datos invitados a una cuenta queda pendiente.
+- Service Worker incrementado a gym-evolution-v100.
+- La implementación aún no está validada en móvil ni con dos cuentas de prueba; no se declara lista para producción.
