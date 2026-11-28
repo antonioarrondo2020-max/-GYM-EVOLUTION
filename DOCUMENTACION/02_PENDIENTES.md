@@ -61,3 +61,7 @@ Esta lista se contrasta con el historial de conversación y las pruebas confirma
 - EVO AI: alcance actual local confirmado. La conexión remota no está implementada y permanece aplazada deliberadamente con presupuesto de IA 0 €/mes.
 - iOS/PWA: los archivos incluyen configuración básica compatible con instalación PWA en iOS, pero falta la prueba funcional en Safari de un iPhone físico.
 - Modelo comercial: decisiones de producto y precio ya estaban acordadas; falta implementar y probar técnicamente suscripciones y permisos. No hay que volver a decidir desde cero el precio ni las funciones acordadas.
+
+
+### Límite de validación iOS
+El usuario no dispone de un iPhone. Se completa la auditoría estática de los archivos, pero queda pendiente la prueba física en Safari y la instalación/apertura standalone. No comprar ni solicitar un dispositivo para esta comprobación.
