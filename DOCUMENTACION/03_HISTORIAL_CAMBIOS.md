@@ -57,3 +57,11 @@
 - Se confirmó `display: standalone`, `start_url`/`scope`, iconos 192/512, `apple-touch-icon`, metadatos Apple, `viewport-fit=cover`, uso de safe-area y Service Worker.
 - No se detectó una incompatibilidad evidente en la inspección estática; esto no certifica el comportamiento en Safari real.
 - El usuario no dispone de iPhone. La prueba física en Safari y «Añadir a pantalla de inicio» queda pendiente por falta de dispositivo; no se considera superada.
+
+
+## 28/11/2026 — Diseño inicial de implementación Gratis/Premium
+- Inspeccionadas las secciones actuales de perfil, rutina, nutrición, EVO AI, progreso y retos.
+- Documentada la matriz Gratis/Premium, distinguiendo lo que ya existe de los módulos Premium futuros.
+- Especificada una arquitectura con entitlement en servidor, Gratis por defecto, RLS, comprobación de permisos en servicios remotos y webhooks verificados para una futura pasarela.
+- No se eligió proveedor de pagos ni se activaron cobros. No se modificó el código de la aplicación ni la base de datos.
+- Documento nuevo: `DOCUMENTACION/07_MODELO_COMERCIAL_IMPLEMENTACION.md`.
