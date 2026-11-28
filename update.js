@@ -2,148 +2,114 @@
   if (!("serviceWorker" in navigator) || !location.protocol.startsWith("http")) return;
 
   const messages = {
-    es: {
-      notice:"GYM EVOLUTION: nueva actualización disponible.", update:"ACTUALIZAR AHORA",
-      activating:"Activando actualización…", updating:"ACTUALIZANDO…", retry:"REINTENTAR",
-      checking:"COMPROBANDO…", searching:"Buscando e instalando la actualización…",
-      reload:"Recargando la aplicación para comprobar la versión publicada…",
-      failed:"No se pudo completar la actualización. Comprueba tu conexión e inténtalo de nuevo.",
-      retryUpdate:"REINTENTAR ACTUALIZACIÓN", installFailed:"No se pudo instalar. Pulsa para reintentar."
-    },
-    en: {
-      notice:"GYM EVOLUTION: a new update is available.", update:"UPDATE NOW",
-      activating:"Activating update…", updating:"UPDATING…", retry:"RETRY",
-      checking:"CHECKING…", searching:"Checking for and installing the update…",
-      reload:"Reloading the app to check the published version…",
-      failed:"The update could not be completed. Check your connection and try again.",
-      retryUpdate:"RETRY UPDATE", installFailed:"Could not install. Tap to retry."
-    },
-    fr: {
-      notice:"GYM EVOLUTION : une nouvelle mise à jour est disponible.", update:"METTRE À JOUR",
-      activating:"Activation de la mise à jour…", updating:"MISE À JOUR…", retry:"RÉESSAYER",
-      checking:"VÉRIFICATION…", searching:"Recherche et installation de la mise à jour…",
-      reload:"Rechargement de l’application pour vérifier la version publiée…",
-      failed:"La mise à jour a échoué. Vérifiez votre connexion et réessayez.",
-      retryUpdate:"RÉESSAYER LA MISE À JOUR", installFailed:"Installation impossible. Appuyez pour réessayer."
-    },
-    de: {
-      notice:"GYM EVOLUTION: Ein neues Update ist verfügbar.", update:"JETZT AKTUALISIEREN",
-      activating:"Update wird aktiviert…", updating:"AKTUALISIERUNG…", retry:"ERNEUT VERSUCHEN",
-      checking:"WIRD GEPRÜFT…", searching:"Update wird gesucht und installiert…",
-      reload:"App wird neu geladen, um die veröffentlichte Version zu prüfen…",
-      failed:"Das Update konnte nicht abgeschlossen werden. Prüfe deine Verbindung und versuche es erneut.",
-      retryUpdate:"UPDATE ERNEUT VERSUCHEN", installFailed:"Installation fehlgeschlagen. Zum erneuten Versuch tippen."
-    },
-    it: {
-      notice:"GYM EVOLUTION: è disponibile un nuovo aggiornamento.", update:"AGGIORNA ORA",
-      activating:"Attivazione dell’aggiornamento…", updating:"AGGIORNAMENTO…", retry:"RIPROVA",
-      checking:"CONTROLLO…", searching:"Ricerca e installazione dell’aggiornamento…",
-      reload:"Ricaricamento dell’app per verificare la versione pubblicata…",
-      failed:"Impossibile completare l’aggiornamento. Controlla la connessione e riprova.",
-      retryUpdate:"RIPROVA AGGIORNAMENTO", installFailed:"Installazione non riuscita. Tocca per riprovare."
-    },
-    pt: {
-      notice:"GYM EVOLUTION: está disponível uma nova atualização.", update:"ATUALIZAR AGORA",
-      activating:"A ativar a atualização…", updating:"A ATUALIZAR…", retry:"TENTAR NOVAMENTE",
-      checking:"A VERIFICAR…", searching:"A procurar e instalar a atualização…",
-      reload:"A recarregar a aplicação para verificar a versão publicada…",
-      failed:"Não foi possível concluir a atualização. Verifica a ligação e tenta novamente.",
-      retryUpdate:"TENTAR ATUALIZAR NOVAMENTE", installFailed:"Não foi possível instalar. Toca para tentar novamente."
-    }
+    es:{notice:"Hay una nueva versión de GYM EVOLUTION disponible.",update:"ACTUALIZAR AHORA",later:"MÁS TARDE",checking:"COMPROBANDO…",installing:"Preparando actualización…",activating:"Aplicando actualización…",noUpdate:"Ya tienes la última versión.",failed:"No se pudo comprobar la actualización. Comprueba tu conexión e inténtalo de nuevo.",retry:"REINTENTAR"},
+    en:{notice:"A new version of GYM EVOLUTION is available.",update:"UPDATE NOW",later:"LATER",checking:"CHECKING…",installing:"Preparing update…",activating:"Applying update…",noUpdate:"You already have the latest version.",failed:"Could not check for updates. Check your connection and try again.",retry:"RETRY"},
+    fr:{notice:"Une nouvelle version de GYM EVOLUTION est disponible.",update:"METTRE À JOUR",later:"PLUS TARD",checking:"VÉRIFICATION…",installing:"Préparation de la mise à jour…",activating:"Application de la mise à jour…",noUpdate:"Vous avez déjà la dernière version.",failed:"Impossible de vérifier les mises à jour. Vérifiez votre connexion et réessayez.",retry:"RÉESSAYER"},
+    de:{notice:"Eine neue Version von GYM EVOLUTION ist verfügbar.",update:"JETZT AKTUALISIEREN",later:"SPÄTER",checking:"WIRD GEPRÜFT…",installing:"Update wird vorbereitet…",activating:"Update wird angewendet…",noUpdate:"Du hast bereits die neueste Version.",failed:"Updates konnten nicht geprüft werden. Prüfe deine Verbindung und versuche es erneut.",retry:"ERNEUT VERSUCHEN"},
+    it:{notice:"È disponibile una nuova versione di GYM EVOLUTION.",update:"AGGIORNA ORA",later:"PIÙ TARDI",checking:"CONTROLLO…",installing:"Preparazione aggiornamento…",activating:"Applicazione aggiornamento…",noUpdate:"Hai già l’ultima versione.",failed:"Impossibile controllare gli aggiornamenti. Controlla la connessione e riprova.",retry:"RIPROVA"},
+    pt:{notice:"Está disponível uma nova versão do GYM EVOLUTION.",update:"ATUALIZAR AGORA",later:"MAIS TARDE",checking:"A VERIFICAR…",installing:"A preparar a atualização…",activating:"A aplicar a atualização…",noUpdate:"Já tens a versão mais recente.",failed:"Não foi possível verificar as atualizações. Verifica a ligação e tenta novamente.",retry:"TENTAR NOVAMENTE"}
   };
-  const current = () => messages[window.GymI18n?.language || "es"] || messages.es;
-  const notice = document.createElement("div");
-  notice.style.cssText = [
-    "position:fixed","left:12px","right:12px","bottom:16px","z-index:99999",
-    "background:#ff7900","color:#111","padding:16px","border-radius:14px",
-    "display:none","box-shadow:0 4px 20px #0008","font:600 15px system-ui"
-  ].join(";");
-  notice.innerHTML = '<div id="gymUpdateMessage" style="margin-bottom:10px"></div><button id="gymUpdateButton" style="background:#101010;color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:800"></button>';
+  const current=()=>messages[window.GymI18n?.language||"es"]||messages.es;
+  const notice=document.createElement("aside");
+  notice.setAttribute("role","status");
+  notice.style.cssText="position:fixed;left:12px;right:12px;bottom:16px;z-index:99999;background:#ff7900;color:#111;padding:15px;border-radius:14px;box-shadow:0 4px 20px #0008;font:600 14px system-ui;display:none";
+  const text=document.createElement("div");
+  text.style.marginBottom="10px";
+  const actions=document.createElement("div");
+  actions.style.cssText="display:flex;gap:8px;flex-wrap:wrap";
+  const update=document.createElement("button");
+  update.type="button";
+  update.style.cssText="background:#101010;color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:800";
+  const later=document.createElement("button");
+  later.type="button";
+  later.style.cssText="background:transparent;color:#111;border:1px solid #1118;border-radius:9px;padding:12px 16px;font-weight:700";
+  actions.append(update,later);
+  notice.append(text,actions);
 
-  let registrationRef = null;
-  let reloading = false;
-  const button = () => document.getElementById("gymUpdateButton");
-  const message = key => { const el=document.getElementById("gymUpdateMessage"); if(el){el.textContent=current()[key]||current().notice;el.dataset.messageKey=key;} };
-  const refreshText = () => {
-    const m=current(), el=document.getElementById("gymUpdateMessage"), b=button();
-    if(el){const key=el.dataset.messageKey||"notice";el.textContent=m[key]||m.notice;}
-    if(b){const key=b.dataset.labelKey||"update";b.textContent=m[key]||m.update;}
-  };
-  const showNotice = () => { if(!notice.isConnected)document.body.appendChild(notice); notice.style.display="block"; refreshText(); };
+  let registration=null;
+  let updateRequested=false;
+  let reloading=false;
+  let statusKey="notice";
+  let buttonKey="update";
 
-  const activate = worker => {
+  function refreshText(){
+    const m=current();
+    text.textContent=m[statusKey]||m.notice;
+    update.textContent=m[buttonKey]||m.update;
+    later.textContent=m.later;
+  }
+  function show(key="notice"){
+    statusKey=key;
+    if(!notice.isConnected)document.body.appendChild(notice);
+    notice.style.display="block";
+    refreshText();
+  }
+  function hide(){notice.style.display="none";}
+  function setBusy(key){
+    statusKey=key;buttonKey="checking";update.disabled=true;refreshText();
+  }
+  function resetButton(key="update"){
+    buttonKey=key;update.disabled=false;refreshText();
+  }
+  function activate(worker){
     if(!worker)return false;
-    message("activating");
-    const b=button(); if(b){b.disabled=true;b.textContent=current().updating;b.dataset.labelKey="updating";}
+    setBusy("activating");
     worker.postMessage({type:"SKIP_WAITING"});
     return true;
-  };
-
-  const activateWhenInstalled = registration => {
-    if(registration.waiting)return activate(registration.waiting);
-    const worker=registration.installing;
-    if(!worker)return false;
+  }
+  function watchInstalling(worker){
+    if(!worker)return;
     worker.addEventListener("statechange",()=>{
-      if(worker.state==="installed" && registration.waiting)activate(registration.waiting);
-      else if(worker.state==="redundant"){message("installFailed");const b=button();if(b){b.disabled=false;b.textContent=current().retry;b.dataset.labelKey="retry";}}
+      if(worker.state==="installed" && navigator.serviceWorker.controller){
+        if(updateRequested && registration?.waiting)activate(registration.waiting);
+        else if(!updateRequested)show("notice");
+      }else if(worker.state==="redundant" && updateRequested){
+        updateRequested=false;show("failed");resetButton("retry");
+      }
     });
-    return true;
-  };
+  }
 
-  const start = async () => {
+  async function checkForUpdate(){
+    updateRequested=true;
+    setBusy("checking");
+    try{
+      if(!registration)registration=await navigator.serviceWorker.getRegistration();
+      if(!registration)throw new Error("No service worker registration");
+      if(registration.waiting)return activate(registration.waiting);
+      if(registration.installing){watchInstalling(registration.installing);show("installing");return;}
+      await registration.update();
+      if(registration.waiting)return activate(registration.waiting);
+      if(registration.installing){watchInstalling(registration.installing);show("installing");return;}
+      updateRequested=false;show("noUpdate");resetButton("update");
+    }catch(error){
+      updateRequested=false;show("failed");resetButton("retry");
+    }
+  }
+
+  function start(){
     document.body.appendChild(notice);
     refreshText();
     window.addEventListener("gym-language-change",refreshText);
+    update.addEventListener("click",checkForUpdate);
+    later.addEventListener("click",hide);
     navigator.serviceWorker.addEventListener("controllerchange",()=>{
       if(reloading)return;
       reloading=true;
       location.reload();
     });
 
-    button().addEventListener("click",async()=>{
-      const b=button();b.disabled=true;b.textContent=current().checking;b.dataset.labelKey="checking";
-      message("searching");
-      try{
-        const registration=registrationRef||await navigator.serviceWorker.getRegistration();
-        if(!registration)throw new Error("No service worker registration");
-        registrationRef=registration;
-        if(registration.waiting){activate(registration.waiting);return;}
-        await registration.update();
-        if(registration.waiting){activate(registration.waiting);return;}
-        if(registration.installing){activateWhenInstalled(registration);return;}
-        message("reload");
-        location.reload();
-      }catch(error){
-        message("failed");
-        b.disabled=false;b.textContent=current().retryUpdate;b.dataset.labelKey="retryUpdate";
-      }
-    });
-
-    try{
-      registrationRef=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});
-      registrationRef.addEventListener("updatefound",()=>{
-        const worker=registrationRef.installing;
+    navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(async reg=>{
+      registration=reg;
+      reg.addEventListener("updatefound",()=>{
+        const worker=reg.installing;
         if(!worker)return;
-        worker.addEventListener("statechange",()=>{
-          if(worker.state==="installed" && navigator.serviceWorker.controller){
-            showNotice();
-            if(registrationRef.waiting)activate(registrationRef.waiting);
-          }
-        });
+        watchInstalling(worker);
       });
-      if(registrationRef.waiting && navigator.serviceWorker.controller){
-        showNotice();
-        activate(registrationRef.waiting);
-      }
-      await registrationRef.update();
-      if(registrationRef.waiting && navigator.serviceWorker.controller){
-        showNotice();
-        activate(registrationRef.waiting);
-      }
-    }catch(error){
-      // La aplicación sigue disponible online aunque falle el registro del Service Worker.
-    }
-  };
+      if(reg.waiting && navigator.serviceWorker.controller)show("notice");
+      try{await reg.update();}catch(error){/* La app sigue funcionando con la versión instalada. */}
+      if(reg.waiting && navigator.serviceWorker.controller)show("notice");
+    }).catch(()=>{/* La app sigue disponible aunque falle el registro del Service Worker. */});
+  }
 
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});
   else start();
