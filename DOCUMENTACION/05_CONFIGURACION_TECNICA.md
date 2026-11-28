@@ -1,6 +1,6 @@
 # GYM EVOLUTION — Configuración técnica
 
-Última actualización: 28/11/2026
+Última actualización: 29/11/2026
 
 ## Proyecto
 - Repositorio: `antonioarrondo2020-max/-GYM-EVOLUTION`.
@@ -8,7 +8,7 @@
 - Publicación: GitHub Pages.
 - URL: https://antonioarrondo2020-max.github.io/-GYM-EVOLUTION/
 - Backend: Supabase.
-- Interfaz visible: V7.4.
+- Interfaz visible: V7.5.
 
 ## Persistencia local
 - Datos reales: clave local `ge_v5`.
@@ -33,7 +33,7 @@
 
 ## Service Worker y actualización
 - Archivo: `sw.js`.
-- Caché publicada verificada: `gym-evolution-v97`.
+- Caché publicada verificada: `gym-evolution-v99` (revisión del 29/11/2026).
 - Actualización controlada desde el aviso de la aplicación.
 - Si se modifica el frontend o recursos cacheados, revisar si corresponde incrementar el nombre de caché y comprobar el despliegue.
 - Los cambios solo documentales no requieren cambiar la caché.
@@ -58,5 +58,17 @@ ES, EN, FR, DE, IT y PT.
 ## Modelo comercial acordado y estado técnico
 - Gratis: perfil, rutinas básicas, registro de entrenamientos, historial básico y retos básicos.
 - Premium: 4,99 €/mes con 7 días de prueba; incluye EVO AI personalizado, nutrición personalizada, estadísticas avanzadas y retos/recompensas especiales.
-- Estado: definición funcional/comercial acordada; no se encontró aún código de suscripción, pasarela de pago, paywall ni control de permisos por modalidad.
+- Estado: matriz Gratis/Premium acordada; la app consulta el entitlement del usuario y muestra el estado en Perfil. No hay pasarela de pago, suscripciones, prueba gratuita activa ni control de acceso completo a los módulos Premium.
 - No activar cobros hasta validar registro, datos y pagos y contar con autorización expresa.
+
+
+## Entitlements y beneficio del creador — 29/11/2026
+- Tablas `public.user_entitlements` y `public.user_roles` aplicadas en Supabase; RLS y privilegios mínimos revisados.
+- Cuenta creadora verificada como `role=admin`, `plan=premium`, `status=active`, `source=admin`, `current_period_ends_at=NULL`.
+- La interfaz consulta el plan autenticado y el usuario confirmó la tarjeta «CREADOR · PREMIUM VITALICIO» en Perfil.
+- Esta asignación no crea un panel administrativo ni activa pagos, pruebas o controles Premium completos.
+
+## Privacidad y supresión
+- Documento interno de auditoría: `DOCUMENTACION/08_AUDITORIA_PRIVACIDAD_Y_SUPRESION.md`.
+- La eliminación de cuenta no está implementada. No borrar `localStorage` al cerrar sesión ni exponer `service_role`.
+- La revisión de retención/proveedores y la revisión legal especializada siguen pendientes.
