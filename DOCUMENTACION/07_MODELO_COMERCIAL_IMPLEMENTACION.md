@@ -1,11 +1,13 @@
 # GYM EVOLUTION — Especificación técnica Gratis/Premium
 
 Fecha: 28/11/2026  
-Estado: diseño técnico inicial; todavía no hay permisos ni pagos implementados.
+Estado: alcance comercial y matriz Gratis/Premium aprobados; implementación técnica de permisos y pagos todavía pendiente.
 
 ## Decisiones de producto vigentes
-- Gratis: perfil, rutinas básicas, registro de entrenamientos, historial básico y retos básicos.
-- Premium: 4,99 €/mes, con 7 días de prueba; EVO AI personalizado, nutrición personalizada, estadísticas avanzadas y retos/recompensas especiales.
+- Gratis: perfil y objetivos básicos; rutinas y registro de entrenamientos; historial básico y seguimiento de peso; retos básicos; guía general de alimentación y calculadora básica/orientativa de calorías.
+- Premium: 4,99 €/mes, con 7 días de prueba; nutrición personalizada (objetivos y macros adaptados, menú con cantidades, sustituciones y lista de compra); estadísticas avanzadas; retos/recompensas especiales; EVO AI personalizado cuando exista IA real.
+- La nutrición debe admitir alimentación omnívora y vegetariana, y planes de 3, 4 o 5 comidas. La opción de tres comidas es una preferencia personal, no un límite global.
+- La calculadora básica y la guía general permanecen Gratis; la personalización nutricional y el menú adaptado son Premium.
 - No activar cobros hasta validar registro, datos y pagos y recibir autorización expresa.
 - No contratar IA remota ni generar costes de IA sin autorización; el presupuesto acordado inicialmente es 0 €/mes.
 - Nutrición: contemplar alimentación omnívora y vegetariana, y planes de 3, 4 o 5 comidas. La preferencia personal de tres comidas no debe convertirse en una limitación para todos los usuarios.
@@ -38,7 +40,7 @@ Estado: diseño técnico inicial; todavía no hay permisos ni pagos implementado
 
 ## Fases de implementación
 
-- **Fase A — permisos sin cobros:** acordar el detalle de las funciones de nutrición gratuita/Premium; diseñar y revisar el esquema SQL y políticas RLS; crear el estado Gratis por defecto; consultar el entitlement desde la app; añadir avisos Premium sin impedir el uso de las funciones Gratis.
+- **Fase A — permisos sin cobros:** el alcance de nutrición Gratis/Premium queda aprobado en esta especificación. Diseñar y revisar el esquema SQL y políticas RLS; crear el estado Gratis por defecto; consultar el entitlement desde la app; añadir avisos Premium sin impedir el uso de las funciones Gratis.
 - **Fase B — funciones Premium:** desarrollar estadísticas avanzadas y retos especiales; preparar el endpoint seguro para EVO AI solo cuando exista autorización de coste; validar que las funciones Premium no puedan usarse sin entitlement válido.
 - **Fase C — suscripciones:** elegir proveedor de pago con autorización expresa; implementar checkout, webhooks firmados, prueba de 7 días, renovación/cancelación y gestión de estados; probar en entorno de pruebas antes de producción.
 - **Fase D — validación:** probar alta Gratis, Premium de prueba, Premium activo, cancelación, expiración, pérdida de conexión, sesión en otro dispositivo y restauración. Confirmar que las copias de seguridad no pueden cambiar permisos.
@@ -47,8 +49,13 @@ Estado: diseño técnico inicial; todavía no hay permisos ni pagos implementado
 - No se ha identificado ni elegido proveedor de pagos.
 - No se ha creado ni aplicado una migración SQL o política RLS de suscripciones.
 - No hay Edge Function de checkout/webhook ni servicio remoto de IA.
-- Debe decidirse expresamente qué parte de la calculadora y menú nutricional queda como herramienta básica Gratis y qué personalización exacta será Premium.
+- La distribución de nutrición queda decidida: guía general y calculadora básica/orientativa Gratis; objetivos/macros personalizados, menú con cantidades, sustituciones y lista de compra Premium. Antes de bloquear funciones existentes, implementar y probar permisos seguros y comprobar la experiencia Gratis.
 - No se debe cambiar la versión publicada ni bloquear funciones existentes hasta aprobar y probar la matriz final.
 
 ## Resultado de esta auditoría
 Se ha inspeccionado el frontend publicado y se han separado las funciones que ya existen de las funciones Premium que todavía no existen. Esta especificación no modifica datos de usuarios, autenticación, Supabase ni la aplicación publicada.
+
+
+## Aprobación de alcance — 28/11/2026
+
+El usuario aprobó la distribución recomendada Gratis/Premium. La modalidad Gratis debe seguir siendo útil para entrenar y llevar un seguimiento básico. La modalidad Premium aporta personalización nutricional, análisis avanzado, retos especiales y EVO AI personalizado cuando exista un servicio real. No se restringirá ninguna función de la app publicada hasta que los permisos estén implementados en servidor y probados. Esta aprobación no autoriza activar cobros, contratar servicios ni introducir claves privadas.
