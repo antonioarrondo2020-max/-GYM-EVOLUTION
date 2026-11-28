@@ -1,7 +1,7 @@
 # GYM EVOLUTION — Especificación técnica Gratis/Premium
 
-Fecha: 28/11/2026  
-Estado: matriz aprobada e interfaz informativa V7.5; tablas user_entitlements y user_roles aplicadas en Supabase el 28/11/2026; asignación del creador verificada como ADMIN + Premium activo sin caducidad. La app consulta estos estados y muestra el plan en Perfil (cambio pendiente de publicación y validación móvil). Pagos y pruebas siguen desactivados.
+Fecha de revisión: 29/11/2026  
+Estado: matriz aprobada; tablas `user_entitlements` y `user_roles` aplicadas; cuenta creadora verificada como ADMIN + Premium activo sin caducidad. La app consulta el plan y el usuario confirmó en el móvil «CREADOR · PREMIUM VITALICIO». Pagos, pruebas gratuitas y controles completos de acceso a módulos Premium siguen desactivados o pendientes.
 
 ## Decisiones de producto vigentes
 - Gratis: perfil y objetivos básicos; rutinas y registro de entrenamientos; historial básico y seguimiento de peso; retos básicos; guía general de alimentación y calculadora básica/orientativa de calorías.
@@ -30,7 +30,7 @@ Estado: matriz aprobada e interfaz informativa V7.5; tablas user_entitlements y 
 
 ## Arquitectura necesaria para permisos reales
 
-1. **Fuente de verdad del plan en servidor.** Crear una tabla de suscripciones/entitlements vinculada a `auth.users`, con identificador de usuario, plan (`free`/`premium`), estado (`trialing`, `active`, `canceled`, `expired`), inicio/fin de prueba o periodo, origen y marcas temporales.
+1. **Fuente de verdad del plan en servidor.** Las tablas `public.user_entitlements` y `public.user_roles` ya están creadas y aplicadas. El plan y el rol se consultan con la sesión autenticada y RLS; las futuras transiciones de suscripción deberán proceder de procesos de servidor verificados.
 2. **Alta segura por defecto.** Todo usuario nuevo debe recibir modalidad Gratis por defecto. Nunca confiar en un valor `premium` guardado en localStorage, JSON de copia de seguridad o parámetros manipulables del navegador.
 3. **RLS.** El usuario autenticado solo podrá consultar su propio estado. El cliente no podrá concederse Premium ni cambiar el estado o las fechas. Las altas/cambios de plan se harán desde un proceso de servidor con credenciales privadas.
 4. **Cliente.** Al iniciar sesión, consultar el entitlement del usuario y representar las funciones permitidas. Si no se puede consultar, aplicar el comportamiento seguro Gratis y mostrar un mensaje de error recuperable; no borrar datos ni cerrar sesión.
@@ -40,17 +40,17 @@ Estado: matriz aprobada e interfaz informativa V7.5; tablas user_entitlements y 
 
 ## Fases de implementación
 
-- **Fase A — permisos sin cobros:** el alcance de nutrición Gratis/Premium queda aprobado en esta especificación. Diseñar y revisar el esquema SQL y políticas RLS; crear el estado Gratis por defecto; consultar el entitlement desde la app; añadir avisos Premium sin impedir el uso de las funciones Gratis.
+- **Fase A — base de planes sin cobros:** matriz funcional aprobada; tablas y RLS aplicadas; lectura autenticada del entitlement integrada y estado del creador comprobado. Pendiente validar un usuario Gratis independiente y completar controles de acceso seguros antes de restringir cualquier función.
 - **Fase B — funciones Premium:** desarrollar estadísticas avanzadas y retos especiales; preparar el endpoint seguro para EVO AI solo cuando exista autorización de coste; validar que las funciones Premium no puedan usarse sin entitlement válido.
 - **Fase C — suscripciones:** elegir proveedor de pago con autorización expresa; implementar checkout, webhooks firmados, prueba de 7 días, renovación/cancelación y gestión de estados; probar en entorno de pruebas antes de producción.
 - **Fase D — validación:** probar alta Gratis, Premium de prueba, Premium activo, cancelación, expiración, pérdida de conexión, sesión en otro dispositivo y restauración. Confirmar que las copias de seguridad no pueden cambiar permisos.
 
 ## Límites y decisiones pendientes
 - No se ha identificado ni elegido proveedor de pagos.
-- No se ha creado ni aplicado una migración SQL o política RLS de suscripciones.
+- Las tablas de entitlement/rol sí están creadas y sus políticas RLS aplicadas. No existe todavía un sistema de suscripción con cobros, checkout ni webhooks.
 - No hay Edge Function de checkout/webhook ni servicio remoto de IA.
 - La distribución de nutrición queda decidida: guía general y calculadora básica/orientativa Gratis; objetivos/macros personalizados, menú con cantidades, sustituciones y lista de compra Premium. Antes de bloquear funciones existentes, implementar y probar permisos seguros y comprobar la experiencia Gratis.
-- La versión visible V7.5 incorpora la tarjeta informativa de planes. No se deben bloquear funciones existentes hasta aplicar y probar los permisos seguros de servidor.
+- La versión visible V7.5 incorpora la tarjeta de planes y consulta el estado de la cuenta. No se deben bloquear funciones existentes hasta implementar y probar los permisos efectivos de cada módulo.
 
 ## Resultado de esta auditoría
 Se ha inspeccionado el frontend publicado y se han separado las funciones que ya existen de las funciones Premium que todavía no existen. Esta especificación no modifica datos de usuarios, autenticación, Supabase ni la aplicación publicada.
@@ -69,11 +69,11 @@ El usuario aprobó la distribución recomendada Gratis/Premium. La modalidad Gra
 - La pantalla no constituye todavía un control de acceso: el estado Gratis/Premium real requiere aplicar y validar la migración SQL, RLS y un servicio de servidor. No hay pagos ni prueba activa.
 
 
-## Beneficio del creador — 28/11/2026
-- La cuenta propietaria de GYM EVOLUTION tendrá rol `admin` y Premium vitalicio: sin cuota mensual, sin fecha de caducidad y sin consumir los 7 días de prueba.
-- La asignación se hará en Supabase mediante `SUPABASE/002_owner_lifetime_premium.sql`, después de aplicar `001_user_entitlements.sql`.
-- El script requiere el UUID exacto de `auth.users`, comprueba que existe y aborta si sigue el marcador de sustitución. No confía en el navegador ni expone credenciales.
-- No está ejecutado todavía. La interfaz V7.5 aún no consulta el entitlement para mostrar el estado real; la asignación de base de datos y su integración visual quedan pendientes de validación.
+## Beneficio del creador — verificado el 28/11/2026
+- La cuenta propietaria tiene `role=admin` y Premium vitalicio: `plan=premium`, `status=active`, `source=admin`, `current_period_ends_at=NULL`.
+- El usuario confirmó en el móvil que Perfil muestra «CREADOR · PREMIUM VITALICIO» y el beneficio activo.
+- El rol `admin` no implica que exista un panel administrativo ni concede capacidades administrativas adicionales no implementadas.
+- El beneficio no consume prueba gratuita ni requiere cuota. Pagos y pruebas siguen desactivados.
 
 
 ## 28/11/2026 — Activación del beneficio del creador
@@ -83,3 +83,10 @@ El usuario aprobó la distribución recomendada Gratis/Premium. La modalidad Gra
 - El frontend consulta user_roles y user_entitlements usando la sesión autenticada y RLS; si no puede verificar el plan, muestra estado no verificado y no presume Premium.
 - Esta lectura actualiza la tarjeta de Perfil, pero no concede aún capacidades administrativas de producto ni activa pagos, checkout o pruebas.
 - Pendiente: publicación y comprobación en el móvil; después, validar un usuario Gratis independiente para asegurar la presentación por defecto.
+
+
+## Estado actualizado — 29/11/2026
+- La lectura del entitlement está integrada y la presentación del creador fue comprobada por el usuario en el móvil.
+- Falta validar una cuenta Gratis independiente y diseñar/implementar los permisos reales de cada función Premium antes de restringir herramientas.
+- No hay proveedor de pago elegido, checkout, webhooks ni cobros activos. Los 7 días de prueba son una decisión comercial futura, no una prueba activa.
+- La auditoría de privacidad/supresión y la revisión por abogado especializado siguen siendo requisitos previos a publicar textos legales o monetizar.
