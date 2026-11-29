@@ -1,0 +1,34 @@
+name: GYM EVOLUTION — production monitor
+
+on:
+  schedule:
+    - cron: "15 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gym-evolution-production-monitor
+  cancel-in-progress: false
+
+jobs:
+  production-smoke:
+    name: Daily production health and browser checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test dependency
+        run: npm install
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Check published production app
+        env:
+          GYM_EVOLUTION_URL: https://antonioarrondo2020-max.github.io/-GYM-EVOLUTION/
+        run: npm run test:browser
