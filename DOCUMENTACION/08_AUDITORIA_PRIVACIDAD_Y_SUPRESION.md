@@ -51,6 +51,7 @@
 - Advisor dejó de mostrar exposición pública de `rls_auto_enable()`.
 
 ### Pendientes
+- El recuento de Auth del 29/11/2026 devuelve una sola cuenta; no hay una identidad desechable adicional disponible. No se ha creado ni eliminado ninguna cuenta.
 1. Login/cambio entre dos cuentas Supabase reales, comprobando que A no ve ni sobrescribe B.
 2. Eliminación completa con cuenta desechable y verificación de Auth, cascadas y limpieza local.
 3. Cuota local llena/fallo de escritura.
