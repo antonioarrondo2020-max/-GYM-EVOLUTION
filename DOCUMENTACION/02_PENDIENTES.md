@@ -146,3 +146,5 @@ Documento técnico interno: `DOCUMENTACION/08_AUDITORIA_PRIVACIDAD_Y_SUPRESION.m
 - [ ] Queda validar login/cambio entre dos cuentas Supabase reales y almacenamiento lleno.
 - [ ] Security Advisor aún advierte que Leaked Password Protection está desactivado; activarlo en configuración Auth antes de abrir el registro públicamente.
 - [ ] Revisión jurídica y política final de privacidad/retención siguen pendientes.
+
+- [x] Protección adicional: el botón de eliminación permanece desactivado sin sesión y la operación se bloquea mientras hay una sincronización activa o programada.
