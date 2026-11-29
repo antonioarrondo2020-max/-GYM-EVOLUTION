@@ -30,7 +30,7 @@ Comprobación de Auth del 29/11/2026: el proyecto contiene actualmente una sola 
 2. [ ] **Eliminación extremo a extremo:** crear/usar una cuenta desechable bajo control del usuario; eliminarla desde Perfil y verificar Auth + cascada de `user_app_data`, `user_entitlements` y `user_roles`, así como limpieza local selectiva. Nunca usar la cuenta principal del creador en pruebas destructivas.
 3. [ ] **Entrenamiento real:** registrar una sesión personal, finalizarla y comprobar su sincronización/recuperación en Supabase. Se mantiene expresamente para el final, sin inventar datos.
 4. [ ] Revisión de retención de backups/logs y proveedores (Supabase, GitHub Pages y jsDelivr); revisión legal profesional antes de publicar condiciones o monetizar.
-5. [ ] Activar Leaked Password Protection en Supabase Auth antes de abrir el registro al público. El Security Advisor todavía lo marca desactivado; no se ha cambiado desde esta conexión.
+5. [ ] Activar Leaked Password Protection en Supabase Auth antes de abrir el registro al público. El Security Advisor todavía lo marca desactivado; Supabase indica que esta función está disponible solo en Pro o superior. El proyecto está en Free: no se actualizará el plan ni se generará coste sin autorización expresa.
 6. [ ] Prueba física Safari/PWA en iPhone: no disponible porque el usuario no dispone de iPhone. La auditoría estática no certifica el dispositivo.
 
 ## Decisiones de alcance: no son tareas para reabrir ahora

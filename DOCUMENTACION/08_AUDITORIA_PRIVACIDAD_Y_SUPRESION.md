@@ -58,7 +58,7 @@
 2. Eliminación completa con cuenta desechable y verificación de Auth, cascadas y limpieza local.
 3. Entrenamiento personal real y sincronización, reservado expresamente para el cierre final del proyecto.
 4. Revisar retención de backups, logs, Auth y proveedores; asesoría legal profesional.
-5. Activar Leaked Password Protection.
+5. Leaked Password Protection sigue desactivada: Supabase la ofrece solo en Pro o superior; el proyecto está en Free. No se actualizará el plan ni se generará coste sin autorización expresa.
 6. Validación Safari/PWA en iPhone físico (el usuario no dispone de iPhone).
 
 ## 7. Límites y decisiones de alcance
