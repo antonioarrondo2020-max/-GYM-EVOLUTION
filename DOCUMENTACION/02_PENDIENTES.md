@@ -115,3 +115,17 @@ El usuario no dispone de un iPhone. Se completa la auditoría estática de los a
 Documento técnico interno: `DOCUMENTACION/08_AUDITORIA_PRIVACIDAD_Y_SUPRESION.md`. No es una política legal ni debe publicarse como tal.
 
 **Regla de seguridad:** no borrar datos locales al cerrar sesión, no ejecutar borrados desde el navegador y no exponer `service_role`. El aislamiento local está implementado en primera fase, pero aún no validado funcionalmente. La eliminación de cuenta sigue sin estar implementada.
+
+
+## Actualización de estado — privacidad y eliminación (29/11/2026)
+
+- [x] Primera fase de aislamiento local por UID/invitado/pruebas ya implementada; se añadió una prueba automática de separación entre dos UID ficticios, invitado y conservación de sesión activa en `scripts/browser-smoke.cjs`. Resultado CI pendiente de la última ejecución; no equivale todavía a probar dos cuentas Supabase reales.
+- [x] Edge Function `delete-account` creada en el repositorio y desplegada en Supabase (versión 2, JWT obligatorio, reautenticación reciente de 10 minutos, UID derivado del JWT y confirmación literal). No se ha borrado ninguna cuenta.
+- [x] Perfil incorpora flujo de eliminación con contraseña actual y confirmación escrita. La limpieza local por UID solo ocurre después de respuesta remota satisfactoria.
+- [x] Corregido aviso de ejecución pública de `public.rls_auto_enable()` revocando EXECUTE a roles de API; advisor confirma que el hallazgo ya no aparece.
+- [ ] Esperar y validar el resultado final del pipeline CI/publicación tras los cambios de privacidad.
+- [ ] Prueba completa de eliminación con cuenta de prueba desechable; nunca utilizar la cuenta real del creador.
+- [ ] Prueba con dos cuentas Supabase independientes, invitado, cambio de cuenta, modo prueba, sesión activa y almacenamiento local lleno.
+- [ ] Diseñar importación voluntaria invitado → cuenta, sin asignación automática.
+- [ ] Activar protección de contraseñas filtradas en Auth de Supabase (el Security Advisor mantiene este aviso; no existe acción de configuración disponible desde la conexión actual).
+- [ ] Revisar retención y copias de proveedores, y obtener revisión jurídica profesional de privacidad/condiciones. La auditoría técnica no equivale a cumplimiento legal.
