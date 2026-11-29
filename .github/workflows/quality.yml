@@ -27,7 +27,7 @@ jobs:
   deploy:
     name: Publish only after quality passes
     needs: localization-and-syntax
-    if: vars.PAGES_DEPLOY_VIA_ACTIONS == 'true'
+    if: github.event_name == 'push' && vars.PAGES_DEPLOY_VIA_ACTIONS == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
