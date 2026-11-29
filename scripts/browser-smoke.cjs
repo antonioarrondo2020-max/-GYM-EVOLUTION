@@ -19,6 +19,7 @@ const languages = [
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
     page.on("pageerror", error => errors.push(error.message));
+    await page.addInitScript(() => localStorage.setItem("ge_test_mode", "1"));
     const response = await page.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 60000 });
     if (!response || !response.ok()) throw new Error("La aplicación no responde correctamente: HTTP " + (response && response.status()));
     await page.waitForFunction(() => document.body.classList.contains("app-ready"), null, { timeout: 30000 });
@@ -32,6 +33,10 @@ const languages = [
     if (versionState.generated !== expectedLabel || !versionState.header.includes(expectedLabel) || !versionState.footer.includes(expectedLabel)) {
       throw new Error("La versión generada no coincide con la versión visible: " + JSON.stringify(versionState) + "; esperada " + expectedLabel);
     }
+    const startupGate = await page.evaluate(() => ({ modeDisabled: testMode === false, legacyFlagCleared: localStorage.getItem("ge_test_mode") === null, toolsHidden: document.querySelector("#testTools")?.classList.contains("hidden") === true }));
+    if (!startupGate.modeDisabled || !startupGate.legacyFlagCleared || !startupGate.toolsHidden) throw new Error("El modo de pruebas se activó sin ADMIN al iniciar: " + JSON.stringify(startupGate));
+    results.push("modo de pruebas: marca local manipulada no activa el modo y la herramienta queda oculta sin ADMIN: OK");
+
     await page.locator('button[data-tab="profile"]').click();
     await page.locator("#geLanguage").waitFor({ state: "visible", timeout: 15000 });
 
