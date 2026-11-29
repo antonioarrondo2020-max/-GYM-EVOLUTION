@@ -75,14 +75,15 @@ const languages = [
         b: b.profile.name,
         guest: guest.profile.name,
         activeSessionPreserved: a.activeSession?.id === "ACCOUNT_A",
-        deleteControlPresent: !!document.querySelector("#deleteAccountOpen")
+        deleteControlPresent: !!document.querySelector("#deleteAccountOpen"),
+        deleteControlDisabledWithoutAccount: document.querySelector("#deleteAccountOpen")?.disabled === true
       };
       localStorage.removeItem(keyA);
       localStorage.removeItem(keyB);
       localStorage.removeItem(guestKey);
       return result;
     });
-    if (privacy.a !== "ACCOUNT_A" || privacy.b !== "ACCOUNT_B" || privacy.guest !== "GUEST" || !privacy.activeSessionPreserved || !privacy.deleteControlPresent) {
+    if (privacy.a !== "ACCOUNT_A" || privacy.b !== "ACCOUNT_B" || privacy.guest !== "GUEST" || !privacy.activeSessionPreserved || !privacy.deleteControlPresent || !privacy.deleteControlDisabledWithoutAccount) {
       throw new Error("Aislamiento local o controles de privacidad incorrectos: " + JSON.stringify(privacy));
     }
     results.push("aislamiento local por UID, invitado y sesión activa: OK");
