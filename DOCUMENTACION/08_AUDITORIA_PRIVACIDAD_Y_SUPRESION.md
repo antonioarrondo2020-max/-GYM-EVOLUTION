@@ -157,3 +157,28 @@ Cambios realizados en index.html:
 - La eliminación de cuenta, Edge Function y limpieza selectiva siguen sin implementarse.
 
 Estado: primera fase de aislamiento implementada en código; no declararla validada ni lista para producción hasta completar pruebas controladas y revisar cualquier incidencia.
+
+
+## Actualización de implementación — 29/11/2026 (después de la primera auditoría)
+
+### Aislamiento local
+- La implementación de espacios `ge_v5_user_<uid>`, `ge_v5_guest` y `ge_test_v1` ya estaba presente en la rama principal.
+- Se amplió `scripts/browser-smoke.cjs` para comprobar en Chromium que dos UID de prueba recuperan perfiles distintos, que el espacio invitado no se mezcla y que `activeSession` se conserva en el almacenamiento local.
+- Esta prueba automatizada no sustituye aún el ensayo con dos cuentas Supabase reales ni la prueba de cuota local llena/cambio de cuenta en un dispositivo. No se han usado ni modificado datos reales del creador.
+
+### Eliminación de cuenta
+- Se creó `supabase/functions/delete-account/index.ts` y se desplegó la Edge Function `delete-account` en el proyecto activo, versión 2, `verify_jwt=true`.
+- El servidor verifica el JWT, exige que la autenticación sea reciente (últimos 10 minutos), requiere la confirmación literal `ELIMINAR CUENTA` y deriva el UID exclusivamente del usuario autenticado. No acepta UID del cliente ni expone `service_role` al frontend.
+- Se integró en Perfil un flujo de eliminación con revalidación de contraseña, confirmación escrita y limpieza local selectiva únicamente después de recibir confirmación remota. Conserva el espacio invitado, el modo de pruebas, los datos de otras cuentas y las copias JSON descargadas.
+- No se ha ejecutado una eliminación real. La verificación final deberá hacerse con una cuenta de prueba desechable creada expresamente para ello; nunca con la cuenta creadora.
+- La cascada `ON DELETE CASCADE` ya verificada elimina las filas de `user_app_data`, `user_entitlements` y `user_roles` asociadas al usuario.
+
+### Hallazgo de seguridad corregido
+- Supabase Security Advisor detectó que `public.rls_auto_enable()` era ejecutable por `anon` y `authenticated` pese a ser `SECURITY DEFINER`.
+- Se revocó `EXECUTE` a `PUBLIC`, `anon`, `authenticated` y `service_role`. El evento DDL que activa RLS conserva su función; las comprobaciones de privilegios confirmaron que anon y authenticated ya no pueden invocarla.
+- Tras el cambio, Security Advisor ya no muestra esa exposición. Sigue apareciendo el aviso independiente de protección contra contraseñas filtradas desactivada; debe activarse desde Auth > Security/Password Protection en el panel de Supabase antes de abrir el registro al público.
+
+### Estado real
+- Aislamiento: implementación existente + prueba automatizada añadida; pendiente resultado CI y validación con identidades reales de prueba.
+- Eliminación: Edge Function desplegada e interfaz integrada; pendiente resultado CI y prueba completa con cuenta de prueba.
+- Privacidad legal: sigue pendiente revisar retención, copias, proveedores y textos con asesoría jurídica. Este documento sigue siendo auditoría técnica interna, no política legal.
