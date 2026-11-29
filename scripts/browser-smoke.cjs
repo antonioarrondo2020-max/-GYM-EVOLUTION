@@ -58,6 +58,34 @@ const languages = [
       results.push(language.code + ": OK");
     }
 
+    await page.locator("#geLanguage").selectOption("es");
+    const privacy = await page.evaluate(() => {
+      const keyA = "ge_v5_user_privacy-smoke-a";
+      const keyB = "ge_v5_user_privacy-smoke-b";
+      const guestKey = "ge_v5_guest";
+      const payload = name => JSON.stringify({ profile: { name }, history: [], activeSession: { id: name } });
+      localStorage.setItem(keyA, payload("ACCOUNT_A"));
+      localStorage.setItem(keyB, payload("ACCOUNT_B"));
+      localStorage.setItem(guestKey, payload("GUEST"));
+      const a = loadUserLocalData("privacy-smoke-a");
+      const b = loadUserLocalData("privacy-smoke-b");
+      const guest = loadGuestLocalData();
+      const result = {
+        a: a.profile.name,
+        b: b.profile.name,
+        guest: guest.profile.name,
+        activeSessionPreserved: a.activeSession?.id === "ACCOUNT_A",
+        deleteControlPresent: !!document.querySelector("#deleteAccountOpen")
+      };
+      localStorage.removeItem(keyA);
+      localStorage.removeItem(keyB);
+      localStorage.removeItem(guestKey);
+      return result;
+    });
+    if (privacy.a !== "ACCOUNT_A" || privacy.b !== "ACCOUNT_B" || privacy.guest !== "GUEST" || !privacy.activeSessionPreserved || !privacy.deleteControlPresent) {
+      throw new Error("Aislamiento local o controles de privacidad incorrectos: " + JSON.stringify(privacy));
+    }
+    results.push("aislamiento local por UID, invitado y sesión activa: OK");
     if (errors.length) throw new Error("Errores JavaScript del navegador: " + errors.join(" | "));
     console.log("GYM EVOLUTION — pruebas automáticas de navegador (390 × 844)");
     console.log(results.join("\n"));
