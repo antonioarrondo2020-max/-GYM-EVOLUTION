@@ -24,9 +24,37 @@ jobs:
       - name: Audit all six languages and app text
         run: node scripts/check-translations.cjs
 
-  deploy:
-    name: Publish only after quality passes
+  browser-smoke:
+    name: Real browser checks on mobile viewport
     needs: localization-and-syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install browser test dependency
+        run: npm install
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start local app server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/gym-evolution-server.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/gym-evolution-server.log
+          exit 1
+      - name: Test app startup, six languages and mobile layout
+        run: npm run test:browser
+
+  deploy:
+    name: Publish only after all quality checks pass
+    needs: [localization-and-syntax, browser-smoke]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
