@@ -52,7 +52,7 @@ function auditVisibleHtml(html, dictionaries) {
     .replace(/<style\b[\s\S]*?<\/style>/gi, "");
   const nodes = [...clean.matchAll(/>([^<>]+)</g)].map(m => decodeEntities(m[1]).replace(/\s+/g, " ").trim())
     .filter(value => value && /[\p{L}]/u.test(value));
-  const allow = /^(GYM EVOLUTION|EVO AI|V7\.5|RIR|kg|cm|kcal|g|ml|[A-Z0-9 ·–—+.,:/()-]+)$/u;
+  const allow = /^(GYM EVOLUTION|EVO AI|V7\.6|RIR|kg|cm|kcal|g|ml|[A-Z0-9 ·–—+.,:/()-]+)$/u;
   const unique = [...new Set(nodes)].filter(value => !allow.test(value));
   for (const language of languages.filter(x => x !== "es")) {
     const missing = unique.filter(value => !isCovered(value, dictionaries[language] || {}));
