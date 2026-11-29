@@ -118,7 +118,20 @@ function loadGuestLocalData(){const key="ge_v5_guest",existing=localStorage.getI
 function loadCurrentLocalData(){return testMode?readAppDataKey("ge_test_v1"):(cloudUser?loadUserLocalData(cloudUser.id):loadGuestLocalData())}
 let data=testMode?readAppDataKey("ge_test_v1"):blankData();
 function appDataStorageKey(){return testMode?"ge_test_v1":(cloudUser?scopedUserDataKey(cloudUser.id):"ge_v5_guest")}
-function persist(){localStorage.setItem(appDataStorageKey(),JSON.stringify(data));if(!testMode&&!cloudRestoreInProgress)queueCloudSave()}
+let storageFailureNotified=false;
+function persist(){
+ try{localStorage.setItem(appDataStorageKey(),JSON.stringify(data));}
+ catch(error){
+  const message=tr("No se pudo guardar en este dispositivo. Libera espacio en el navegador y vuelve a intentarlo. Los cambios siguen visibles mientras esta pantalla permanezca abierta.");
+  console.error("No se pudieron guardar los datos localmente:",error);
+  const status=$("cloudStatus");if(status)status.textContent=message;
+  if(!storageFailureNotified){storageFailureNotified=true;alert(message);}
+  return false;
+ }
+ storageFailureNotified=false;
+ if(!testMode&&!cloudRestoreInProgress)queueCloudSave();
+ return true;
+}
 function showTab(id){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));if(id==="progress")renderHistory();if(id==="nutrition"){renderMeals();renderNutritionSettings();renderNutritionMenu()}if(id==="commander")renderChallenges()}
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 function renderDays(){$("days").innerHTML=plan.map((d,i)=>`<button class="daybtn" onclick="openDay(${i})">${d.day}<span>›</span></button>`).join("")}

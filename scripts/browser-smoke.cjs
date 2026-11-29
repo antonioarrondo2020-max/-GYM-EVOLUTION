@@ -165,6 +165,37 @@ const languages = [
       throw new Error("La protección de cambio de cuenta durante una subida falló: " + JSON.stringify(syncRace));
     }
     results.push("sincronización: respuesta tardía descartada al cambiar de UID: OK");
+
+    const storageQuota = await page.evaluate(() => {
+      const previous = { testMode, data, alert: window.alert, notified: storageFailureNotified };
+      const originalSetItem = Storage.prototype.setItem;
+      let alertMessage = "";
+      try {
+        testMode = true;
+        data = { profile: { name: "QUOTA_TEST" }, history: [], sessions: [], weights: [], measurements: [], meals: [], challenge: {}, nutritionSettings: {}, nutritionSwaps: {} };
+        window.alert = message => { alertMessage = String(message); };
+        Storage.prototype.setItem = function(key, value) {
+          if (key === "ge_test_v1") throw new DOMException("Quota exceeded", "QuotaExceededError");
+          return originalSetItem.call(this, key, value);
+        };
+        const saved = persist();
+        return {
+          failedCleanly: saved === false,
+          notifiedUser: alertMessage.includes("No se pudo guardar en este dispositivo"),
+          memoryPreserved: data.profile.name === "QUOTA_TEST"
+        };
+      } finally {
+        Storage.prototype.setItem = originalSetItem;
+        window.alert = previous.alert;
+        testMode = previous.testMode;
+        data = previous.data;
+        storageFailureNotified = previous.notified;
+      }
+    });
+    if (!storageQuota.failedCleanly || !storageQuota.notifiedUser || !storageQuota.memoryPreserved) {
+      throw new Error("El manejo de cuota local falló: " + JSON.stringify(storageQuota));
+    }
+    results.push("almacenamiento local: cuota agotada gestionada sin caída y con aviso: OK");
     if (errors.length) throw new Error("Errores JavaScript del navegador: " + errors.join(" | "));
     console.log("GYM EVOLUTION — pruebas automáticas de navegador (390 × 844)");
     console.log(results.join("\n"));

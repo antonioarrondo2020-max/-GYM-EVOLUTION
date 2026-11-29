@@ -7,7 +7,7 @@
 ## 1. Alcance comprobado
 - Frontend `index.html` de la rama `main`, almacenamiento local, autenticación, sincronización, flujo de eliminación y pruebas automatizadas.
 - Proyecto Supabase `trqeezjhdsoazeakouft`: tablas, policies RLS, advisors y Edge Function.
-- GitHub Actions y publicación Pages V7.8.
+- GitHub Actions y publicación Pages V7.9.
 - La revisión es estática y automatizada. No equivale a una prueba real con dos cuentas Supabase, una eliminación real o una auditoría legal.
 
 ## 2. Almacenamiento y aislamiento
@@ -56,7 +56,7 @@
 - El recuento de Auth del 29/11/2026 devuelve una sola cuenta; no hay una identidad desechable adicional disponible. No se ha creado ni eliminado ninguna cuenta.
 1. Login/cambio entre dos cuentas Supabase reales, comprobando que A no ve ni sobrescribe B.
 2. Eliminación completa con cuenta desechable y verificación de Auth, cascadas y limpieza local.
-3. Cuota local llena/fallo de escritura.
+3. Cuota local llena/fallo de escritura: manejo defensivo y simulación automatizada añadidos en V7.9; pendiente de confirmar pipeline.
 4. Activar Leaked Password Protection.
 5. Revisar retención de backups, logs, Auth y proveedores; asesoría legal profesional.
 6. Validación Safari/PWA en iPhone físico (el usuario no dispone de iPhone).
@@ -68,3 +68,9 @@
 - EVO AI remoto queda aplazado con presupuesto 0 €/mes.
 - No hay pagos ni suscripciones Premium activas; no activar sin autorización expresa.
 - Esta auditoría técnica no debe publicarse como política de privacidad ni presentarse como certificación legal.
+
+
+## Almacenamiento local — V7.9 — 29/11/2026
+- `persist()` captura fallos de escritura y comunica al usuario que libere espacio; evita que una excepción de cuota no controlada rompa el flujo.
+- La prueba Playwright simula `QuotaExceededError` únicamente sobre la clave ficticia `ge_test_v1`; no llena ni modifica el almacenamiento real.
+- La validación del pipeline de esta prueba queda pendiente hasta completar la ejecución de GitHub Actions.

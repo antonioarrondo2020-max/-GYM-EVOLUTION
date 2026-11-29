@@ -1,6 +1,6 @@
 # GYM EVOLUTION — Registro de pruebas
 
-Última actualización: 29/11/2026 · V7.8
+Última actualización: 29/11/2026 · V7.9
 
 ## Pruebas funcionales registradas como correctas
 
@@ -174,3 +174,11 @@ Esta simulación usa un cliente Supabase ficticio en el navegador; valida la pro
 - La respuesta informa por tabla del estado de limpieza y marca `cleanup_verified` solo si todas las consultas se ejecutan y devuelven cero filas.
 - No se ha repetido una eliminación real para probar esta nueva respuesta; la prueba destructiva E2E sigue pendiente con cuenta desechable.
 - Los logs internos y backups de Supabase no son eliminables selectivamente por la app y dependen de la política de retención del proveedor.
+
+
+## Protección ante almacenamiento local lleno — V7.9 — 29/11/2026
+
+- `persist()` captura los errores de escritura del almacenamiento local, evita que la excepción rompa el flujo de la aplicación y muestra un aviso traducido en los seis idiomas.
+- Los datos que siguen en memoria permanecen visibles mientras la pantalla esté abierta; el aviso indica que deben liberar espacio y volver a intentarlo. No se promete que esos cambios estén guardados hasta que la escritura se complete.
+- Se añadió al browser smoke una simulación aislada de `QuotaExceededError` sobre la clave ficticia del modo de pruebas. No llena el almacenamiento real ni toca datos de usuarios.
+- Resultado de la simulación: pendiente de GitHub Actions.
