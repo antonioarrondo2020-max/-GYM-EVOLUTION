@@ -106,7 +106,7 @@ const languages = [
       const waitForRelease = new Promise(resolve => { releaseUpsert = resolve; });
       const started = new Promise(resolve => { signalStarted = resolve; });
       let writtenRow = null;
-      let fetchAttempted = false;
+      let fetchCount = 0;
       const fakeClient = {
         from(table) {
           if (table !== "user_app_data") throw new Error("Tabla inesperada: " + table);
@@ -118,7 +118,7 @@ const languages = [
               return { error: null };
             },
             select() {
-              fetchAttempted = true;
+              fetchCount += 1;
               return { eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) };
             }
           };
@@ -144,7 +144,7 @@ const languages = [
         await upload;
         return {
           wroteOnlyCapturedUid: writtenRow?.user_id === "sync-race-account-A",
-          skippedOldSessionReadback: !fetchAttempted,
+          skippedOldSessionReadback: fetchCount === 1,
           didNotMarkOldAccountAsCurrent: localStorage.getItem("ge_cloud_sync_user") !== "sync-race-account-A",
           didNotWriteOldTimestamp: localStorage.getItem("ge_cloud_last_updated_sync-race-account-A") === null
         };
