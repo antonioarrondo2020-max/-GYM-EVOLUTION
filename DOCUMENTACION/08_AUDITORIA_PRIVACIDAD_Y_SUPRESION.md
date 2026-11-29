@@ -182,3 +182,9 @@ Estado: primera fase de aislamiento implementada en código; no declararla valid
 - Aislamiento: implementación existente + prueba automatizada añadida; pendiente resultado CI y validación con identidades reales de prueba.
 - Eliminación: Edge Function desplegada e interfaz integrada; pendiente resultado CI y prueba completa con cuenta de prueba.
 - Privacidad legal: sigue pendiente revisar retención, copias, proveedores y textos con asesoría jurídica. Este documento sigue siendo auditoría técnica interna, no política legal.
+
+
+### Endurecimiento adicional de eliminación — 29/11/2026
+- Versión 3 de la Edge Function `delete-account` revoca globalmente los refresh tokens del usuario antes de eliminar `auth.users`. Los access JWT ya emitidos no pueden revocarse inmediatamente y siguen siendo válidos hasta su expiración, conforme a Supabase Auth; al eliminar el usuario se borran las filas asociadas por cascada.
+- La limpieza local elimina `ge_v5_user_<uid>`, metadatos de sincronización de ese UID y, únicamente cuando `ge_cloud_sync_user` demuestra que pertenecía a esa cuenta, también el legado `ge_v5` y su marcador de preservación. No elimina el espacio invitado ni datos de otras cuentas.
+- Si el servidor confirma la eliminación pero el navegador impide limpiar el almacenamiento local, la interfaz distingue ese caso y no afirma que la eliminación remota haya fallado.
