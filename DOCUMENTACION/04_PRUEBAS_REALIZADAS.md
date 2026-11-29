@@ -165,3 +165,12 @@ La revisión estática no sustituye las pruebas de instalación, apertura standa
 | GitHub Actions #46277097185 | SUCCESS: auditoría, browser smoke móvil y despliegue Pages V7.8 |
 
 Esta simulación usa un cliente Supabase ficticio en el navegador; valida la protección de concurrencia del frontend, no sustituye la prueba con dos cuentas reales.
+
+
+## Verificación automática posterior a eliminación — 29/11/2026
+
+- Edge Function `delete-account` v4 desplegada y activa con `verify_jwt=true`.
+- Tras el borrado Auth, comprueba automáticamente que las tres tablas de datos de aplicación (`user_app_data`, `user_entitlements`, `user_roles`) quedan sin filas para el UID eliminado.
+- La respuesta informa por tabla del estado de limpieza y marca `cleanup_verified` solo si todas las consultas se ejecutan y devuelven cero filas.
+- No se ha repetido una eliminación real para probar esta nueva respuesta; la prueba destructiva E2E sigue pendiente con cuenta desechable.
+- Los logs internos y backups de Supabase no son eliminables selectivamente por la app y dependen de la política de retención del proveedor.
