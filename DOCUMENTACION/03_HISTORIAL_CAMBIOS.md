@@ -42,6 +42,7 @@
 - La sincronización captura UID, cliente, época de sesión y snapshot; descarta resultados tardíos tras un cambio de identidad.
 - Prueba Chromium ampliada para simular una subida en curso y cambiar de cuenta; la prueba confirma que no se actualizan metadatos de la cuenta nueva.
 - Aplicada la migración `20261129150628_optimize_user_rls_auth_uid`: cinco policies RLS usan `(select auth.uid())`; el Performance Advisor dejó de mostrar las cinco advertencias `auth_rls_initplan`.
+- Retirado el índice no utilizado `user_app_data_updated_at_idx` mediante migración `20261129151211_drop_unused_user_app_data_updated_at_index`.
 - Documentación de pendientes, configuración, manual y auditoría reconciliada con la implementación actual.
 - CI de V7.8: auditoría de idiomas y browser smoke superados; el despliegue de Pages queda condicionado al cierre del workflow.
 
