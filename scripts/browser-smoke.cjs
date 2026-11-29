@@ -87,6 +87,84 @@ const languages = [
       throw new Error("Aislamiento local o controles de privacidad incorrectos: " + JSON.stringify(privacy));
     }
     results.push("aislamiento local por UID, invitado y sesión activa: OK");
+    const productionSource = await page.content();
+    if (productionSource.includes("72a8eb13-5c35-4a00-b948-640e56d070b8") || productionSource.includes("cloudDiscardDeletedTestAccount")) {
+      throw new Error("El frontend publicado aún contiene el UID o la limpieza automática de la cuenta de pruebas.");
+    }
+    results.push("UID fijo y limpieza automática de cuenta de pruebas ausentes: OK");
+
+    const syncRace = await page.evaluate(async () => {
+      const previous = {
+        client: cloudClient, user: cloudUser, epoch: cloudSessionEpoch,
+        resolved: cloudResolved, busy: cloudBusy, changed: cloudChangedDuringSave,
+        mode: testMode, data
+      };
+      if (cloudSaveTimer) clearTimeout(cloudSaveTimer);
+      cloudSaveTimer = null;
+      let releaseUpsert;
+      let signalStarted;
+      const waitForRelease = new Promise(resolve => { releaseUpsert = resolve; });
+      const started = new Promise(resolve => { signalStarted = resolve; });
+      let writtenRow = null;
+      let fetchAttempted = false;
+      const fakeClient = {
+        from(table) {
+          if (table !== "user_app_data") throw new Error("Tabla inesperada: " + table);
+          return {
+            upsert: async row => {
+              writtenRow = row;
+              signalStarted();
+              await waitForRelease;
+              return { error: null };
+            },
+            select() {
+              fetchAttempted = true;
+              return { eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) };
+            }
+          };
+        }
+      };
+      try {
+        cloudClient = fakeClient;
+        cloudUser = { id: "sync-race-account-A", email: "a@example.invalid" };
+        cloudSessionEpoch = 90101;
+        cloudResolved = true;
+        cloudBusy = false;
+        cloudChangedDuringSave = false;
+        testMode = false;
+        data = { profile: { name: "A" }, history: [], sessions: [], weights: [], measurements: [], meals: [], challenge: {}, nutritionSettings: {}, nutritionSwaps: {} };
+        localStorage.removeItem("ge_cloud_sync_user");
+        localStorage.removeItem("ge_cloud_last_updated_sync-race-account-A");
+        const upload = cloudPushLocal(false, "sync-race-account-A", 90101);
+        await started;
+        cloudUser = { id: "sync-race-account-B", email: "b@example.invalid" };
+        cloudSessionEpoch = 90102;
+        cloudResolved = false;
+        releaseUpsert();
+        await upload;
+        return {
+          wroteOnlyCapturedUid: writtenRow?.user_id === "sync-race-account-A",
+          skippedOldSessionReadback: !fetchAttempted,
+          didNotMarkOldAccountAsCurrent: localStorage.getItem("ge_cloud_sync_user") !== "sync-race-account-A",
+          didNotWriteOldTimestamp: localStorage.getItem("ge_cloud_last_updated_sync-race-account-A") === null
+        };
+      } finally {
+        cloudClient = previous.client;
+        cloudUser = previous.user;
+        cloudSessionEpoch = previous.epoch;
+        cloudResolved = previous.resolved;
+        cloudBusy = false;
+        cloudChangedDuringSave = previous.changed;
+        testMode = previous.mode;
+        data = previous.data;
+        localStorage.removeItem("ge_cloud_sync_user");
+        localStorage.removeItem("ge_cloud_last_updated_sync-race-account-A");
+      }
+    });
+    if (!syncRace.wroteOnlyCapturedUid || !syncRace.skippedOldSessionReadback || !syncRace.didNotMarkOldAccountAsCurrent || !syncRace.didNotWriteOldTimestamp) {
+      throw new Error("La protección de cambio de cuenta durante una subida falló: " + JSON.stringify(syncRace));
+    }
+    results.push("sincronización: respuesta tardía descartada al cambiar de UID: OK");
     if (errors.length) throw new Error("Errores JavaScript del navegador: " + errors.join(" | "));
     console.log("GYM EVOLUTION — pruebas automáticas de navegador (390 × 844)");
     console.log(results.join("\n"));
