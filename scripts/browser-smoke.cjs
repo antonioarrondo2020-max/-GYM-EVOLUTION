@@ -21,13 +21,13 @@ const languages = [
     page.on("pageerror", error => errors.push(error.message));
     const response = await page.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 60000 });
     if (!response || !response.ok()) throw new Error("La aplicación no responde correctamente: HTTP " + (response && response.status()));
-    await page.waitForFunction(() => document.body.classList.contains("app-ready"), { timeout: 30000 });
+    await page.waitForFunction(() => document.body.classList.contains("app-ready"), null, { timeout: 30000 });
     await page.locator('button[data-tab="profile"]').click();
     await page.locator("#geLanguage").waitFor({ state: "visible", timeout: 15000 });
 
     for (const language of languages) {
       await page.locator("#geLanguage").selectOption(language.code);
-      await page.waitForFunction(code => window.GymI18n && window.GymI18n.language === code, language.code);
+      await page.waitForFunction(code => window.GymI18n && window.GymI18n.language === code, language.code, { timeout: 10000 });
       const nav = await page.locator("#nav button").allTextContents();
       const normalizedNav = nav.map(value => value.replace(/\\s+/g, " ").trim());
       if (JSON.stringify(normalizedNav) !== JSON.stringify(language.nav)) {
