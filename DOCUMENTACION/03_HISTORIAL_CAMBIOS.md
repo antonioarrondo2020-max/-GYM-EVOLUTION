@@ -31,12 +31,19 @@
 
 ## Estado técnico vigente — 29/11/2026
 - Rama: `main`.
-- Versión visible de la aplicación: V7.5.
-- Service Worker: caché `gym-evolution-v99`.
-- Publicación V7.5 verificada mediante Actions #46178485333; integración de lectura de planes posteriormente publicada con caché v99.
-- El sistema de actualización requiere acción expresa del usuario para activar una versión pendiente.
+- Versión de paquete: 7.8.0 (V7.8); caché generada: `gym-evolution-7.8.0`.
+- Publicación condicionada a auditoría de seis idiomas y prueba Chromium móvil.
 - Beneficio de creador verificado en Supabase y mostrado en Perfil como «CREADOR · PREMIUM VITALICIO».
-- La eliminación de cuentas no está implementada; auditoría técnica y revisión jurídica continúan abiertas.
+- Eliminación de cuenta implementada y desplegada mediante Edge Function v3; prueba destructiva con cuenta desechable pendiente.
+- El sistema de actualización requiere acción expresa del usuario para activar una versión pendiente.
+
+## 29/11/2026 — Endurecimiento de seguridad y V7.8
+- Retirado del frontend el UID fijo de pruebas y su lógica automática de desconexión y limpieza.
+- La sincronización captura UID, cliente, época de sesión y snapshot; descarta resultados tardíos tras un cambio de identidad.
+- Prueba Chromium ampliada para simular una subida en curso y cambiar de cuenta; la prueba confirma que no se actualizan metadatos de la cuenta nueva.
+- Aplicada la migración `20261129150628_optimize_user_rls_auth_uid`: cinco policies RLS usan `(select auth.uid())`; el Performance Advisor dejó de mostrar las cinco advertencias `auth_rls_initplan`.
+- Documentación de pendientes, configuración, manual y auditoría reconciliada con la implementación actual.
+- CI de V7.8: auditoría de idiomas y browser smoke superados; el despliegue de Pages queda condicionado al cierre del workflow.
 
 ## Referencias históricas
 - La publicación V7.4 y la caché v97 corresponden a hitos anteriores, no al estado actual.
