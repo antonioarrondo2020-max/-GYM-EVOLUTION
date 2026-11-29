@@ -129,3 +129,20 @@ La revisión estática no sustituye las pruebas de instalación, apertura standa
 - Esta prueba no usa la cuenta real ni modifica los datos persistentes de la aplicación; utiliza claves ficticias y las retira al terminar.
 - Resultado del pipeline que incorpora esta prueba: pendiente de confirmación en GitHub Actions.
 - La eliminación remota no se ha probado con una cuenta real ni de prueba todavía; no se ha borrado ninguna cuenta.
+
+
+## Cierre automatizado de privacidad — 29/11/2026
+
+| Comprobación | Resultado |
+|---|---|
+| Dos UID ficticios cargan datos locales distintos | Correcto en Chromium |
+| Espacio invitado permanece separado de UID | Correcto en Chromium |
+| activeSession se conserva en espacio UID | Correcto en Chromium |
+| Control de eliminación presente en Perfil | Correcto; no se ejecutó el borrado |
+| Auditoría de traducciones ES/EN/FR/DE/IT/PT | Correcto |
+| Layout móvil 390 × 844 y navegación | Correcto |
+| GitHub Actions #46273558729 | SUCCESS: calidad, navegador y publicación V7.7 |
+| Edge Function delete-account | ACTIVE v3, JWT obligatorio |
+| Eliminación real con cuenta desechable | Pendiente; no se borró ninguna cuenta |
+| Aislamiento con dos cuentas Supabase reales | Pendiente |
+
