@@ -70,5 +70,28 @@ Deno.serve(async (req: Request) => {
     return json({ error: "Supabase no pudo completar la eliminación. No se han borrado los datos locales; contacta con soporte." }, 409);
   }
 
-  return json({ success: true });
+  // Verificación posterior: Auth aplica las FK ON DELETE CASCADE de las tablas de la aplicación.
+  // No devolvemos una eliminación verificada si queda cualquier fila asociada al UID.
+  const checks = await Promise.all([
+    admin.from("user_app_data").select("user_id", { count: "exact", head: true }).eq("user_id", authData.user.id),
+    admin.from("user_entitlements").select("user_id", { count: "exact", head: true }).eq("user_id", authData.user.id),
+    admin.from("user_roles").select("user_id", { count: "exact", head: true }).eq("user_id", authData.user.id),
+  ]);
+
+  const checkNames = ["user_app_data", "user_entitlements", "user_roles"];
+  const cleanup = Object.fromEntries(checkNames.map((name, index) => [
+    name,
+    checks[index].error ? "verification_error" : (checks[index].count ?? 0) === 0 ? "deleted" : "remaining_rows",
+  ]));
+  const cleanupVerified = checks.every((result) => !result.error && (result.count ?? 0) === 0);
+
+  // Supabase conserva sus logs internos y backups según la retención del proveedor.
+  // La app no puede purgarlos selectivamente ni debe alterar el audit trail.
+  return json({
+    success: true,
+    cleanup_verified: cleanupVerified,
+    application_records: cleanup,
+    provider_logs_retained: true,
+    provider_logs_note: "Los registros técnicos y copias de seguridad de Supabase siguen la política de retención del proveedor.",
+  });
 });
