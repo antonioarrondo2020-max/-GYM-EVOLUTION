@@ -1,0 +1,11 @@
+{
+  "name": "gym-evolution",
+  "version": "7.5.0",
+  "private": true,
+  "scripts": {
+    "test:browser": "node scripts/browser-smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.1"
+  }
+}
