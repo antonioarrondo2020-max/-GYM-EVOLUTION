@@ -391,7 +391,9 @@ pt:{
 }};
 Object.keys(nutritionExtra).forEach(k=>Object.assign(labels[k],nutritionExtra[k]));
 const nutritionNotes={"en":"Macros and kcal are calculated using the app’s internal nutrition database; brands and preparation methods may vary. Rice, oats and cream of rice are weighed dry; tuna is drained; potatoes and vegetables are weighed raw. Milk is measured in ml.","fr":"Les macros et les kcal sont calculés à partir de la base nutritionnelle interne de l’application ; les marques et les modes de préparation peuvent varier. Le riz, l’avoine et la crème de riz sont pesés secs ; le thon égoutté ; les pommes de terre et les légumes crus. Le lait est mesuré en ml.","de":"Makros und kcal werden anhand der internen Nährwertdatenbank der App berechnet; Marken und Zubereitung können variieren. Reis, Haferflocken und Reiscreme werden trocken gewogen; Thunfisch abgetropft; Kartoffeln und Gemüse roh. Milch wird in ml gemessen.","it":"I macronutrienti e le kcal sono calcolati con il database nutrizionale interno dell’app; marche e preparazioni possono variare. Riso, avena e crema di riso si pesano a secco; il tonno sgocciolato; patate e verdure crude. Il latte si misura in ml.","pt":"Os macronutrientes e as kcal são calculados com a base nutricional interna da aplicação; as marcas e preparações podem variar. Arroz, aveia e creme de arroz são pesados secos; atum escorrido; batata e legumes crus. O leite é medido em ml."};
-Object.keys(nutritionNotes).forEach(k=>{labels[k]["Los macros y kcal se calculan con la base nutricional interna de la app; las marcas y preparaciones pueden variar. Arroz, avena y crema de arroz se pesan en seco; atún escurrido; patata y verduras en crudo. Leche en ml."]=nutritionNotes[k];,
+const nutritionNoteKey="Los macros y kcal se calculan con la base nutricional interna de la app; las marcas y preparaciones pueden variar. Arroz, avena y crema de arroz se pesan en seco; atún escurrido; patata y verduras en crudo. Leche en ml.";
+Object.keys(nutritionNotes).forEach(k=>{labels[k][nutritionNoteKey]=nutritionNotes[k];});
+Object.assign(labels.en,{
 "Tu plan actual":"Your current plan",
 "GRATIS ACTIVO":"FREE ACTIVE",
 "Plan Gratis":"Free plan",
@@ -412,7 +414,8 @@ Object.keys(nutritionNotes).forEach(k=>{labels[k]["Los macros y kcal se calculan
 "EVO AI personalizado cuando esté disponible":"Personalized EVO AI when available",
 "Próximamente":"Coming soon",
 "Las suscripciones y la prueba aún no están activas. No se realizará ningún cobro. Durante esta fase no bloquearemos herramientas que ya están disponibles; los permisos seguros se activarán después de probarlos en el servidor.":"Subscriptions and the trial are not active yet. No payment will be taken. During this phase, existing tools will remain available; secure access controls will be enabled after server-side testing."
-,
+});
+Object.assign(labels.fr,{
 "Tu plan actual":"Votre offre actuelle",
 "GRATIS ACTIVO":"GRATUIT ACTIF",
 "Plan Gratis":"Offre gratuite",
@@ -433,7 +436,8 @@ Object.keys(nutritionNotes).forEach(k=>{labels[k]["Los macros y kcal se calculan
 "EVO AI personalizado cuando esté disponible":"EVO AI personnalisé lorsqu’il sera disponible",
 "Próximamente":"Prochainement",
 "Las suscripciones y la prueba aún no están activas. No se realizará ningún cobro. Durante esta fase no bloquearemos herramientas que ya están disponibles; los permisos seguros se activarán después de probarlos en el servidor.":"Les abonnements et l’essai ne sont pas encore actifs. Aucun paiement ne sera effectué. Les outils déjà disponibles resteront accessibles pendant cette phase ; les contrôles d’accès sécurisés seront activés après des tests côté serveur."
-,
+});
+Object.assign(labels.de,{
 "Tu plan actual":"Dein aktueller Tarif",
 "GRATIS ACTIVO":"KOSTENLOS AKTIV",
 "Plan Gratis":"Kostenloser Tarif",
@@ -454,7 +458,8 @@ Object.keys(nutritionNotes).forEach(k=>{labels[k]["Los macros y kcal se calculan
 "EVO AI personalizado cuando esté disponible":"Personalisiertes EVO AI, sobald verfügbar",
 "Próximamente":"Demnächst",
 "Las suscripciones y la prueba aún no están activas. No se realizará ningún cobro. Durante esta fase no bloquearemos herramientas que ya están disponibles; los permisos seguros se activarán después de probarlos en el servidor.":"Abonnements und Testphase sind noch nicht aktiv. Es erfolgt keine Abbuchung. Bereits verfügbare Funktionen bleiben in dieser Phase zugänglich; sichere Zugriffsrechte werden nach Servertests aktiviert."
-,
+});
+Object.assign(labels.it,{
 "Tu plan actual":"Il tuo piano attuale",
 "GRATIS ACTIVO":"GRATIS ATTIVO",
 "Plan Gratis":"Piano gratuito",
@@ -475,7 +480,8 @@ Object.keys(nutritionNotes).forEach(k=>{labels[k]["Los macros y kcal se calculan
 "EVO AI personalizado cuando esté disponible":"EVO AI personalizzato quando sarà disponibile",
 "Próximamente":"Prossimamente",
 "Las suscripciones y la prueba aún no están activas. No se realizará ningún cobro. Durante esta fase no bloquearemos herramientas que ya están disponibles; los permisos seguros se activarán después de probarlos en el servidor.":"Gli abbonamenti e la prova non sono ancora attivi. Non verrà effettuato alcun addebito. In questa fase gli strumenti già disponibili resteranno accessibili; i controlli sicuri saranno attivati dopo i test sul server."
-,
+});
+Object.assign(labels.pt,{
 "Tu plan actual":"O teu plano atual",
 "GRATIS ACTIVO":"GRÁTIS ATIVO",
 "Plan Gratis":"Plano gratuito",
@@ -497,8 +503,6 @@ Object.keys(nutritionNotes).forEach(k=>{labels[k]["Los macros y kcal se calculan
 "Próximamente":"Em breve",
 "Las suscripciones y la prueba aún no están activas. No se realizará ningún cobro. Durante esta fase no bloquearemos herramientas que ya están disponibles; los permisos seguros se activarán después de probarlos en el servidor.":"As subscrições e o teste ainda não estão ativos. Não será efetuada qualquer cobrança. Nesta fase, as ferramentas já disponíveis continuarão acessíveis; os controlos seguros serão ativados depois de testados no servidor."
 });
-
-
 const nutritionPhrases={"en":{" g proteínas · ":" g protein · "," años · ":" years · "," · actividad ":" · activity ","proteína · ":"protein · "," grasas · ":" fat · "," hidratos. Cada comida":"carbs. Each meal"," g proteína · ":" g protein · "," g grasas · ":" g fat · "," g hidratos":" g carbs","Proteínas:":"Protein:","Proteínas: ":"Protein: ","Grasas:":"Fat:","Grasas: ":"Fat: ","Hidratos:":"Carbs:","Hidratos: ":"Carbs: ","Objetivo diario: ":"Daily target: ","Comida 1":"Meal 1","Comida 2":"Meal 2","Comida 3":"Meal 3","Comida 4":"Meal 4","Comida 5":"Meal 5"},"fr":{" g proteínas · ":" g protéines · "," años · ":" ans · "," · actividad ":" · activité ","proteína · ":"protéines · "," grasas · ":" lipides · "," hidratos. Cada comida":"glucides. Chaque repas"," g proteína · ":" g protéines · "," g grasas · ":" g lipides · "," g hidratos":" g glucides","Proteínas:":"Protéines :","Proteínas: ":"Protéines : ","Grasas:":"Lipides :","Grasas: ":"Lipides : ","Hidratos:":"Glucides :","Hidratos: ":"Glucides : ","Objetivo diario: ":"Objectif quotidien : ","Comida 1":"Repas 1","Comida 2":"Repas 2","Comida 3":"Repas 3","Comida 4":"Repas 4","Comida 5":"Repas 5"},"de":{" g proteínas · ":" g Protein · "," años · ":" Jahre · "," · actividad ":" · Aktivität ","proteína · ":"Protein · "," grasas · ":" Fett · "," hidratos. Cada comida":"Kohlenhydrate. Jede Mahlzeit"," g proteína · ":" g Protein · "," g grasas · ":" g Fett · "," g hidratos":" g Kohlenhydrate","Proteínas:":"Protein:","Proteínas: ":"Protein: ","Grasas:":"Fett:","Grasas: ":"Fett: ","Hidratos:":"Kohlenhydrate:","Hidratos: ":"Kohlenhydrate: ","Objetivo diario: ":"Tagesziel: ","Comida 1":"Mahlzeit 1","Comida 2":"Mahlzeit 2","Comida 3":"Mahlzeit 3","Comida 4":"Mahlzeit 4","Comida 5":"Mahlzeit 5"},"it":{" g proteínas · ":" g proteine · "," años · ":" anni · "," · actividad ":" · attività ","proteína · ":"proteine · "," grasas · ":" grassi · "," hidratos. Cada comida":"carboidrati. Ogni pasto"," g proteína · ":" g proteine · "," g grasas · ":" g grassi · "," g hidratos":" g carboidrati","Proteínas:":"Proteine:","Proteínas: ":"Proteine: ","Grasas:":"Grassi:","Grasas: ":"Grassi: ","Hidratos:":"Carboidrati:","Hidratos: ":"Carboidrati: ","Objetivo diario: ":"Obiettivo giornaliero: ","Comida 1":"Pasto 1","Comida 2":"Pasto 2","Comida 3":"Pasto 3","Comida 4":"Pasto 4","Comida 5":"Pasto 5"},"pt":{" g proteínas · ":" g proteína · "," años · ":" anos · "," · actividad ":" · atividade ","proteína · ":"proteína · "," grasas · ":" gorduras · "," hidratos. Cada comida":"hidratos de carbono. Cada refeição"," g proteína · ":" g proteína · "," g grasas · ":" g gorduras · "," g hidratos":" g hidratos de carbono","Proteínas:":"Proteínas:","Proteínas: ":"Proteínas: ","Grasas:":"Gorduras:","Grasas: ":"Gorduras: ","Hidratos:":"Hidratos de carbono:","Hidratos: ":"Hidratos de carbono: ","Objetivo diario: ":"Objetivo diário: ","Comida 1":"Refeição 1","Comida 2":"Refeição 2","Comida 3":"Refeição 3","Comida 4":"Refeição 4","Comida 5":"Refeição 5"}};
 const nutritionFoodWords={
 en:{"Plátano":"Banana","Leche entera":"Whole milk","Pollo":"Chicken","Arroz (en seco)":"Rice (dry)","Manzana":"Apple","Aguacate":"Avocado","Atún al natural escurrido":"Tuna in water, drained","Patata":"Potato","Avena":"Oats","proteínas":"protein","grasas":"fat","hidratos":"carbs","proteína":"protein"},
