@@ -104,10 +104,10 @@ El usuario no dispone de un iPhone. Se completa la auditoría estática de los a
 - [x] Almacenamiento local inspeccionado: `ge_v5`, claves antiguas `ge_v4/ge_v3/ge_v2`, modo prueba `ge_test_v1` y metadatos de sincronización.
 - [x] Segunda pasada de inspección del arranque, persistencia, autenticación, sincronización y modo de pruebas: confirmado que `ge_v5` se carga antes de resolver la sesión y es una clave global. Diseño conservador de migración documentado en `DOCUMENTACION/08_AUDITORIA_PRIVACIDAD_Y_SUPRESION.md`.
 - [x] Primera fase de aislamiento local implementada en index.html: espacios por UID, invitado y pruebas; pantalla de espera hasta resolver Auth; cierre de sesión cambia a invitado; ge_v5 se conserva.
-- [ ] Validar en navegador/móvil con la cuenta actual, dos UID de prueba, invitado, cambio de cuenta, modo prueba, sesión activa, restauración y falta de espacio local.
+- [x] Prueba automatizada Chromium de aislamiento con dos UID ficticios, invitado y conservación de activeSession; CI #46273558729 correcto. [ ] Falta probar inicio/cambio de sesión con dos cuentas Supabase reales, restauración y cuota local llena.
 - [ ] Diseñar importación voluntaria de datos invitados a una cuenta; nunca asignarlos automáticamente.
-- [ ] Crear y desplegar una Supabase Edge Function segura para eliminar únicamente la cuenta autenticada; secreto service_role solo en servidor.
-- [ ] Integrar solicitud, explicación, confirmación y resultado de eliminación en Perfil.
+- [x] Edge Function `delete-account` desplegada (v3, JWT obligatorio, reautenticación reciente, revocación global de refresh tokens y UID derivado del JWT; service_role solo en servidor).
+- [x] Flujo de solicitud, explicación, contraseña actual, confirmación escrita y resultado integrado en Perfil; limpieza local selectiva tras confirmación remota.
 - [ ] Limpiar datos locales y metadatos de esa cuenta solo después de confirmación remota; preservar otras cuentas y modo de pruebas.
 - [ ] Revisar retención de copias de seguridad, logs, Auth y proveedores (Supabase, GitHub Pages y jsDelivr).
 - [ ] Preparar documentación legal interna y obtener revisión de abogado especializado antes de publicar/monetizar.
@@ -133,3 +133,16 @@ Documento técnico interno: `DOCUMENTACION/08_AUDITORIA_PRIVACIDAD_Y_SUPRESION.m
 
 - [x] Endurecida la eliminación: la versión 3 de la función revoca los refresh tokens globales antes de borrar la cuenta; los JWT ya emitidos pueden seguir vigentes hasta su expiración (límite documentado por Supabase).
 - [x] La limpieza local también elimina el antiguo `ge_v5` solo si el marcador de sincronización confirma que pertenecía al UID eliminado; conserva invitado y otras cuentas. Si falla la limpieza del navegador, la interfaz lo informa por separado del borrado remoto.
+
+
+## Cierre técnico de privacidad V7.7 — 29/11/2026
+
+- [x] Publicación V7.7 completada mediante GitHub Actions #46273558729: auditoría de seis idiomas, pruebas Chromium en móvil y despliegue Pages, todo SUCCESS.
+- [x] Prueba automatizada de separación local: UID A ≠ UID B, invitado separado y activeSession conservada.
+- [x] Función de eliminación Supabase activa, versión 3, con JWT obligatorio, autenticación reciente (10 minutos), revocación de refresh tokens globales, UID obtenido del JWT y borrado en servidor.
+- [x] Perfil incluye solicitud de eliminación con revalidación de contraseña y confirmación literal; limpia solo las claves locales asociadas a la cuenta después del éxito remoto.
+- [x] Aviso SECURITY DEFINER de `rls_auto_enable()` corregido y migración registrada; el event trigger sigue activo y anon/authenticated no pueden ejecutar la función.
+- [ ] No ejecutar eliminación en la cuenta creadora. La prueba destructiva final requiere una cuenta de prueba desechable y confirmación específica.
+- [ ] Queda validar login/cambio entre dos cuentas Supabase reales y almacenamiento lleno.
+- [ ] Security Advisor aún advierte que Leaked Password Protection está desactivado; activarlo en configuración Auth antes de abrir el registro públicamente.
+- [ ] Revisión jurídica y política final de privacidad/retención siguen pendientes.
