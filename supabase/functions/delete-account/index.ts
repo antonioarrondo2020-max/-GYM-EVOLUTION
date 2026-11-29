@@ -53,6 +53,16 @@ Deno.serve(async (req: Request) => {
     return json({ error: "Por seguridad, vuelve a verificar tu contraseña antes de eliminar la cuenta." }, 401);
   }
 
+  // Revocar primero todos los refresh tokens del usuario. Los JWT ya emitidos
+  // siguen siendo válidos hasta expirar, según el funcionamiento de Supabase Auth.
+  const revokeResponse = await fetch(`${supabaseUrl}/auth/v1/logout?scope=global`, {
+    method: "POST",
+    headers: { apikey: serviceRoleKey, Authorization: `Bearer ${token}` },
+  });
+  if (!revokeResponse.ok) {
+    return json({ error: "No se pudieron cerrar las sesiones activas. No se ha eliminado la cuenta." }, 409);
+  }
+
   // El UID procede exclusivamente del JWT verificado; nunca se acepta un UID del cliente.
   const { error: deleteError } = await admin.auth.admin.deleteUser(authData.user.id, false);
   if (deleteError) {
