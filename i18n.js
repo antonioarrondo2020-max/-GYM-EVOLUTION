@@ -1160,6 +1160,15 @@ Object.assign(labels.de,{"Comenzar entrenamiento":"Training starten"});
 Object.assign(labels.it,{"Comenzar entrenamiento":"Inizia allenamento"});
 Object.assign(labels.pt,{"Comenzar entrenamiento":"Começar treino"});
 
+Object.assign(labels.fr,{
+"CREATOR · LIFETIME PREMIUM":"CRÉATEUR · PREMIUM À VIE",
+"Premium plan · Creator":"Offre Premium · Créateur",
+"Creator account: ADMIN role and active Premium with no expiry date. No subscription fee or free trial is charged.":"Compte créateur : rôle ADMIN et Premium actif sans date d’expiration. Aucun abonnement ni essai gratuit ne sera facturé.",
+"PREMIUM VITALICIO":"PREMIUM À VIE",
+"4,99 €/mes":"4,99 €/mois",
+"Creator benefit active":"Avantage créateur actif",
+"Plan status is checked in Supabase. Payments and free trials are not active yet.":"Le statut du forfait est vérifié dans Supabase. Les paiements et les essais gratuits ne sont pas encore actifs."
+});
 const names={es:"Español",en:"English",fr:"Français",de:"Deutsch",it:"Italiano",pt:"Português"};
 const supportedLanguages=["es","en","fr","de","it","pt"];
  let lang=localStorage.getItem("ge_language")||"es";
