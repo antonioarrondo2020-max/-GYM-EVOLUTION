@@ -7,7 +7,7 @@
 ## 1. Alcance comprobado
 - Frontend `index.html` de la rama `main`, almacenamiento local, autenticación, sincronización, flujo de eliminación y pruebas automatizadas.
 - Proyecto Supabase `trqeezjhdsoazeakouft`: tablas, policies RLS, advisors y Edge Function.
-- GitHub Actions y publicación Pages V7.7.
+- GitHub Actions y publicación Pages V7.8.
 - La revisión es estática y automatizada. No equivale a una prueba real con dos cuentas Supabase, una eliminación real o una auditoría legal.
 
 ## 2. Almacenamiento y aislamiento
@@ -46,7 +46,7 @@
 - Auditoría automatizada de seis idiomas.
 - Browser smoke Chromium en viewport móvil.
 - Separación local automatizada entre UID ficticios, invitado y modo pruebas.
-- Publicación Pages V7.7 condicionada a los controles de calidad.
+- Publicación Pages V7.8 condicionada a los controles de calidad.
 - Estado activo y configuración JWT de la Edge Function revisados.
 - Advisor dejó de mostrar exposición pública de `rls_auto_enable()`.
 
