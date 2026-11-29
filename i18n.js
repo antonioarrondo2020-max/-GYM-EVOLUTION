@@ -1153,6 +1153,13 @@ Object.assign(labels.de,{"Entrena con cabeza. Evoluciona cada semana. · V7.5":"
 Object.assign(labels.it,{"Entrena con cabeza. Evoluciona cada semana. · V7.5":"Allenati con intelligenza. Evolviti ogni settimana. · V7.5","GYM EVOLUTION · Versión 7.5 · Desarrollo profesional":"GYM EVOLUTION · Versione 7.5 · Sviluppo professionale","Tus datos se guardan en este dispositivo y, si activas una cuenta, también pueden sincronizarse de forma segura en la nube. El modo de pruebas permanece separado.":"I tuoi dati vengono salvati su questo dispositivo e, se attivi un account, possono anche essere sincronizzati in modo sicuro sul cloud. La modalità di test rimane separata.","Sesión iniciada:":"Accesso effettuato:","Cambiar contraseña":"Cambia password"});
 Object.assign(labels.pt,{"Entrena con cabeza. Evoluciona cada semana. · V7.5":"Treina com inteligência. Evolui a cada semana. · V7.5","GYM EVOLUTION · Versión 7.5 · Desarrollo profesional":"GYM EVOLUTION · Versão 7.5 · Desenvolvimento profissional","Tus datos se guardan en este dispositivo y, si activas una cuenta, también pueden sincronizarse de forma segura en la nube. El modo de pruebas permanece separado.":"Os teus dados são guardados neste dispositivo e, se ativares uma conta, também podem ser sincronizados de forma segura na nuvem. O modo de teste permanece separado.","Sesión iniciada:":"Sessão iniciada:","Cambiar contraseña":"Alterar palavra-passe"});
 
+
+Object.assign(labels.en,{"Comenzar entrenamiento":"Start session"});
+Object.assign(labels.fr,{"Comenzar entrenamiento":"Commencer la séance"});
+Object.assign(labels.de,{"Comenzar entrenamiento":"Training starten"});
+Object.assign(labels.it,{"Comenzar entrenamiento":"Inizia allenamento"});
+Object.assign(labels.pt,{"Comenzar entrenamiento":"Começar treino"});
+
 const names={es:"Español",en:"English",fr:"Français",de:"Deutsch",it:"Italiano",pt:"Português"};
 const supportedLanguages=["es","en","fr","de","it","pt"];
  let lang=localStorage.getItem("ge_language")||"es";
