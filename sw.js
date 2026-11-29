@@ -1,11 +1,13 @@
 
-const CACHE = "gym-evolution-v115";
+importScripts("./app-version.js");
+const CACHE = self.GE_APP_VERSION.cache;
 
 const FILES = [
   "./",
   "./index.html",
   "./update.js",
   "./i18n.js",
+  "./app-version.js",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png"
