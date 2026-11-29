@@ -39,8 +39,9 @@ function translateLikeApp(input, dictionary) {
   return result;
 }
 function isCovered(value, dictionary) {
-  return Object.prototype.hasOwnProperty.call(dictionary, value) ||
-    translateLikeApp(value, dictionary) !== value;
+  if (Object.prototype.hasOwnProperty.call(dictionary, value)) return true;
+  const keys = Object.keys(dictionary).filter(key => key.trim().length >= 3);
+  return keys.some(key => value.includes(key)) || translateLikeApp(value, dictionary) !== value;
 }
 function decodeEntities(value) {
   return value.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"')
