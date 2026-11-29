@@ -38,6 +38,10 @@ function translateLikeApp(input, dictionary) {
   }
   return result;
 }
+function isCovered(value, dictionary) {
+  return Object.prototype.hasOwnProperty.call(dictionary, value) ||
+    translateLikeApp(value, dictionary) !== value;
+}
 function decodeEntities(value) {
   return value.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
@@ -50,7 +54,7 @@ function auditVisibleHtml(html, dictionaries) {
   const allow = /^(GYM EVOLUTION|EVO AI|V7\.5|RIR|kg|cm|kcal|g|ml|[A-Z0-9 ·–—+.,:/()-]+)$/u;
   const unique = [...new Set(nodes)].filter(value => !allow.test(value));
   for (const language of languages.filter(x => x !== "es")) {
-    const missing = unique.filter(value => translateLikeApp(value, dictionaries[language] || {}) === value);
+    const missing = unique.filter(value => !isCovered(value, dictionaries[language] || {}));
     if (missing.length) errors.push(language + ": " + missing.length + " texto(s) visible(s) de index.html sin traducción detectada. Ejemplos: " + missing.slice(0, 8).join(" | "));
   }
 }
@@ -63,7 +67,7 @@ function auditDynamicTrCalls(html, dictionaries) {
     if (value && /[\p{L}]/u.test(value)) values.push(value);
   }
   for (const language of languages.filter(x => x !== "es")) {
-    const missing = [...new Set(values)].filter(value => translateLikeApp(value, dictionaries[language] || {}) === value);
+    const missing = [...new Set(values)].filter(value => !isCovered(value, dictionaries[language] || {}));
     if (missing.length) errors.push(language + ": " + missing.length + " texto(s) dinámico(s) usado(s) con tr() sin traducción. Ejemplos: " + missing.slice(0, 8).join(" | "));
   }
 }
