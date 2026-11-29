@@ -245,6 +245,51 @@ const languages = [
       throw new Error("El manejo de cuota local falló: " + JSON.stringify(storageQuota));
     }
     results.push("almacenamiento local: cuota agotada gestionada sin caída y con aviso: OK");
+
+    const backupReminder = await page.evaluate(() => {
+      const key = "ge_backup_last_export_guest";
+      localStorage.setItem(key, String(Date.now() - 8 * 24 * 60 * 60 * 1000));
+      updateBackupReminder();
+      const due = $("backupReminder").textContent.includes("Descarga una copia cada 7 días");
+      localStorage.removeItem(key);
+      updateBackupReminder();
+      return { due, present: !!$("backupReminder") };
+    });
+    if (!backupReminder.due || !backupReminder.present) throw new Error("El recordatorio semanal de copia no se activa: " + JSON.stringify(backupReminder));
+    results.push("copia de seguridad: recordatorio semanal visible al superar 7 días: OK");
+
+    const pendingMarker = await page.evaluate(() => {
+      const previous = { user: cloudUser, resolved: cloudResolved, mode: testMode, timer: cloudSaveTimer, status: $("cloudStatus").textContent };
+      const syncKey = localStorage.getItem(cloudSyncKey);
+      const originalSetItem = Storage.prototype.setItem;
+      try {
+        cloudUser = { id: "pending-marker-test", email: "test@example.invalid" };
+        cloudResolved = true;
+        testMode = false;
+        localStorage.setItem(cloudSyncKey, cloudUser.id);
+        Storage.prototype.setItem = function(key, value) {
+          if (key === cloudPendingKey + "pending-marker-test") throw new DOMException("Quota exceeded", "QuotaExceededError");
+          return originalSetItem.call(this, key, value);
+        };
+        let threw = false;
+        try { queueCloudSave(); } catch (error) { threw = true; }
+        if (cloudSaveTimer) clearTimeout(cloudSaveTimer);
+        cloudSaveTimer = null;
+        return { didNotThrow: !threw, warned: $("cloudStatus").textContent.includes("No se pudo registrar la sincronización pendiente") };
+      } finally {
+        Storage.prototype.setItem = originalSetItem;
+        if (cloudSaveTimer) clearTimeout(cloudSaveTimer);
+        cloudSaveTimer = previous.timer;
+        cloudUser = previous.user;
+        cloudResolved = previous.resolved;
+        testMode = previous.mode;
+        if (syncKey === null) localStorage.removeItem(cloudSyncKey); else localStorage.setItem(cloudSyncKey, syncKey);
+        $("cloudStatus").textContent = previous.status;
+      }
+    });
+    if (!pendingMarker.didNotThrow || !pendingMarker.warned) throw new Error("El marcador de sincronización pendiente no gestiona el fallo de almacenamiento: " + JSON.stringify(pendingMarker));
+    results.push("sincronización: cuota agotada al marcar cambios pendientes gestionada sin excepción: OK");
+
     if (errors.length) throw new Error("Errores JavaScript del navegador: " + errors.join(" | "));
     console.log("GYM EVOLUTION — pruebas automáticas de navegador (390 × 844)");
     console.log(results.join("\n"));
