@@ -162,6 +162,6 @@ La revisión estática no sustituye las pruebas de instalación, apertura standa
 | Metadatos de sincronización de B no se marcan por la respuesta antigua de A | Correcto |
 | Auditoría de idiomas y sintaxis, GitHub Actions #46276825927 | SUCCESS |
 | Browser smoke Chromium móvil, incluido el test de carrera | SUCCESS |
-| Publicación V7.8 | En ejecución en el momento de esta actualización; comprobar el último workflow antes de darla por desplegada |
+| GitHub Actions #46277097185 | SUCCESS: auditoría, browser smoke móvil y despliegue Pages V7.8 |
 
 Esta simulación usa un cliente Supabase ficticio en el navegador; valida la protección de concurrencia del frontend, no sustituye la prueba con dos cuentas reales.
