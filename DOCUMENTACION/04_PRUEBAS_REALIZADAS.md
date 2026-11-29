@@ -146,3 +146,6 @@ La revisión estática no sustituye las pruebas de instalación, apertura standa
 | Eliminación real con cuenta desechable | Pendiente; no se borró ninguna cuenta |
 | Aislamiento con dos cuentas Supabase reales | Pendiente |
 
+
+| Eliminación sin sesión | El botón permanece desactivado; prueba automatizada añadida al smoke test |
+| Eliminación durante sincronización activa/programada | El flujo la bloquea para evitar carreras con la subida a nube |
