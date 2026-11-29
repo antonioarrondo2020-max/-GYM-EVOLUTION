@@ -1,6 +1,6 @@
 # GYM EVOLUTION — Registro de pruebas
 
-Última actualización: 29/11/2026
+Última actualización: 29/11/2026 · V7.8
 
 ## Pruebas funcionales registradas como correctas
 
@@ -117,9 +117,9 @@ La revisión estática no sustituye las pruebas de instalación, apertura standa
 | Funciones Premium diferenciadas y control de acceso | Pendientes de implementación y validación; no asumir que están habilitadas |
 
 ## Estado de versión documental — 29/11/2026
-- Versión visible: V7.5.
-- Caché Service Worker vigente según `sw.js` revisado: `gym-evolution-v99`.
-- Las referencias a V7.4/v97 describen pruebas y publicaciones anteriores.
+- Versión de paquete actual: 7.8.0 (V7.8).
+- La caché generada por el workflow es `gym-evolution-7.8.0`.
+- Las referencias a V7.4/v97, V7.5/v99 y V7.7/v100 describen hitos anteriores.
 
 
 ## Prueba automatizada de privacidad añadida — 29/11/2026
@@ -149,3 +149,19 @@ La revisión estática no sustituye las pruebas de instalación, apertura standa
 
 | Eliminación sin sesión | El botón permanece desactivado; prueba automatizada añadida al smoke test |
 | Eliminación durante sincronización activa/programada | El flujo la bloquea para evitar carreras con la subida a nube |
+
+
+## Regresión de cambio de cuenta durante sincronización — 29/11/2026
+
+| Comprobación | Resultado |
+|---|---|
+| Frontend no contiene UID fijo ni limpieza automática de la cuenta de pruebas | Correcto en el código de la app |
+| Subida captura UID y época de sesión antes de operaciones asíncronas | Correcto por prueba automatizada |
+| Simulación: iniciar subida para UID A y cambiar a UID B antes de completar | Correcto; la subida se mantiene asociada a A |
+| Lectura posterior a la subida antigua tras el cambio de cuenta | No se ejecuta |
+| Metadatos de sincronización de B no se marcan por la respuesta antigua de A | Correcto |
+| Auditoría de idiomas y sintaxis, GitHub Actions #46276825927 | SUCCESS |
+| Browser smoke Chromium móvil, incluido el test de carrera | SUCCESS |
+| Publicación V7.8 | En ejecución en el momento de esta actualización; comprobar el último workflow antes de darla por desplegada |
+
+Esta simulación usa un cliente Supabase ficticio en el navegador; valida la protección de concurrencia del frontend, no sustituye la prueba con dos cuentas reales.
