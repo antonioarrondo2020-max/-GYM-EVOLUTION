@@ -129,3 +129,7 @@ Documento técnico interno: `DOCUMENTACION/08_AUDITORIA_PRIVACIDAD_Y_SUPRESION.m
 - [ ] Diseñar importación voluntaria invitado → cuenta, sin asignación automática.
 - [ ] Activar protección de contraseñas filtradas en Auth de Supabase (el Security Advisor mantiene este aviso; no existe acción de configuración disponible desde la conexión actual).
 - [ ] Revisar retención y copias de proveedores, y obtener revisión jurídica profesional de privacidad/condiciones. La auditoría técnica no equivale a cumplimiento legal.
+
+
+- [x] Endurecida la eliminación: la versión 3 de la función revoca los refresh tokens globales antes de borrar la cuenta; los JWT ya emitidos pueden seguir vigentes hasta su expiración (límite documentado por Supabase).
+- [x] La limpieza local también elimina el antiguo `ge_v5` solo si el marcador de sincronización confirma que pertenecía al UID eliminado; conserva invitado y otras cuentas. Si falla la limpieza del navegador, la interfaz lo informa por separado del borrado remoto.
