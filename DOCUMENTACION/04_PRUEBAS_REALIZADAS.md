@@ -120,3 +120,12 @@ La revisión estática no sustituye las pruebas de instalación, apertura standa
 - Versión visible: V7.5.
 - Caché Service Worker vigente según `sw.js` revisado: `gym-evolution-v99`.
 - Las referencias a V7.4/v97 describen pruebas y publicaciones anteriores.
+
+
+## Prueba automatizada de privacidad añadida — 29/11/2026
+
+- Se amplió `scripts/browser-smoke.cjs` para crear claves locales temporales de dos UID ficticios y un invitado, cargar cada espacio mediante las funciones reales `loadUserLocalData()` y `loadGuestLocalData()`, y verificar que no se cruzan los perfiles y que `activeSession` se conserva.
+- La prueba comprueba también que el control de eliminación existe en Perfil. No pulsa ni ejecuta la eliminación.
+- Esta prueba no usa la cuenta real ni modifica los datos persistentes de la aplicación; utiliza claves ficticias y las retira al terminar.
+- Resultado del pipeline que incorpora esta prueba: pendiente de confirmación en GitHub Actions.
+- La eliminación remota no se ha probado con una cuenta real ni de prueba todavía; no se ha borrado ninguna cuenta.
