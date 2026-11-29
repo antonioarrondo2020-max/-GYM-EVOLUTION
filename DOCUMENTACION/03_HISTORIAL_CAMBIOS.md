@@ -130,3 +130,10 @@
 - Se conserva activeSession local. La migración voluntaria de datos invitados a una cuenta queda pendiente.
 - Service Worker incrementado a gym-evolution-v100.
 - La implementación aún no está validada en móvil ni con dos cuentas de prueba; no se declara lista para producción.
+
+
+## 29/11/2026 — Verificación automática de supresión v4
+- Actualizada y desplegada `delete-account` a v4, manteniendo `verify_jwt=true`, JWT válido, reautenticación reciente y confirmación literal.
+- Después de eliminar el usuario Auth, la función consulta las tres tablas de datos de la app y devuelve el estado de cada una. La respuesta distingue éxito de Auth de verificación de cascadas; no afirma limpieza completa si queda alguna fila o falla una consulta.
+- Se documenta expresamente que los logs técnicos y backups internos de Supabase siguen la retención del proveedor y no pueden borrarse selectivamente desde la app.
+- No se ejecutó otra eliminación ni se tocaron cuentas reales durante este cambio.
