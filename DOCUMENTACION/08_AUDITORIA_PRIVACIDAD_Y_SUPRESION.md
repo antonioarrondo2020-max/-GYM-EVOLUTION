@@ -33,7 +33,9 @@
 - El índice no utilizado `user_app_data_updated_at_idx` se eliminó mediante la migración `20261129151211_drop_unused_user_app_data_updated_at_index`; el cliente consulta por la PK `user_id` y no filtra ni ordena por `updated_at`.
 
 ## 5. Eliminación de cuenta
-- Edge Function `delete-account`: ACTIVE v3, `verify_jwt=true`.
+- Edge Function `delete-account`: ACTIVE v4, `verify_jwt=true`.
+- Tras eliminar Auth, la función comprueba automáticamente que `user_app_data`, `user_entitlements` y `user_roles` tienen cero filas para el UID eliminado. Devuelve el resultado por tabla (`deleted`, `remaining_rows` o `verification_error`) y no presenta la verificación como completa si alguna consulta falla.
+- La limpieza local sigue ejecutándose desde el cliente solo tras éxito remoto. Los registros técnicos y backups de Supabase quedan sujetos a la retención del proveedor; no se purgan desde la app.
 - Requiere JWT válido, autenticación reciente (10 minutos), confirmación literal `ELIMINAR CUENTA`; obtiene el UID exclusivamente del JWT.
 - Revoca refresh tokens globales antes de eliminar el usuario de Auth. Los access JWT ya emitidos pueden seguir válidos hasta expirar.
 - La eliminación de `auth.users` activa la cascada FK de `user_app_data`, `user_entitlements` y `user_roles`.
