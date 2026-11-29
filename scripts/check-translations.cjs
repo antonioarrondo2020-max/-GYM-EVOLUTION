@@ -60,7 +60,7 @@ function auditVisibleHtml(html, dictionaries) {
 }
 function auditDynamicTrCalls(html, dictionaries) {
   const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).join("\n");
-  const values = [], pattern = /\btr\(\s*(["'])(.*?)\1\s*\)/gs;
+  const values = [], pattern = /\btr\(\s*(["'])([^"'\\]*(?:\\.[^"'\\]*)*)\1\s*\)/g;
   let match;
   while ((match = pattern.exec(scripts))) {
     const value = match[2].replace(/\\(['"\\])/g, "$1");
