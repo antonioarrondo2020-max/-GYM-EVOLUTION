@@ -499,15 +499,20 @@ $("deleteAccountConfirm").onclick=async()=>{
   if(cloudSaveTimer){clearTimeout(cloudSaveTimer);cloudSaveTimer=null}
   stopSessionTicker();
   try{await cloudClient.auth.signOut({scope:"local"})}catch(signOutError){console.warn("La cuenta ya se ha eliminado; no se pudo limpiar la sesión local:",signOutError)}
-  localStorage.removeItem(scopedUserDataKey(uid));
-  localStorage.removeItem(cloudLastKey+uid);
-  localStorage.removeItem(cloudPendingKey+uid);
-  if(localStorage.getItem(cloudSyncKey)===uid)localStorage.removeItem(cloudSyncKey);
+  let localCleanupSucceeded=true;
+  try{
+   const ownsLegacyData=localStorage.getItem(cloudSyncKey)===uid;
+   localStorage.removeItem(scopedUserDataKey(uid));
+   localStorage.removeItem(cloudLastKey+uid);
+   localStorage.removeItem(cloudPendingKey+uid);
+   if(ownsLegacyData){localStorage.removeItem("ge_v5");localStorage.removeItem("ge_v5_pre_account_isolation");}
+   if(ownsLegacyData)localStorage.removeItem(cloudSyncKey);
+  }catch(localCleanupError){localCleanupSucceeded=false;console.warn("La cuenta se eliminó en servidor, pero falló la limpieza local:",localCleanupError)}
   cloudUser=null;cloudResolved=false;cloudPendingRow=null;cloudNeedsChoice=false;
   data=loadGuestLocalData();refreshAppDataViews();cloudRenderAuth();renderPlanCard();
   $("deleteAccountPanel").classList.add("hidden");
   $("deleteAccountPassword").value="";$("deleteAccountPhrase").value="";
-  cloudSetStatus(tr("La cuenta se ha eliminado. Los datos locales asociados a esa cuenta se han borrado de este dispositivo."));
+  cloudSetStatus(localCleanupSucceeded?tr("La cuenta se ha eliminado. Los datos locales asociados a esa cuenta se han borrado de este dispositivo."):tr("La cuenta se ha eliminado en el servidor, pero no se pudo limpiar todo el almacenamiento local. Revisa los datos guardados de este sitio en el navegador."));
  }catch(error){
   $("deleteAccountStatus").textContent=tr("No se ha confirmado la eliminación. Tus datos locales se han conservado.")+" "+String(error.message||error);
  }finally{button.disabled=false}
