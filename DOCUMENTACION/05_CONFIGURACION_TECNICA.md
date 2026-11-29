@@ -2,83 +2,53 @@
 
 Última actualización: 29/11/2026
 
-## Proyecto
-- Repositorio: `antonioarrondo2020-max/-GYM-EVOLUTION`.
-- Rama principal: `main`.
-- Publicación: GitHub Pages.
-- URL: https://antonioarrondo2020-max.github.io/-GYM-EVOLUTION/
-- Backend: Supabase.
-- Interfaz visible: V7.5.
+## Proyecto y publicación
+- Repositorio: `antonioarrondo2020-max/-GYM-EVOLUTION`, rama `main`.
+- GitHub Pages: https://antonioarrondo2020-max.github.io/-GYM-EVOLUTION/
+- Versión de paquete: V7.7 (`package.json` 7.7.0).
+- Frontend: `index.html`; Service Worker: `sw.js` (caché `gym-evolution-v100`).
+- Backend: Supabase, proyecto `trqeezjhdsoazeakouft`.
 
-## Persistencia local
-- Datos reales: clave local `ge_v5`.
-- Datos ficticios: clave local `ge_test_v1`.
-- Indicador de modo prueba: `ge_test_mode`.
-- El modo prueba utiliza un conjunto separado y no debe sincronizar datos ficticios con la cuenta real.
+## Almacenamiento local
+- Cuenta autenticada: `ge_v5_user_<uid>` (UID de Supabase; nunca correo).
+- Invitado: `ge_v5_guest`.
+- Modo pruebas: `ge_test_v1` y `ge_test_mode`.
+- Legado `ge_v5`: se conserva como origen/backup; solo se migra a una cuenta si `ge_cloud_sync_user` coincide exactamente con su UID. No se asigna automáticamente a otra identidad.
+- `activeSession` se conserva en local; se excluye deliberadamente del snapshot de nube.
+- El UID de pruebas que estaba codificado en el frontend se ha retirado. No debe reintroducirse lógica de limpieza automática vinculada a un UID fijo.
+
+## Autenticación y sincronización
+- La app espera la resolución de la sesión antes de cargar el espacio personal.
+- Al cambiar de UID, invalida la época de sesión anterior, cancela temporizadores pendientes y carga el espacio de la identidad actual.
+- Cada subida captura UID, cliente, época de sesión y snapshot al comenzar. Antes/después de operaciones asíncronas comprueba que la identidad sigue siendo la misma; no actualiza metadatos ni UI de otra cuenta con respuestas tardías.
+- RLS sigue siendo la barrera de seguridad de base de datos; la comprobación frontend no la sustituye.
+- La clave publishable/anon es pública por diseño. Nunca incluir `service_role` o claves secretas en el frontend.
 
 ## Supabase
-- Proyecto identificado por el ref `trqeezjhdsoazeakouft`.
-- Tabla de datos de usuario: `public.user_app_data`.
-- RLS habilitado.
-- La sincronización guarda y relee para verificar.
-- La recuperación remota crea primero una copia local preventiva.
-- No documentar aquí claves anon/service role, tokens, contraseñas ni secretos.
+- Tablas: `public.user_app_data`, `public.user_entitlements`, `public.user_roles`.
+- RLS habilitado; las policies de propiedad usan `(select auth.uid()) = user_id`.
+- Migración aplicada y versionada: `20261129150628_optimize_user_rls_auth_uid`.
+- Edge Function `delete-account`: ACTIVE v3, `verify_jwt=true`; requiere JWT válido, autenticación reciente, confirmación literal y deriva el UID del JWT.
+- Revoca refresh tokens globales antes del borrado. Access JWT ya emitidos pueden seguir válidos hasta expirar.
+- No se ha realizado una eliminación real de cuenta.
 
-## Copias de seguridad
-- Exportación desde la propia aplicación en formato JSON.
-- Carpeta de destino del repositorio: `COPIAS_SEGURIDAD/`.
-- Incorporar manualmente el archivo exportado con un nombre que incluya fecha y hora.
-- No guardar credenciales ni secretos en el JSON o en el repositorio.
-- Mantener varias copias fechadas; no sobrescribir la única copia disponible.
+## Copias y restauración
+- La exportación JSON queda bajo control del usuario y no se elimina desde el servidor.
+- La restauración remota crea primero una copia local preventiva.
+- No guardar credenciales ni secretos en copias o repositorio.
 
-## Service Worker y actualización
-- Archivo: `sw.js`.
-- Caché publicada verificada: `gym-evolution-v99` (revisión del 29/11/2026).
-- Actualización controlada desde el aviso de la aplicación.
-- Si se modifica el frontend o recursos cacheados, revisar si corresponde incrementar el nombre de caché y comprobar el despliegue.
-- Los cambios solo documentales no requieren cambiar la caché.
+## Seguridad y avisos pendientes
+- La función `public.rls_auto_enable()` conserva el trigger DDL `ensure_rls`, pero no es ejecutable por `anon` ni `authenticated`.
+- Security Advisor: sigue pendiente activar Leaked Password Protection en Auth.
+- Performance Advisor: las cinco policies con `auth.uid()` se optimizaron. El índice `user_app_data_updated_at_idx` no tiene una consulta que lo justifique; confirmar si sigue presente en la base antes de retirarlo físicamente.
+- La revisión de retención/backups y la revisión jurídica siguen pendientes.
 
-## Idiomas
-ES, EN, FR, DE, IT y PT.
+## PWA, idiomas y dispositivos
+- Manifest standalone, iconos, metadatos Apple y safe-area están presentes.
+- Compatibilidad real en Safari/iPhone no certificada: falta dispositivo físico.
+- Idiomas: ES, EN, FR, DE, IT y PT; auditoría automatizada superada. La revisión humana de naturalidad en idiomas que el usuario no conoce no se exige.
 
-
-## Preparación iOS/PWA (auditoría estática 28/11/2026)
-- index.html enlaza manifest.webmanifest y define apple-mobile-web-app-capable, apple-mobile-web-app-status-bar-style, apple-touch-icon y viewport-fit=cover.
-- La hoja de estilos contempla safe-area-inset-*.
-- manifest.webmanifest usa display: standalone y declara iconos de 192 y 512 px.
-- sw.js implementa caché y actualización.
-- Compatibilidad real aún no certificada: falta probar en Safari de iPhone y añadir a pantalla de inicio.
-
-## EVO AI
-- La versión publicada ofrece respuestas locales programadas para las órdenes del comandante.
-- La voz usa SpeechSynthesis del dispositivo.
-- No hay conexión a un proveedor de IA remota en el frontend auditado.
-- Decisión vigente: coste de IA 0 €/mes; no contratar ni activar servicios externos sin autorización expresa.
-
-## Modelo comercial acordado y estado técnico
-- Gratis: perfil, rutinas básicas, registro de entrenamientos, historial básico y retos básicos.
-- Premium: 4,99 €/mes con 7 días de prueba; incluye EVO AI personalizado, nutrición personalizada, estadísticas avanzadas y retos/recompensas especiales.
-- Estado: matriz Gratis/Premium acordada; la app consulta el entitlement del usuario y muestra el estado en Perfil. No hay pasarela de pago, suscripciones, prueba gratuita activa ni control de acceso completo a los módulos Premium.
-- No activar cobros hasta validar registro, datos y pagos y contar con autorización expresa.
-
-
-## Entitlements y beneficio del creador — 29/11/2026
-- Tablas `public.user_entitlements` y `public.user_roles` aplicadas en Supabase; RLS y privilegios mínimos revisados.
-- Cuenta creadora verificada como `role=admin`, `plan=premium`, `status=active`, `source=admin`, `current_period_ends_at=NULL`.
-- La interfaz consulta el plan autenticado y el usuario confirmó la tarjeta «CREADOR · PREMIUM VITALICIO» en Perfil.
-- Esta asignación no crea un panel administrativo ni activa pagos, pruebas o controles Premium completos.
-
-## Privacidad y supresión
-- Documento interno de auditoría: `DOCUMENTACION/08_AUDITORIA_PRIVACIDAD_Y_SUPRESION.md`.
-- La eliminación de cuenta no está implementada. No borrar `localStorage` al cerrar sesión ni exponer `service_role`.
-- La revisión de retención/proveedores y la revisión legal especializada siguen pendientes.
-
-
-## Almacenamiento local por identidad — 29/11/2026
-- Datos autenticados: ge_v5_user_<uid>.
-- Datos de invitado: ge_v5_guest.
-- Modo de pruebas: ge_test_v1 y ge_test_mode.
-- Clave heredada ge_v5: se conserva como origen/backup; migración automática solo cuando el marcador ge_cloud_sync_user coincide con el UID autenticado. No se elimina automáticamente.
-- La carga inicial normal espera a resolver la sesión Supabase antes de presentar datos personales.
-- Service Worker actual: gym-evolution-v100.
-- Estado: primera fase implementada; validación en dispositivos y prueba con dos cuentas pendientes. Los datos invitados no se asignan automáticamente a una cuenta al registrarse/iniciar sesión.
+## EVO AI y modelo comercial
+- EVO AI actual: respuestas locales programadas y SpeechSynthesis del dispositivo; no hay IA remota. Coste autorizado para IA: 0 €/mes.
+- Modelo acordado: Gratis permanente; Premium 4,99 €/mes y prueba voluntaria de 7 días; creador Premium vitalicio.
+- No hay proveedor de pagos, checkout, cobros ni permisos Premium completos activos. No activar ni contratar sin autorización expresa.
