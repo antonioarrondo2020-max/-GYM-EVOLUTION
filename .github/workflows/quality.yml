@@ -21,6 +21,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Generate app version from package.json
+        run: npm run build:version
       - name: Audit all six languages and app text
         run: node scripts/check-translations.cjs
 
@@ -37,6 +39,8 @@ jobs:
           node-version: 22
       - name: Install browser test dependency
         run: npm install
+      - name: Generate app version from package.json
+        run: npm run build:version
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Start local app server
@@ -56,6 +60,9 @@ jobs:
     needs: [localization-and-syntax, browser-smoke]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    concurrency:
+      group: gym-evolution-pages
+      cancel-in-progress: false
     permissions:
       actions: read
       contents: read
@@ -67,6 +74,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate app version from package.json
+        run: npm run build:version
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload app
