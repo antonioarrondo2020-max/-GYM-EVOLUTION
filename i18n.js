@@ -84,7 +84,7 @@ const labels = {
 "Idioma / Language":"Language",
 "Selecciona el idioma de la aplicación":"Choose the app language",
 "El cambio se guarda en este dispositivo. Puedes volver al español cuando quieras.":"Your choice is saved on this device. You can switch back to Spanish at any time."
-
+,
 "Descarga una copia cada 7 días y guárdala fuera de este dispositivo.":"Download a backup every 7 days and store it somewhere other than this device.",
 "Última copia descargada: ":"Last backup downloaded: ",
 "No se pudo guardar el estado de sincronización en este dispositivo. La app intentará sincronizar de nuevo mientras siga abierta.":"The sync status could not be saved on this device. The app will try to sync again while it remains open.",
@@ -152,7 +152,7 @@ const labels = {
 "Idioma / Language":"Langue",
 "Selecciona el idioma de la aplicación":"Choisissez la langue de l'application",
 "El cambio se guarda en este dispositivo. Puedes volver al español cuando quieras.":"Votre choix est enregistré sur cet appareil. Vous pouvez revenir à l'espagnol à tout moment."
-
+,
 "Descarga una copia cada 7 días y guárdala fuera de este dispositivo.":"Téléchargez une sauvegarde tous les 7 jours et conservez-la ailleurs que sur cet appareil.",
 "Última copia descargada: ":"Dernière sauvegarde téléchargée : ",
 "No se pudo guardar el estado de sincronización en este dispositivo. La app intentará sincronizar de nuevo mientras siga abierta.":"L’état de synchronisation n’a pas pu être enregistré sur cet appareil. L’application réessaiera tant qu’elle restera ouverte.",
@@ -220,7 +220,7 @@ const labels = {
 "Idioma / Language":"Sprache",
 "Selecciona el idioma de la aplicación":"Wähle die App-Sprache",
 "El cambio se guarda en este dispositivo. Puedes volver al español cuando quieras.":"Deine Auswahl wird auf diesem Gerät gespeichert. Du kannst jederzeit zu Spanisch zurückwechseln."
-
+,
 "Descarga una copia cada 7 días y guárdala fuera de este dispositivo.":"Lade alle 7 Tage eine Sicherung herunter und speichere sie außerhalb dieses Geräts.",
 "Última copia descargada: ":"Letzte heruntergeladene Sicherung: ",
 "No se pudo guardar el estado de sincronización en este dispositivo. La app intentará sincronizar de nuevo mientras siga abierta.":"Der Synchronisierungsstatus konnte auf diesem Gerät nicht gespeichert werden. Die App versucht es erneut, solange sie geöffnet bleibt.",
@@ -288,7 +288,7 @@ const labels = {
 "Idioma / Language":"Lingua",
 "Selecciona el idioma de la aplicación":"Seleziona la lingua dell'app",
 "El cambio se guarda en este dispositivo. Puedes volver al español cuando quieras.":"La scelta viene salvata su questo dispositivo. Puoi tornare allo spagnolo in qualsiasi momento."
-
+,
 "Descarga una copia cada 7 días y guárdala fuera de este dispositivo.":"Scarica una copia di backup ogni 7 giorni e conservala al di fuori di questo dispositivo.",
 "Última copia descargada: ":"Ultimo backup scaricato: ",
 "No se pudo guardar el estado de sincronización en este dispositivo. La app intentará sincronizar de nuevo mientras siga abierta.":"Non è stato possibile salvare lo stato di sincronizzazione su questo dispositivo. L’app riproverà finché resterà aperta.",
@@ -356,7 +356,7 @@ const labels = {
 "Idioma / Language":"Idioma",
 "Selecciona el idioma de la aplicación":"Seleciona o idioma da aplicação",
 "El cambio se guarda en este dispositivo. Puedes volver al español cuando quieras.":"A tua escolha fica guardada neste dispositivo. Podes voltar ao espanhol quando quiseres."
-
+,
 "Descarga una copia cada 7 días y guárdala fuera de este dispositivo.":"Descarrega uma cópia de segurança a cada 7 dias e guarda-a fora deste dispositivo.",
 "Última copia descargada: ":"Última cópia descarregada: ",
 "No se pudo guardar el estado de sincronización en este dispositivo. La app intentará sincronizar de nuevo mientras siga abierta.":"Não foi possível guardar o estado de sincronização neste dispositivo. A aplicação tentará sincronizar novamente enquanto permanecer aberta.",
