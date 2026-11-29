@@ -93,6 +93,50 @@ const languages = [
     }
     results.push("UID fijo y limpieza automática de cuenta de pruebas ausentes: OK");
 
+    const testModeAccess = await page.evaluate(async () => {
+      const previous = {
+        user: cloudUser, plan: { ...cloudPlanState }, mode: testMode, data,
+        fetchPlan: cloudFetchAccountPlan, alert: window.alert, confirm: window.confirm,
+        testData: localStorage.getItem("ge_test_v1"), testFlag: localStorage.getItem("ge_test_mode")
+      };
+      let alerts = [];
+      try {
+        window.alert = message => alerts.push(String(message));
+        cloudUser = { id: "ordinary-user", email: "ordinary@example.invalid" };
+        cloudPlanState = { plan: "free", status: "active", role: "user", verified: true };
+        testMode = false;
+        updateTestModeUI();
+        await $("enterTestMode").onclick();
+        const ordinaryBlocked = !testMode && $("testTools").classList.contains("hidden") && alerts.length > 0;
+        cloudUser = { id: "verified-admin", email: "admin@example.invalid" };
+        cloudFetchAccountPlan = async () => {
+          cloudPlanState = { plan: "premium", status: "active", role: "admin", verified: true };
+        };
+        updateTestModeUI();
+        await $("enterTestMode").onclick();
+        const adminAllowed = testMode && !$("testTools").classList.contains("hidden") && localStorage.getItem("ge_test_mode") === "1";
+        window.confirm = () => true;
+        $("exitTestMode").onclick();
+        const adminCanExit = !testMode && localStorage.getItem("ge_test_mode") === null;
+        return { ordinaryBlocked, adminAllowed, adminCanExit };
+      } finally {
+        testMode = previous.mode;
+        data = previous.data;
+        cloudUser = previous.user;
+        cloudPlanState = previous.plan;
+        cloudFetchAccountPlan = previous.fetchPlan;
+        window.alert = previous.alert;
+        window.confirm = previous.confirm;
+        if (previous.testData === null) localStorage.removeItem("ge_test_v1"); else localStorage.setItem("ge_test_v1", previous.testData);
+        if (previous.testFlag === null) localStorage.removeItem("ge_test_mode"); else localStorage.setItem("ge_test_mode", previous.testFlag);
+        updateTestModeUI();
+      }
+    });
+    if (!testModeAccess.ordinaryBlocked || !testModeAccess.adminAllowed || !testModeAccess.adminCanExit) {
+      throw new Error("El control ADMIN del modo de pruebas falló: " + JSON.stringify(testModeAccess));
+    }
+    results.push("modo de pruebas: usuario normal bloqueado, ADMIN verificado autorizado y salida correcta: OK");
+
     const syncRace = await page.evaluate(async () => {
       const previous = {
         client: cloudClient, user: cloudUser, epoch: cloudSessionEpoch,
