@@ -44,7 +44,7 @@
 - Aplicada la migración `20261129150628_optimize_user_rls_auth_uid`: cinco policies RLS usan `(select auth.uid())`; el Performance Advisor dejó de mostrar las cinco advertencias `auth_rls_initplan`.
 - Retirado el índice no utilizado `user_app_data_updated_at_idx` mediante migración `20261129151211_drop_unused_user_app_data_updated_at_index`.
 - Documentación de pendientes, configuración, manual y auditoría reconciliada con la implementación actual.
-- CI de V7.8: auditoría de idiomas y browser smoke superados; el despliegue de Pages queda condicionado al cierre del workflow.
+- GitHub Actions #46277097185: auditoría de idiomas, browser smoke móvil y despliegue Pages completados con SUCCESS. El commit desplegado incluye el paquete 7.8.0 y las salvaguardas de sincronización.
 
 ## Referencias históricas
 - La publicación V7.4 y la caché v97 corresponden a hitos anteriores, no al estado actual.
