@@ -1,6 +1,6 @@
 # GYM EVOLUTION — Manual breve de usuario
 
-Última actualización: 29/11/2026 · V7.7
+Última actualización: 29/11/2026 · V7.8
 
 ## Navegación y entrenamiento
 La aplicación incluye Inicio, Rutina, Nutrición, EVO AI, Progreso y Perfil.
