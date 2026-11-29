@@ -56,10 +56,10 @@
 - El recuento de Auth del 29/11/2026 devuelve una sola cuenta; no hay una identidad desechable adicional disponible. No se ha creado ni eliminado ninguna cuenta.
 1. Login/cambio entre dos cuentas Supabase reales, comprobando que A no ve ni sobrescribe B.
 2. Eliminación completa con cuenta desechable y verificación de Auth, cascadas y limpieza local.
-4. Activar Leaked Password Protection.
-5. Revisar retención de backups, logs, Auth y proveedores; asesoría legal profesional.
-6. Validación Safari/PWA en iPhone físico (el usuario no dispone de iPhone).
-7. Entrenamiento personal real y sincronización, reservado expresamente para el cierre final del proyecto.
+3. Activar Leaked Password Protection.
+4. Revisar retención de backups, logs, Auth y proveedores; asesoría legal profesional.
+5. Validación Safari/PWA en iPhone físico (el usuario no dispone de iPhone).
+6. Entrenamiento personal real y sincronización, reservado expresamente para el cierre final del proyecto.
 
 ## 7. Límites y decisiones de alcance
 - No se ha realizado prueba destructiva ni eliminado datos reales.
