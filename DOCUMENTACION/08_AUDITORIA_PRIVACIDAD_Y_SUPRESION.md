@@ -30,7 +30,7 @@
 - Las cinco políticas detectadas por Performance Advisor se han actualizado a `(select auth.uid()) = user_id` y la migración `20261129150628_optimize_user_rls_auth_uid` está aplicada.
 - `public.rls_auto_enable()` mantiene el event trigger `ensure_rls`; su ejecución está revocada a roles de API y el hallazgo de función SECURITY DEFINER pública dejó de aparecer.
 - Security Advisor sigue señalando Leaked Password Protection desactivado. Debe activarse en Auth antes de abrir el registro públicamente.
-- El índice `user_app_data_updated_at_idx` fue marcado como no utilizado; no se elimina sin confirmar que no hay consultas reales que dependan de ordenación/filtro por `updated_at`.
+- El índice no utilizado `user_app_data_updated_at_idx` se eliminó mediante la migración `20261129151211_drop_unused_user_app_data_updated_at_index`; el cliente consulta por la PK `user_id` y no filtra ni ordena por `updated_at`.
 
 ## 5. Eliminación de cuenta
 - Edge Function `delete-account`: ACTIVE v3, `verify_jwt=true`.
