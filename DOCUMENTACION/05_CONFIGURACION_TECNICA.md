@@ -40,7 +40,7 @@
 ## Seguridad y avisos pendientes
 - La función `public.rls_auto_enable()` conserva el trigger DDL `ensure_rls`, pero no es ejecutable por `anon` ni `authenticated`.
 - Security Advisor: sigue pendiente activar Leaked Password Protection en Auth.
-- Performance Advisor: las cinco policies con `auth.uid()` se optimizaron. El índice `user_app_data_updated_at_idx` no tiene una consulta que lo justifique; confirmar si sigue presente en la base antes de retirarlo físicamente.
+- Performance Advisor: las cinco policies con `auth.uid()` se optimizaron y el índice no utilizado `user_app_data_updated_at_idx` se retiró mediante la migración `20261129151211_drop_unused_user_app_data_updated_at_index`.
 - La revisión de retención/backups y la revisión jurídica siguen pendientes.
 
 ## PWA, idiomas y dispositivos
