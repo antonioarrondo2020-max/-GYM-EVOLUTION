@@ -5,8 +5,8 @@
 ## Proyecto y publicación
 - Repositorio: `antonioarrondo2020-max/-GYM-EVOLUTION`, rama `main`.
 - GitHub Pages: https://antonioarrondo2020-max.github.io/-GYM-EVOLUTION/
-- Versión de paquete: V7.7 (`package.json` 7.7.0).
-- Frontend: `index.html`; Service Worker: `sw.js` (caché `gym-evolution-v100`).
+- Versión de paquete: V7.8 (`package.json` 7.8.0).
+- Frontend: `index.html`; Service Worker: `sw.js` (caché `gym-evolution-7.8.0`).
 - Backend: Supabase, proyecto `trqeezjhdsoazeakouft`.
 
 ## Almacenamiento local
