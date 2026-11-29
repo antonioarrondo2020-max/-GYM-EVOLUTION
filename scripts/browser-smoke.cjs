@@ -22,6 +22,16 @@ const languages = [
     const response = await page.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 60000 });
     if (!response || !response.ok()) throw new Error("La aplicación no responde correctamente: HTTP " + (response && response.status()));
     await page.waitForFunction(() => document.body.classList.contains("app-ready"), null, { timeout: 30000 });
+    const packageVersion = require("../package.json").version.split(".");
+    const expectedLabel = "V" + packageVersion[0] + "." + packageVersion[1];
+    const versionState = await page.evaluate(() => ({
+      generated: window.GE_APP_VERSION?.label,
+      header: document.querySelector("header .tag")?.textContent || "",
+      footer: document.querySelector("footer")?.textContent || ""
+    }));
+    if (versionState.generated !== expectedLabel || !versionState.header.includes(expectedLabel) || !versionState.footer.includes(expectedLabel)) {
+      throw new Error("La versión generada no coincide con la versión visible: " + JSON.stringify(versionState) + "; esperada " + expectedLabel);
+    }
     await page.locator('button[data-tab="profile"]').click();
     await page.locator("#geLanguage").waitFor({ state: "visible", timeout: 15000 });
 
