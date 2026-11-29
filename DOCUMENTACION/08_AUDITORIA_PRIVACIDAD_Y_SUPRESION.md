@@ -188,3 +188,17 @@ Estado: primera fase de aislamiento implementada en código; no declararla valid
 - Versión 3 de la Edge Function `delete-account` revoca globalmente los refresh tokens del usuario antes de eliminar `auth.users`. Los access JWT ya emitidos no pueden revocarse inmediatamente y siguen siendo válidos hasta su expiración, conforme a Supabase Auth; al eliminar el usuario se borran las filas asociadas por cascada.
 - La limpieza local elimina `ge_v5_user_<uid>`, metadatos de sincronización de ese UID y, únicamente cuando `ge_cloud_sync_user` demuestra que pertenecía a esa cuenta, también el legado `ge_v5` y su marcador de preservación. No elimina el espacio invitado ni datos de otras cuentas.
 - Si el servidor confirma la eliminación pero el navegador impide limpiar el almacenamiento local, la interfaz distingue ese caso y no afirma que la eliminación remota haya fallado.
+
+
+## Resultado de implementación y publicación V7.7 — 29/11/2026
+
+- GitHub Actions #46273558729: `Localization and JavaScript checks`, `Real browser checks on mobile viewport` y `Publish only after all quality checks pass` completados con SUCCESS.
+- El test de navegador confirma aislamiento local entre dos UID ficticios, invitado separado y conservación de sesión activa. No sustituye una prueba con dos cuentas Supabase reales.
+- Edge Function `delete-account` desplegada y verificada como ACTIVE v3, `verify_jwt=true`. Exige JWT válido, autenticación reciente, confirmación literal, revoca refresh tokens globales y elimina exclusivamente el UID verificado.
+- Interfaz de eliminación integrada en Perfil; la limpieza local solo ocurre tras éxito remoto y se limita a las claves de la cuenta afectada. Los archivos JSON descargados quedan bajo control del usuario.
+- `public.rls_auto_enable()` sigue conectado al event trigger `ensure_rls` (`ddl_command_end`), pero ya no puede ser invocado por `anon` ni `authenticated`; Security Advisor confirma que desapareció el hallazgo de función SECURITY DEFINER pública.
+- Único aviso de seguridad restante del Advisor: Leaked Password Protection desactivado. Debe activarse manualmente en Auth settings.
+- No se ha eliminado ninguna cuenta ni se ha probado el borrado con una cuenta real. La prueba destructiva queda reservada a una cuenta desechable.
+- La revisión jurídica, la política definitiva de privacidad/retención, la prueba con dos identidades reales y la prueba de almacenamiento lleno siguen pendientes.
+
+Estado final: aislamiento implementado y con prueba automatizada básica superada; eliminación implementada y desplegada, pendiente prueba destructiva controlada; no declarar aún privacidad legal ni validación integral de múltiples cuentas como completadas.
