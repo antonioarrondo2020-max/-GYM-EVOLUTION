@@ -1,6 +1,6 @@
 # GYM EVOLUTION — Especificación técnica Gratis/Premium
 
-Fecha de revisión: 29/11/2026  
+Fecha de revisión: 29/11/2026 · frontend V7.8  
 Estado: matriz aprobada; tablas `user_entitlements` y `user_roles` aplicadas; cuenta creadora verificada como ADMIN + Premium activo sin caducidad. La app consulta el plan y el usuario confirmó en el móvil «CREADOR · PREMIUM VITALICIO». Pagos, pruebas gratuitas y controles completos de acceso a módulos Premium siguen desactivados o pendientes.
 
 ## Decisiones de producto vigentes
@@ -50,7 +50,7 @@ Estado: matriz aprobada; tablas `user_entitlements` y `user_roles` aplicadas; cu
 - Las tablas de entitlement/rol sí están creadas y sus políticas RLS aplicadas. No existe todavía un sistema de suscripción con cobros, checkout ni webhooks.
 - No hay Edge Function de checkout/webhook ni servicio remoto de IA.
 - La distribución de nutrición queda decidida: guía general y calculadora básica/orientativa Gratis; objetivos/macros personalizados, menú con cantidades, sustituciones y lista de compra Premium. Antes de bloquear funciones existentes, implementar y probar permisos seguros y comprobar la experiencia Gratis.
-- La versión visible V7.5 incorpora la tarjeta de planes y consulta el estado de la cuenta. No se deben bloquear funciones existentes hasta implementar y probar los permisos efectivos de cada módulo.
+- La versión visible V7.8 incorpora la tarjeta de planes y consulta el estado de la cuenta. No se deben bloquear funciones existentes hasta implementar y probar los permisos efectivos de cada módulo.
 
 ## Resultado de esta auditoría
 Se ha inspeccionado el frontend publicado y se han separado las funciones que ya existen de las funciones Premium que todavía no existen. Esta especificación no modifica datos de usuarios, autenticación, Supabase ni la aplicación publicada.
