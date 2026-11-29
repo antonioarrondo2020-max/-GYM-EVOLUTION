@@ -47,6 +47,12 @@ Deno.serve(async (req: Request) => {
     return json({ error: "No se ha podido verificar tu sesión. Vuelve a iniciar sesión." }, 401);
   }
 
+  // Exigir autenticación reciente también en el servidor; el cliente no puede saltarse la reautenticación.
+  const lastSignIn = authData.user.last_sign_in_at ? Date.parse(authData.user.last_sign_in_at) : 0;
+  if (!lastSignIn || Date.now() - lastSignIn > 10 * 60 * 1000) {
+    return json({ error: "Por seguridad, vuelve a verificar tu contraseña antes de eliminar la cuenta." }, 401);
+  }
+
   // El UID procede exclusivamente del JWT verificado; nunca se acepta un UID del cliente.
   const { error: deleteError } = await admin.auth.admin.deleteUser(authData.user.id, false);
   if (deleteError) {
