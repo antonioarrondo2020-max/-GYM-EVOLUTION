@@ -486,6 +486,7 @@ $("deleteAccountConfirm").onclick=async()=>{
  const uid=cloudUser?.id,email=cloudUser?.email,password=$("deleteAccountPassword").value,phrase=$("deleteAccountPhrase").value.trim();
  if(!uid||!email||!cloudClient||testMode){$("deleteAccountStatus").textContent=tr("Inicia sesión con tu cuenta para solicitar la eliminación.");return}
  if(phrase!=="ELIMINAR CUENTA"){$("deleteAccountStatus").textContent=tr("Debes escribir exactamente ELIMINAR CUENTA.");return}
+ if(cloudBusy||cloudSaveTimer){$("deleteAccountStatus").textContent=tr("Espera a que termine la sincronización antes de eliminar la cuenta.");return}
  if(!password){$("deleteAccountStatus").textContent=tr("Introduce tu contraseña actual para verificar tu identidad.");return}
  const button=$("deleteAccountConfirm");button.disabled=true;
  $("deleteAccountStatus").textContent=tr("Verificando tu identidad…");
