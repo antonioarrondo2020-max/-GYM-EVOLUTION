@@ -24,7 +24,7 @@ Esta es la única lista maestra. No repetir pruebas ya superadas. Una revisión 
 ## Pendiente de validación real
 
 1. [ ] **Dos cuentas Supabase independientes:** iniciar sesión con UID A, comprobar sus datos; cerrar sesión; iniciar UID B y comprobar que no ve ni sobrescribe los datos de A; volver a A y verificar persistencia. No usar la cuenta principal para pruebas destructivas.
-2. [ ] **Eliminación extremo a extremo:** crear/usar una cuenta desechable bajo control del usuario; eliminarla desde Perfil y verificar Auth + cascada de `user_app_data`, `user_entitlements` y `user_roles`, así como limpieza local selectiva. Nunca usar la cuenta principal `antonioarrondo91@hotmail.com`.
+2. [ ] **Eliminación extremo a extremo:** crear/usar una cuenta desechable bajo control del usuario; eliminarla desde Perfil y verificar Auth + cascada de `user_app_data`, `user_entitlements` y `user_roles`, así como limpieza local selectiva. Nunca usar la cuenta principal del creador en pruebas destructivas.
 3. [ ] **Prueba de cuota/almacenamiento local lleno** y fallo de escritura; verificar que la app informa del error sin declarar guardado.
 4. [ ] **Entrenamiento real:** registrar una sesión personal, finalizarla y comprobar su sincronización/recuperación en Supabase. Se mantiene expresamente para el final, sin inventar datos.
 5. [ ] Revisión de retención de backups/logs y proveedores (Supabase, GitHub Pages y jsDelivr); revisión legal profesional antes de publicar condiciones o monetizar.
