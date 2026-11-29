@@ -202,3 +202,5 @@ Estado: primera fase de aislamiento implementada en código; no declararla valid
 - La revisión jurídica, la política definitiva de privacidad/retención, la prueba con dos identidades reales y la prueba de almacenamiento lleno siguen pendientes.
 
 Estado final: aislamiento implementado y con prueba automatizada básica superada; eliminación implementada y desplegada, pendiente prueba destructiva controlada; no declarar aún privacidad legal ni validación integral de múltiples cuentas como completadas.
+
+- El control de eliminación permanece desactivado sin sesión y bloquea la operación mientras haya una subida activa o programada, para evitar que una sincronización compita con el borrado remoto.
