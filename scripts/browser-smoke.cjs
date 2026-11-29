@@ -7,7 +7,7 @@ const languages = [
   { code: "es", nav: ["Inicio", "Rutina", "Nutrición", "EVO AI", "Progreso", "Perfil"], profile: "Mi perfil" },
   { code: "en", nav: ["Home", "Workout", "Nutrition", "EVO AI", "Progress", "Profile"], profile: "My profile" },
   { code: "fr", nav: ["Accueil", "Entraînement", "Nutrition", "EVO AI", "Progrès", "Profil"], profile: "Mon profil" },
-  { code: "de", nav: ["Startseite", "Training", "Ernährung", "EVO AI", "Fortschritt", "Profil"], profile: "Mein Profil" },
+  { code: "de", nav: ["Start", "Training", "Ernährung", "EVO AI", "Fortschritt", "Profil"], profile: "Mein Profil" },
   { code: "it", nav: ["Home", "Allenamento", "Nutrizione", "EVO AI", "Progressi", "Profilo"], profile: "Il mio profilo" },
   { code: "pt", nav: ["Início", "Treino", "Nutrição", "EVO AI", "Progresso", "Perfil"], profile: "O meu perfil" }
 ];
