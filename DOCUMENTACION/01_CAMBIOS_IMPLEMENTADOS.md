@@ -29,6 +29,7 @@ Este inventario describe la implementación actual. Las pruebas reales pendiente
 ## Supabase y seguridad
 - Tablas: `user_app_data`, `user_entitlements` y `user_roles`, con RLS.
 - Cinco políticas RLS optimizadas con `(select auth.uid()) = user_id`; migración `20261129150628_optimize_user_rls_auth_uid` aplicada.
+- Índice no utilizado `user_app_data_updated_at_idx` retirado; migración `20261129151211_drop_unused_user_app_data_updated_at_index` aplicada.
 - `public.rls_auto_enable()` sigue conectada al event trigger, pero no es ejecutable por roles `anon` ni `authenticated`.
 - Edge Function `delete-account` activa v3, `verify_jwt=true`; exige autenticación reciente y confirmación literal, obtiene el UID del JWT y revoca refresh tokens antes de eliminar.
 - Perfil incluye flujo de eliminación y limpieza local selectiva tras confirmación remota. No se ha eliminado ninguna cuenta.
