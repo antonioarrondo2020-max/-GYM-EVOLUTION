@@ -23,6 +23,8 @@ Esta es la única lista maestra. No repetir pruebas ya superadas. Una revisión 
 
 ## Pendiente de validación real
 
+Comprobación de Auth del 29/11/2026: el proyecto contiene actualmente una sola cuenta. Por eso todavía no existe una segunda identidad desechable con la que ejecutar la prueba real; no se ha creado ni eliminado ninguna cuenta.
+
 1. [ ] **Dos cuentas Supabase independientes:** iniciar sesión con UID A, comprobar sus datos; cerrar sesión; iniciar UID B y comprobar que no ve ni sobrescribe los datos de A; volver a A y verificar persistencia. No usar la cuenta principal para pruebas destructivas.
 2. [ ] **Eliminación extremo a extremo:** crear/usar una cuenta desechable bajo control del usuario; eliminarla desde Perfil y verificar Auth + cascada de `user_app_data`, `user_entitlements` y `user_roles`, así como limpieza local selectiva. Nunca usar la cuenta principal del creador en pruebas destructivas.
 3. [ ] **Prueba de cuota/almacenamiento local lleno** y fallo de escritura; verificar que la app informa del error sin declarar guardado.
