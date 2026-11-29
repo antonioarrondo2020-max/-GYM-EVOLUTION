@@ -1,11 +1,11 @@
 "use strict";
 const fs = require("node:fs");
 const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
-if (!/^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(pkg.version || "")) {
+if (!/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(pkg.version || "")) {
   throw new Error("package.json debe contener una versión semántica válida.");
 }
 const parts = pkg.version.split(".");
 const label = "V" + parts[0] + "." + parts[1];
 const config = { semver: pkg.version, label, cache: "gym-evolution-" + pkg.version };
-fs.writeFileSync("app-version.js", "self.GE_APP_VERSION = Object.freeze(" + JSON.stringify(config) + ");\\n");
+fs.writeFileSync("app-version.js", "self.GE_APP_VERSION = Object.freeze(" + JSON.stringify(config) + ");\n");
 console.log("Versión generada: " + label + " (" + pkg.version + ")");
