@@ -553,7 +553,7 @@ it:{
 "Glúteos":"Glutei","Cuádriceps":"Quadricipiti","Máquina/polea":"Macchina/cavo","Misión semanal":"Missione settimanale","Activación diaria":"Attivazione quotidiana","Reto de disciplina":"Sfida di disciplina","Consistencia de la semana":"Costanza settimanale","Formato no válido":"Formato non valido","Introduce un peso válido.":"Inserisci un peso valido.","Primero inicia la sesión de entrenamiento.":"Avvia prima la sessione di allenamento.","Ya tienes una sesión iniciada.":"Hai già una sessione in corso.","Todavía no hay medidas registradas.":"Non ci sono ancora misurazioni registrate.","Peso guardado y nutrición actualizada.":"Peso salvato e nutrizione aggiornata.","¿Reiniciar el historial de entrenamientos? Se borrarán las sesiones y los ejercicios registrados. Tu perfil, nutrición, peso, medidas y retos se conservarán.":"Cancellare solo i registri degli esercizi? Sessioni, programmi, profilo, nutrizione, peso, misurazioni e sfide saranno conservati.","GYM EVOLUTION: entrenamiento, nutrición, progreso y retos.":"GYM EVOLUTION: allenamento, nutrizione, progressi e sfide.","Registros guardados. Busca mejoras pequeñas y constantes.":"registrazioni salvate. Cerca piccoli miglioramenti costanti.","Marcar activación como completada":"Segna l’attivazione come completata","Misión semanal cumplida":"Missione settimanale completata","Pendiente de completar":"Da completare","Sesión guardada sin ejercicios registrados; no contará para la misión semanal.":"Sessione salvata senza esercizi registrati; non conterà per la missione settimanale.","¿Restaurar esta copia? Los datos actuales de GYM EVOLUTION serán sustituidos.":"Ripristinare questo backup? I dati attuali di GYM EVOLUTION verranno sostituiti.","Planifica y completa 3 sesiones de entrenamiento o actividad física adaptada a tu recuperación.":"Pianifica e completa 3 sessioni di allenamento o attività fisica adatte al tuo recupero.","Orden: registra cargas y repeticiones. Sube el peso solo cuando completes el rango con técnica limpia y margen suficiente.":"Ordine: registra carichi e ripetizioni. Aumenta il peso solo quando completi il range con tecnica corretta e margine sufficiente.","Comandante. Ponte en marcha. Hoy no buscamos excusas ni récords. Cumple tu misión con técnica, constancia y cabeza. Evoluciona.":"Comandante. Si parte. Oggi niente scuse né record. Completa la missione con tecnica, costanza e lucidità. Evolviti.","Orden: reparte proteína en tus comidas, acompaña con hidratos y mantén una alimentación variada. Ajustaremos cantidades según tu evolución.":"Ordine: distribuisci le proteine nei pasti, aggiungi carboidrati e mantieni un’alimentazione varia. Adatteremo le quantità in base ai tuoi progressi.","Orden: escucha al cuerpo. Si hay fatiga intensa, dolor o mal descanso, baja la intensidad o recupera. La disciplina también es saber descansar.":"Ordine: ascolta il tuo corpo. In caso di forte stanchezza, dolore o poco riposo, riduci l’intensità o recupera. La disciplina significa anche saper riposare.","Los macros y kcal se calculan con la base nutricional interna de la app; las marcas y preparaciones pueden variar. Arroz, avena y crema de arroz se pesan en seco; atún escurrido; patata y verduras en crudo. Leche en ml.":"I macro e le kcal sono calcolati con il database nutrizionale interno dell’app; marche e preparazioni possono variare. Riso, avena e crema di riso si pesano a secco; tonno sgocciolato; patate e verdure crude. Il latte si misura in ml."
 },
 pt:{
-"Glúteos":"Glúteos","Cuádriceps":"Quadríceps","Máquina/polea":"Máquina/cabo","Misión semanal":"Missão semanal","Activación diaria":"Ativação diária","Reto de disciplina":"Desafio de disciplina","Consistencia de la semana":"Consistência da semana","Formato no válido":"Formato inválido","Introduce un peso válido.":"Introduz um peso válido.","Primero inicia la sesión de entrenamiento.":"Começa primeiro a sessão de treino.","Ya tienes una sesión iniciada.":"Já tens uma sessão iniciada.","Todavía no hay medidas registradas.":"Ainda não existem medidas registadas.","Peso guardado y nutrición actualizada.":"Peso guardado e nutrição atualizada.","¿Reiniciar el historial de entrenamientos? Se borrarán las sesiones y los ejercicios registrados. Tu perfil, nutrição, peso, medidas e retos se conservarán.":"Apagar apenas os registos de exercícios? As sessões, rotinas, perfil, nutrição, peso, medidas e desafios serão mantidos.","GYM EVOLUTION: entrenamiento, nutrición, progreso y retos.":"GYM EVOLUTION: treino, nutrição, progresso e desafios.","Registros guardados. Busca mejoras pequeñas y constantes.":"registos guardados. Procura pequenas melhorias constantes.","Marcar activación como completada":"Marcar ativação como concluída","Misión semanal cumplida":"Missão semanal cumprida","Pendiente de completar":"Por concluir","Sesión guardada sin ejercicios registrados; no contará para la misión semanal.":"Sessão guardada sem exercícios registados; não contará para a missão semanal.","¿Restaurar esta copia? Los datos actuales de GYM EVOLUTION serán sustituidos.":"Restaurar esta cópia de segurança? Os dados atuais do GYM EVOLUTION serão substituídos.","Planifica y completa 3 sesiones de entrenamiento o actividad física adaptada a tu recuperación.":"Planeia e completa 3 sessões de treino ou atividade física adaptada à tua recuperação.","Orden: registra cargas y repeticiones. Sube el peso solo cuando completes el rango con técnica limpia y margen suficiente.":"Ordem: regista cargas e repetições. Aumenta o peso apenas quando completares o intervalo com técnica correta e margem suficiente.","Comandante. Ponte en marcha. Hoy no buscamos excusas ni récords. Cumple tu misión con técnica, constancia y cabeza. Evoluciona.":"Comandante. Vamos a isso. Hoje não procuramos desculpas nem recordes. Cumpre a tua missão com técnica, consistência e cabeça. Evolui.","Orden: reparte proteína en tus comidas, acompaña con hidratos y mantén una alimentación variada. Ajustaremos cantidades según tu evolución.":"Ordem: distribui proteína pelas refeições, acompanha com hidratos e mantém uma alimentação variada. Ajustaremos as quantidades conforme a tua evolução.","Orden: escucha al cuerpo. Si hay fatiga intensa, dolor o mal descanso, baja la intensidad o recupera. La disciplina también es saber descansar.":"Ordem: ouve o teu corpo. Se sentires fadiga intensa, dor ou dormires mal, reduz a intensidade ou recupera. A disciplina também é saber descansar.","Los macros y kcal se calculan con la base nutricional interna de la app; las marcas y preparaciones pueden variar. Arroz, avena y crema de arroz se pesan en seco; atún escurrido; patata y verduras en crudo. Leche en ml.":"Os macros e as kcal são calculados com a base nutricional interna da aplicação; as marcas e preparações podem variar. Arroz, aveia e creme de arroz são pesados secos; atum escorrido; batata e legumes crus. O leite é medido em ml."
+"Glúteos":"Glúteos","Cuádriceps":"Quadríceps","Máquina/polea":"Máquina/cabo","Misión semanal":"Missão semanal","Activación diaria":"Ativação diária","Reto de disciplina":"Desafio de disciplina","Consistencia de la semana":"Consistência da semana","Formato no válido":"Formato inválido","Introduce un peso válido.":"Introduz um peso válido.","Primero inicia la sesión de entrenamiento.":"Começa primeiro a sessão de treino.","Ya tienes una sesión iniciada.":"Já tens uma sessão iniciada.","Todavía no hay medidas registradas.":"Ainda não existem medidas registadas.","Peso guardado y nutrición actualizada.":"Peso guardado e nutrição atualizada.","¿Reiniciar el historial de entrenamientos? Se borrarán las sesiones y los ejercicios registrados. Tu perfil, nutrición, peso, medidas y retos se conservarán.":"Apagar apenas os registos de exercícios? As sessões, rotinas, perfil, nutrição, peso, medidas e desafios serão mantidos.","GYM EVOLUTION: entrenamiento, nutrición, progreso y retos.":"GYM EVOLUTION: treino, nutrição, progresso e desafios.","Registros guardados. Busca mejoras pequeñas y constantes.":"registos guardados. Procura pequenas melhorias constantes.","Marcar activación como completada":"Marcar ativação como concluída","Misión semanal cumplida":"Missão semanal cumprida","Pendiente de completar":"Por concluir","Sesión guardada sin ejercicios registrados; no contará para la misión semanal.":"Sessão guardada sem exercícios registados; não contará para a missão semanal.","¿Restaurar esta copia? Los datos actuales de GYM EVOLUTION serán sustituidos.":"Restaurar esta cópia de segurança? Os dados atuais do GYM EVOLUTION serão substituídos.","Planifica y completa 3 sesiones de entrenamiento o actividad física adaptada a tu recuperación.":"Planeia e completa 3 sessões de treino ou atividade física adaptada à tua recuperação.","Orden: registra cargas y repeticiones. Sube el peso solo cuando completes el rango con técnica limpia y margen suficiente.":"Ordem: regista cargas e repetições. Aumenta o peso apenas quando completares o intervalo com técnica correta e margem suficiente.","Comandante. Ponte en marcha. Hoy no buscamos excusas ni récords. Cumple tu misión con técnica, constancia y cabeza. Evoluciona.":"Comandante. Vamos a isso. Hoje não procuramos desculpas nem recordes. Cumpre a tua missão com técnica, consistência e cabeça. Evolui.","Orden: reparte proteína en tus comidas, acompaña con hidratos y mantén una alimentación variada. Ajustaremos cantidades según tu evolución.":"Ordem: distribui proteína pelas refeições, acompanha com hidratos e mantém uma alimentação variada. Ajustaremos as quantidades conforme a tua evolução.","Orden: escucha al cuerpo. Si hay fatiga intensa, dolor o mal descanso, baja la intensidad o recupera. La disciplina también es saber descansar.":"Ordem: ouve o teu corpo. Se sentires fadiga intensa, dor ou dormires mal, reduz a intensidade ou recupera. A disciplina também é saber descansar.","Los macros y kcal se calculan con la base nutricional interna de la app; las marcas y preparaciones pueden variar. Arroz, avena y crema de arroz se pesan en seco; atún escurrido; patata y verduras en crudo. Leche en ml.":"Os macros e as kcal são calculados com a base nutricional interna da aplicação; as marcas e preparações podem variar. Arroz, aveia e creme de arroz são pesados secos; atum escorrido; batata e legumes crus. O leite é medido em ml."
 }};
 Object.keys(sectionLabels).forEach(code=>Object.assign(labels[code],sectionLabels[code]));
 
@@ -1169,6 +1169,77 @@ Object.assign(labels.fr,{
 "Creator benefit active":"Avantage créateur actif",
 "Plan status is checked in Supabase. Payments and free trials are not active yet.":"Le statut du forfait est vérifié dans Supabase. Les paiements et les essais gratuits ne sont pas encore actifs."
 });
+Object.assign(labels.es,{
+"CREATOR · LIFETIME PREMIUM":"CREADOR · PREMIUM VITALICIO",
+"Premium plan · Creator":"Plan Premium · Creador",
+"Creator account: ADMIN role and active Premium with no expiry date. No subscription fee or free trial is charged.":"Cuenta de creador: rol ADMIN y Premium activo sin fecha de caducidad. No pagas cuota ni consumes la prueba gratuita.",
+"PREMIUM VITALICIO":"PREMIUM VITALICIO",
+"4,99 €/mes":"4,99 €/mes",
+"Creator benefit active":"Beneficio de creador activo",
+"Plan status is checked in Supabase. Payments and free trials are not active yet.":"El estado del plan se consulta en Supabase. Los pagos y las pruebas gratuitas todavía no están activados.",
+"Mark activation as complete":"Marcar activación como completada",
+"Pending completion":"Pendiente de completar"
+});
+Object.assign(labels.en,{
+"CREATOR · LIFETIME PREMIUM":"CREATOR · LIFETIME PREMIUM",
+"Premium plan · Creator":"Premium plan · Creator",
+"Creator account: ADMIN role and active Premium with no expiry date. No subscription fee or free trial is charged.":"Creator account: ADMIN role and active Premium with no expiry date. No subscription fee or free trial is charged.",
+"PREMIUM VITALICIO":"LIFETIME PREMIUM",
+"4,99 €/mes":"€4.99/month",
+"Creator benefit active":"Creator benefit active",
+"Plan status is checked in Supabase. Payments and free trials are not active yet.":"Plan status is checked in Supabase. Payments and free trials are not active yet.",
+"Mark activation as complete":"Mark activation as complete",
+"Pending completion":"Pending completion",
+"/mes":"/month"
+});
+Object.assign(labels.fr,{
+"CREATOR · LIFETIME PREMIUM":"CRÉATEUR · PREMIUM À VIE",
+"Premium plan · Creator":"Offre Premium · Créateur",
+"Creator account: ADMIN role and active Premium with no expiry date. No subscription fee or free trial is charged.":"Compte créateur : rôle ADMIN et Premium actif sans date d’expiration. Aucun abonnement ni essai gratuit ne sera facturé.",
+"PREMIUM VITALICIO":"PREMIUM À VIE",
+"4,99 €/mes":"4,99 €/mois",
+"Creator benefit active":"Avantage créateur actif",
+"Plan status is checked in Supabase. Payments and free trials are not active yet.":"Le statut du forfait est vérifié dans Supabase. Les paiements et les essais gratuits ne sont pas encore actifs.",
+"Mark activation as complete":"Marquer l’activation comme terminée",
+"Pending completion":"En attente",
+"/mes":"/mois"
+});
+Object.assign(labels.de,{
+"CREATOR · LIFETIME PREMIUM":"ERSTELLER · PREMIUM AUF LEBENSZEIT",
+"Premium plan · Creator":"Premium-Tarif · Ersteller",
+"Creator account: ADMIN role and active Premium with no expiry date. No subscription fee or free trial is charged.":"Erstellerkonto: ADMIN-Rolle und aktives Premium ohne Ablaufdatum. Es fallen weder Abonnementgebühren noch Kosten für eine kostenlose Testphase an.",
+"PREMIUM VITALICIO":"PREMIUM AUF LEBENSZEIT",
+"4,99 €/mes":"4,99 €/Monat",
+"Creator benefit active":"Ersteller-Vorteil aktiv",
+"Plan status is checked in Supabase. Payments and free trials are not active yet.":"Der Tarifstatus wird in Supabase geprüft. Zahlungen und kostenlose Testphasen sind noch nicht aktiviert.",
+"Mark activation as complete":"Aktivierung als abgeschlossen markieren",
+"Pending completion":"Noch nicht abgeschlossen",
+"/mes":"/Monat"
+});
+Object.assign(labels.it,{
+"CREATOR · LIFETIME PREMIUM":"CREATORE · PREMIUM A VITA",
+"Premium plan · Creator":"Piano Premium · Creatore",
+"Creator account: ADMIN role and active Premium with no expiry date. No subscription fee or free trial is charged.":"Account creatore: ruolo ADMIN e Premium attivo senza data di scadenza. Non è previsto alcun costo di abbonamento né prova gratuita a pagamento.",
+"PREMIUM VITALICIO":"PREMIUM A VITA",
+"4,99 €/mes":"4,99 €/mese",
+"Creator benefit active":"Vantaggio creatore attivo",
+"Plan status is checked in Supabase. Payments and free trials are not active yet.":"Lo stato del piano viene verificato in Supabase. I pagamenti e le prove gratuite non sono ancora attivi.",
+"Mark activation as complete":"Segna l’attivazione come completata",
+"Pending completion":"Da completare",
+"/mes":"/mese"
+});
+Object.assign(labels.pt,{
+"CREATOR · LIFETIME PREMIUM":"CRIADOR · PREMIUM VITALÍCIO",
+"Premium plan · Creator":"Plano Premium · Criador",
+"Creator account: ADMIN role and active Premium with no expiry date. No subscription fee or free trial is charged.":"Conta de criador: função ADMIN e Premium ativo sem data de validade. Não é cobrada qualquer subscrição nem período de teste gratuito.",
+"PREMIUM VITALICIO":"PREMIUM VITALÍCIO",
+"4,99 €/mes":"4,99 €/mês",
+"Creator benefit active":"Benefício de criador ativo",
+"Plan status is checked in Supabase. Payments and free trials are not active yet.":"O estado do plano é verificado no Supabase. Os pagamentos e os períodos de teste gratuito ainda não estão ativos.",
+"Mark activation as complete":"Marcar ativação como concluída",
+"Pending completion":"Por concluir",
+"/mes":"/mês"
+});
 const names={es:"Español",en:"English",fr:"Français",de:"Deutsch",it:"Italiano",pt:"Português"};
 const supportedLanguages=["es","en","fr","de","it","pt"];
  let lang=localStorage.getItem("ge_language")||"es";
@@ -1176,7 +1247,6 @@ const supportedLanguages=["es","en","fr","de","it","pt"];
 const originals=new WeakMap(), attrOriginals=new WeakMap();
 function t(s){
  const source=String(s);
- if(lang==="es")return source;
  const dictionary=labels[lang]||{};
  // Traducción por coincidencia completa: nunca sustituye fragmentos dentro de cifras,
  // nombres, macros, unidades o frases dinámicas.
