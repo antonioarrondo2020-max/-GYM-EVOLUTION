@@ -137,3 +137,11 @@
 - Después de eliminar el usuario Auth, la función consulta las tres tablas de datos de la app y devuelve el estado de cada una. La respuesta distingue éxito de Auth de verificación de cascadas; no afirma limpieza completa si queda alguna fila o falla una consulta.
 - Se documenta expresamente que los logs técnicos y backups internos de Supabase siguen la retención del proveedor y no pueden borrarse selectivamente desde la app.
 - No se ejecutó otra eliminación ni se tocaron cuentas reales durante este cambio.
+
+
+## 29/11/2026 — V7.9: protección ante almacenamiento local lleno
+- Se corrigió `persist()` para capturar errores de escritura del almacenamiento local, informar al usuario y evitar una excepción no controlada.
+- El aviso está traducido a ES/EN/FR/DE/IT/PT y aclara que los cambios siguen visibles en memoria, pero no están guardados hasta que la escritura se complete.
+- Se añadió una prueba Playwright que simula `QuotaExceededError` sobre la clave ficticia `ge_test_v1`; no llena el almacenamiento real ni modifica datos personales.
+- GitHub Actions #46300914322: auditoría de idiomas SUCCESS, browser smoke móvil SUCCESS y publicación GitHub Pages SUCCESS.
+- Versión de producto publicada: V7.9 (paquete 7.9.0; caché generada automáticamente `gym-evolution-7.9.0`).

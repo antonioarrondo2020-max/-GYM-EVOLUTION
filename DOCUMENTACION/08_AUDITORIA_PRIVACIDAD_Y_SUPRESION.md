@@ -46,7 +46,7 @@
 ## 6. Pruebas y estado
 ### Superadas
 - Auditoría automatizada de seis idiomas.
-- Browser smoke Chromium en viewport móvil.
+- Browser smoke Chromium en viewport móvil, incluida la simulación de `QuotaExceededError` en almacenamiento local.
 - Separación local automatizada entre UID ficticios, invitado y modo pruebas.
 - Publicación Pages V7.8 condicionada a los controles de calidad.
 - Estado activo y configuración JWT de la Edge Function revisados.
@@ -56,7 +56,6 @@
 - El recuento de Auth del 29/11/2026 devuelve una sola cuenta; no hay una identidad desechable adicional disponible. No se ha creado ni eliminado ninguna cuenta.
 1. Login/cambio entre dos cuentas Supabase reales, comprobando que A no ve ni sobrescribe B.
 2. Eliminación completa con cuenta desechable y verificación de Auth, cascadas y limpieza local.
-3. Cuota local llena/fallo de escritura: manejo defensivo y simulación automatizada añadidos en V7.9; pendiente de confirmar pipeline.
 4. Activar Leaked Password Protection.
 5. Revisar retención de backups, logs, Auth y proveedores; asesoría legal profesional.
 6. Validación Safari/PWA en iPhone físico (el usuario no dispone de iPhone).
@@ -73,4 +72,4 @@
 ## Almacenamiento local — V7.9 — 29/11/2026
 - `persist()` captura fallos de escritura y comunica al usuario que libere espacio; evita que una excepción de cuota no controlada rompa el flujo.
 - La prueba Playwright simula `QuotaExceededError` únicamente sobre la clave ficticia `ge_test_v1`; no llena ni modifica el almacenamiento real.
-- La validación del pipeline de esta prueba queda pendiente hasta completar la ejecución de GitHub Actions.
+- Prueba superada en GitHub Actions #46300914322; el pipeline completo y el despliegue Pages V7.9 terminaron en SUCCESS.
