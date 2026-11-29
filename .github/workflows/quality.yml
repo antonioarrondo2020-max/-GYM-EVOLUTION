@@ -23,11 +23,11 @@ jobs:
           node-version: 22
       - name: Audit all six languages and app text
         run: node scripts/check-translations.cjs
-  
+
   deploy:
     name: Publish only after quality passes
     needs: localization-and-syntax
-    if: github.event_name == 'push' && vars.PAGES_DEPLOY_VIA_ACTIONS == 'true'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
