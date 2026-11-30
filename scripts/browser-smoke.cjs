@@ -113,6 +113,16 @@ const languages = [
         updateTestModeUI();
         await $("enterTestMode").onclick();
         const ordinaryBlocked = !testMode && $("testTools").classList.contains("hidden") && alerts.length > 0;
+        cloudUser = { id: "verified-demo", email: "demo@example.invalid" };
+        cloudFetchAccountPlan = async () => {
+          cloudPlanState = { plan: "free", status: "active", role: "demo", verified: true };
+        };
+        updateTestModeUI();
+        await $("enterTestMode").onclick();
+        const demoAllowed = testMode && !$("testTools").classList.contains("hidden") && localStorage.getItem("ge_test_mode") === "1";
+        window.confirm = () => true;
+        $("exitTestMode").onclick();
+        const demoCanExit = !testMode && localStorage.getItem("ge_test_mode") === null;
         cloudUser = { id: "verified-admin", email: "admin@example.invalid" };
         cloudFetchAccountPlan = async () => {
           cloudPlanState = { plan: "premium", status: "active", role: "admin", verified: true };
@@ -120,10 +130,9 @@ const languages = [
         updateTestModeUI();
         await $("enterTestMode").onclick();
         const adminAllowed = testMode && !$("testTools").classList.contains("hidden") && localStorage.getItem("ge_test_mode") === "1";
-        window.confirm = () => true;
         $("exitTestMode").onclick();
         const adminCanExit = !testMode && localStorage.getItem("ge_test_mode") === null;
-        return { ordinaryBlocked, adminAllowed, adminCanExit };
+        return { ordinaryBlocked, demoAllowed, demoCanExit, adminAllowed, adminCanExit };
       } finally {
         testMode = previous.mode;
         data = previous.data;
@@ -137,10 +146,10 @@ const languages = [
         updateTestModeUI();
       }
     });
-    if (!testModeAccess.ordinaryBlocked || !testModeAccess.adminAllowed || !testModeAccess.adminCanExit) {
+    if (!testModeAccess.ordinaryBlocked || !testModeAccess.demoAllowed || !testModeAccess.demoCanExit || !testModeAccess.adminAllowed || !testModeAccess.adminCanExit) {
       throw new Error("El control ADMIN del modo de pruebas falló: " + JSON.stringify(testModeAccess));
     }
-    results.push("modo de pruebas: usuario normal bloqueado, ADMIN verificado autorizado y salida correcta: OK");
+    results.push("modo de pruebas: usuario normal bloqueado, DEMO limitado y ADMIN verificado autorizados; salida correcta: OK");
 
     const syncRace = await page.evaluate(async () => {
       const previous = {
