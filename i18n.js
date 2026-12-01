@@ -1461,4 +1461,10 @@ function addSelector(){
 }
 function boot(){addSelector();translate();window.dispatchEvent(new Event("gym-language-change"));new MutationObserver(()=>{addSelector();translate()}).observe(document.body,{childList:true,subtree:true,characterData:true});}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+
+Object.assign(labels.en,{"Abrir modo supervivencia":"Open survival mode"});
+Object.assign(labels.fr,{"Abrir modo supervivencia":"Ouvrir le mode survie"});
+Object.assign(labels.de,{"Abrir modo supervivencia":"Überlebensmodus öffnen"});
+Object.assign(labels.it,{"Abrir modo supervivencia":"Apri modalità sopravvivenza"});
+Object.assign(labels.pt,{"Abrir modo supervivencia":"Abrir modo de sobrevivência"});
 })();
