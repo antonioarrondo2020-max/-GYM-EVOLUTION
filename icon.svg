@@ -1,15 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs>
- <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0ff65"/><stop offset=".48" stop-color="#b6ff00"/><stop offset="1" stop-color="#78c900"/></linearGradient>
- <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4ff72"/><stop offset=".5" stop-color="#b6ff00"/><stop offset="1" stop-color="#76c900"/></linearGradient>
+ <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <rect width="512" height="512" rx="112" fill="#080a06"/>
-<g fill="none" stroke="url(#lime)" stroke-width="15" stroke-linecap="round" filter="url(#glow)">
- <path d="M92 184 A177 177 0 0 1 420 150"/>
- <path d="M420 328 A177 177 0 0 1 92 362"/>
-</g>
-<g fill="url(#lime)" stroke="#d7ff70" stroke-width="2" stroke-linejoin="round">
- <path d="M67 195h166l-31 45H126l-18 25h75l-24 36h-75l-17 25h113l-29 44H40l-17-20 27-43 22-33-14-18z" transform="translate(22 0)"/>
- <path d="M282 195h176l-29 45H337l-17 25h92l-27 36h-88l-17 25h119l-29 44H244l-17-20 27-43 22-33-14-18z" transform="translate(-8 0)"/>
-</g>
+<circle cx="256" cy="256" r="190" fill="none" stroke="url(#lime)" stroke-width="13" stroke-dasharray="940 255" stroke-linecap="round" transform="rotate(-48 256 256)" filter="url(#glow)"/>
+<text x="256" y="322" text-anchor="middle" fill="url(#lime)" stroke="#d7ff70" stroke-width="1.5" paint-order="stroke" font-family="Arial, Helvetica, sans-serif" font-size="218" font-weight="900" font-style="italic" letter-spacing="-16">GE</text>
 </svg>
