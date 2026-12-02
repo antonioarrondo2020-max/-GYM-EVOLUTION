@@ -1,0 +1,32 @@
+#!/usr/bin/env node
+"use strict";
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.join(__dirname, "..");
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const errors = [], notes = [];
+const externalScripts = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map(match => match[1]);
+const allowedExternalScripts = ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"];
+const unexpectedScripts = externalScripts.filter(src => !allowedExternalScripts.includes(src));
+if (unexpectedScripts.length) errors.push("Scripts externos no revisados: " + unexpectedScripts.join(", "));
+if (externalScripts.filter(src => src === allowedExternalScripts[0]).length !== 1) errors.push("Debe existir exactamente una carga de Supabase JS desde jsDelivr.");
+else notes.push("jsDelivr entrega Supabase JS y recibe la conexión técnica del navegador (por ejemplo, IP y agente de usuario).");
+const cookieApis = [/document\s*\.\s*cookie/i, /cookieStore/i, /navigator\s*\.\s*cookieEnabled/i, /requestStorageAccess/i];
+for (const pattern of cookieApis) if (pattern.test(html) || pattern.test(sw)) errors.push("API de cookies detectada: " + pattern);
+const trackers = [/googletagmanager\.com/i, /google-analytics\.com/i, /gtag\s*\(/i, /\bga\s*\(/i, /fbq\s*\(/i, /connect\.facebook\.net/i, /hotjar/i, /clarity\.ms/i, /mixpanel/i, /segment\.com\/analytics/i, /matomo/i];
+for (const pattern of trackers) if (pattern.test(html) || pattern.test(sw)) errors.push("Posible rastreador/analítica detectado: " + pattern);
+if (!/localStorage\s*\./.test(html)) errors.push("No se detectó almacenamiento local esperado.");
+else notes.push("La aplicación utiliza localStorage para datos y estado funcional; debe describirse en la información de privacidad.");
+if (/sessionStorage\s*\./.test(html)) notes.push("También se detectó sessionStorage; revisar sus claves y finalidad.");
+const supabaseUrl = html.match(/const SUPABASE_URL=["']([^"']+)["']/);
+if (!supabaseUrl || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(supabaseUrl[1])) errors.push("No se pudo validar el host de Supabase configurado.");
+else notes.push("Backend Supabase detectado: " + new URL(supabaseUrl[1]).host);
+if (/service_role|sb_secret_/i.test(html)) errors.push("Posible clave privilegiada encontrada en el frontend.");
+if (!/sb_publishable_|SUPABASE_ANON_KEY/.test(html)) errors.push("No se detecta la clave pública esperada para el cliente.");
+if (/url\.origin\s*!==\s*self\.location\.origin/.test(sw)) notes.push("El Service Worker no intercepta solicitudes de otros orígenes.");
+else errors.push("Revisar el Service Worker: no se encontró el límite de mismo origen.");
+console.log("GYM EVOLUTION — Auditoría estática de privacidad");
+for (const note of notes) console.log("INFO: " + note);
+if (errors.length) { for (const error of errors) console.error("ERROR: " + error); process.exitCode = 1; }
+else console.log("RESULTADO: PASS — sin APIs de cookies ni rastreadores conocidos en el código estático revisado.");
