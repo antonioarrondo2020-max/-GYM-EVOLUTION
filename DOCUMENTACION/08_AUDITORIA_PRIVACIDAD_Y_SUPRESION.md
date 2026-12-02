@@ -1,6 +1,6 @@
 # GYM EVOLUTION — Auditoría técnica de privacidad y supresión
 
-Última actualización: 29/11/2026 · Estado: implementación técnica revisada; validaciones reales pendientes.
+Última actualización: 02/12/2026 · V7.12.3 · Estado: implementación técnica revisada; validaciones reales pendientes.
 
 **Documento interno. No es una política de privacidad ni certifica por sí solo el cumplimiento RGPD/LSSI.**
 
@@ -73,3 +73,31 @@
 - `persist()` captura fallos de escritura y comunica al usuario que libere espacio; evita que una excepción de cuota no controlada rompa el flujo.
 - La prueba Playwright simula `QuotaExceededError` únicamente sobre la clave ficticia `ge_test_v1`; no llena ni modifica el almacenamiento real.
 - Prueba superada en GitHub Actions #46300914322; el pipeline completo y el despliegue Pages V7.9 terminaron en SUCCESS.
+
+
+## 8. Revisión de superficie de privacidad — 02/12/2026 · V7.12.3
+
+Revisión estática adicional del código actual de `main`:
+
+- No se han encontrado llamadas a `document.cookie`, Cookie Store API ni APIs de acceso a cookies en `index.html` o `sw.js`.
+- No se han encontrado integraciones conocidas de analítica/publicidad (Google Analytics/Tag Manager, Meta Pixel, Hotjar, Clarity, Mixpanel, Segment o Matomo) en el código estático revisado.
+- La aplicación sí utiliza `localStorage` para datos de perfil, progreso y estado funcional. Esta tecnología y sus finalidades deben explicarse en la información al usuario.
+- La biblioteca `@supabase/supabase-js` se descarga desde jsDelivr. Por tanto, el navegador establece una conexión con ese tercero y puede transmitir datos técnicos de conexión, como IP y agente de usuario. Deben revisarse sus condiciones, subencargados y transferencias, e incluirse la información pertinente en la documentación legal.
+- El Service Worker solo intercepta solicitudes del mismo origen; no se ha detectado que almacene respuestas de terceros en su caché.
+- El frontend contiene una clave publicable de Supabase, no una clave `service_role` ni una clave secreta. La clave publicable es propia de un cliente público; la seguridad depende de RLS y de no exponer credenciales privilegiadas.
+- Esta comprobación es estática. No demuestra por sí sola la ausencia de cookies emitidas por el servidor, cabeceras de terceros, ni el comportamiento de red de todos los navegadores. Se necesita una inspección de red en navegador para cerrar ese punto.
+
+### 8.1. Control continuo incorporado
+
+Se ha añadido `scripts/privacy-surface-audit.cjs` y un paso al workflow `.github/workflows/quality.yml` para detectar nuevas APIs de cookies, rastreadores conocidos, scripts externos no revisados, cambios en el almacenamiento y exposición accidental de claves privilegiadas. La incorporación queda pendiente de que el workflow asociado termine correctamente.
+
+### 8.2. Hallazgo actual de Supabase Auth
+
+El Security Advisor devuelve una única advertencia: `auth_leaked_password_protection`. La documentación actual de Supabase indica que la comprobación de contraseñas filtradas mediante HaveIBeenPwned requiere Pro o superior. El proyecto está en Free, por lo que no se ha activado ni se actualizará el plan sin autorización expresa. La interfaz actual exige al menos 8 caracteres; queda pendiente confirmar en el panel de Auth la longitud y complejidad configuradas en servidor. La comprobación de longitud del frontend no sustituye la configuración de Auth ni la protección contra contraseñas filtradas.
+
+### 8.3. Estado que no debe darse por cerrado
+
+- Política de cookies: pendiente de determinar jurídicamente tras revisar tráfico de red, almacenamiento y tecnologías de terceros; la ausencia de APIs de cookies en el código no resuelve por sí sola el análisis.
+- Política de privacidad, aviso legal y condiciones: siguen siendo borradores hasta la validación de la abogada.
+- Domicilio del titular: no se publica ni se inventa.
+- Eliminación: la Edge Function activa es v4 y verifica las tres tablas de aplicación; sigue pendiente una prueba destructiva con una cuenta desechable y la confirmación documental de retención del proveedor.
