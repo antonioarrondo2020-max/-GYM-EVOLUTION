@@ -223,6 +223,19 @@ const nutritionSwapGroups={
  apple:["apple","banana","pear"],banana:["apple","banana","pear"],pear:["apple","banana","pear"],
  oats:["oats","creamRice"],creamRice:["oats","creamRice"]
 };
+const nutritionDietSwapGroups={
+ vegetarian:{
+  tofu:["tofu","egg","lentils","chickpeas","quark"],egg:["egg","tofu","lentils","chickpeas","quark"],lentils:["lentils","chickpeas","tofu","egg"],chickpeas:["chickpeas","lentils","tofu","egg"],
+  skyr:["skyr","quark"],quark:["skyr","quark"],
+  rice:["rice","potato","pasta"],potato:["rice","potato","pasta"],pasta:["rice","potato","pasta"],oats:["oats","creamRice"],creamRice:["oats","creamRice"],
+  apple:["apple","banana","pear"],banana:["apple","banana","pear"],pear:["apple","banana","pear"]
+ },
+ vegan:{
+  tofu:["tofu","lentils","chickpeas","soyYogurt","soyDrink"],lentils:["lentils","chickpeas","tofu","soyYogurt"],chickpeas:["chickpeas","lentils","tofu","soyYogurt"],soyYogurt:["soyYogurt","tofu","lentils","chickpeas"],soyDrink:["soyDrink","soyYogurt"],
+  rice:["rice","potato","pasta"],potato:["rice","potato","pasta"],pasta:["rice","potato","pasta"],oats:["oats","creamRice"],creamRice:["oats","creamRice"],
+  apple:["apple","banana","pear"],banana:["apple","banana","pear"],pear:["apple","banana","pear"]
+ }
+};
 const nutritionRecipeTemplates={
  3:[
   {name:"Desayuno",items:[["whey",30],["creamRice",100],["banana",120],["milk",150],["almonds",15]]},
@@ -337,7 +350,7 @@ function renderNutritionMenu(){
    const factor=grams/100,p=food.p*factor,c=food.c*factor,f=food.f*factor;
    mealTotals.p+=p;mealTotals.c+=c;mealTotals.f+=f;daily.p+=p;daily.c+=c;daily.f+=f;totals[id]=(totals[id]||0)+grams;
    const amount=food.unit==="ml"?grams+" ml":grams+" g";
-   const originalId=templates[i].items[itemIndex][0],choices=diet==="omnivore"?nutritionSwapGroups[originalId]:null;
+   const originalId=templates[i].items[itemIndex][0],choices=diet==="omnivore"?(nutritionSwapGroups[originalId]||[originalId]):(nutritionDietSwapGroups[diet]?.[originalId]||[originalId]);
    const selector=choices?'<label class="mini">'+escapeHtml(tr("Cambiar alimento"))+'<select data-nutrition-slot="'+swapKey(i,itemIndex)+'" aria-label="'+escapeHtml(tr("Cambiar alimento"))+'">'+choices.map(choice=>'<option value="'+choice+'"'+(choice===id?' selected':'')+'>'+escapeHtml(tr(nutritionFoodDB[choice].name))+'</option>').join("")+'</select></label>':"";
    items.push('<div class="field"><span>'+escapeHtml(tr(food.name))+' <b>'+amount+'</b></span>'+selector+'</div>');
   });
