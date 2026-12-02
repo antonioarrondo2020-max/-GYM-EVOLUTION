@@ -95,6 +95,19 @@ const languages = [
       throw new Error("Aislamiento local o controles de privacidad incorrectos: " + JSON.stringify(privacy));
     }
     results.push("aislamiento local por UID, invitado y sesión activa: OK");
+
+    const deletionStatus = await page.evaluate(() => ({
+      verified: accountDeletionStatusMessage(true, true),
+      incomplete: accountDeletionStatusMessage(true, false),
+      localFailure: accountDeletionStatusMessage(false, true)
+    }));
+    if (!deletionStatus.verified.includes("La cuenta se ha eliminado") ||
+        !deletionStatus.incomplete.includes("no se pudo verificar") ||
+        deletionStatus.incomplete.includes("Los datos locales asociados a esa cuenta se han borrado") ||
+        !deletionStatus.localFailure.includes("no se pudo limpiar")) {
+      throw new Error("La interfaz no distingue correctamente los resultados de eliminación: " + JSON.stringify(deletionStatus));
+    }
+    results.push("eliminación de cuenta: distingue verificación completa, incompleta y fallo de limpieza local: OK");
     const productionSource = await page.content();
     if (productionSource.includes("72a8eb13-5c35-4a00-b948-640e56d070b8") || productionSource.includes("cloudDiscardDeletedTestAccount")) {
       throw new Error("El frontend publicado aún contiene el UID o la limpieza automática de la cuenta de pruebas.");
