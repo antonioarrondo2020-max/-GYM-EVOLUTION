@@ -1474,4 +1474,11 @@ Object.assign(labels.de,{"Preferencia alimentaria:":"Ernährungsweise:","Omnívo
 Object.assign(labels.it,{"Preferencia alimentaria:":"Preferenza alimentare:","Omnívora":"Onnivora","Vegetariana":"Vegetariana","Vegana":"Vegana"});
 Object.assign(labels.pt,{"Preferencia alimentaria:":"Preferência alimentar:","Omnívora":"Omnívora","Vegetariana":"Vegetariana","Vegana":"Vegana"});
 
+Object.assign(labels.es,{"La cuenta de acceso se ha eliminado, pero no se pudo verificar que todos los registros asociados se hayan borrado en la nube. Contacta con soporte.":"La cuenta de acceso se ha eliminado, pero no se pudo verificar que todos los registros asociados se hayan borrado en la nube. Contacta con soporte."});
+Object.assign(labels.en,{"La cuenta de acceso se ha eliminado, pero no se pudo verificar que todos los registros asociados se hayan borrado en la nube. Contacta con soporte.":"Your sign-in account was deleted, but we couldn't verify that all associated cloud records were removed. Contact support."});
+Object.assign(labels.fr,{"La cuenta de acceso se ha eliminado, pero no se pudo verificar que todos los registros asociados se hayan borrado en la nube. Contacta con soporte.":"Le compte de connexion a été supprimé, mais nous n’avons pas pu vérifier la suppression de tous les enregistrements associés dans le cloud. Contactez l’assistance."});
+Object.assign(labels.de,{"La cuenta de acceso se ha eliminado, pero no se pudo verificar que todos los registros asociados se hayan borrado en la nube. Contacta con soporte.":"Das Anmeldekonto wurde gelöscht, aber wir konnten nicht überprüfen, ob alle zugehörigen Cloud-Datensätze entfernt wurden. Bitte wende dich an den Support."});
+Object.assign(labels.it,{"La cuenta de acceso se ha eliminado, pero no se pudo verificar que todos los registros asociados se hayan borrado en la nube. Contacta con soporte.":"L'account di accesso è stato eliminato, ma non è stato possibile verificare che tutti i record associati nel cloud siano stati rimossi. Contatta l'assistenza."});
+Object.assign(labels.pt,{"La cuenta de acceso se ha eliminado, pero no se pudo verificar que todos los registros asociados se hayan borrado en la nube. Contacta con soporte.":"A conta de acesso foi eliminada, mas não foi possível verificar se todos os registos associados na nuvem foram removidos. Contacta o suporte."});
+
 })();
