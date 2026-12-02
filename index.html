@@ -568,6 +568,7 @@ $("deleteAccountConfirm").onclick=async()=>{
   const {data:result,error:functionError}=await cloudClient.functions.invoke("delete-account",{body:{confirmation:"ELIMINAR CUENTA"}});
   if(functionError)throw new Error(functionError.message||tr("El servidor no pudo completar la eliminación."));
   if(!result?.success)throw new Error(result?.error||tr("El servidor no confirmó la eliminación."));
+  const serverCleanupVerified=result.cleanup_verified===true;
   if(cloudSaveTimer){clearTimeout(cloudSaveTimer);cloudSaveTimer=null}
   stopSessionTicker();
   try{await cloudClient.auth.signOut({scope:"local"})}catch(signOutError){console.warn("La cuenta ya se ha eliminado; no se pudo limpiar la sesión local:",signOutError)}
@@ -584,7 +585,7 @@ $("deleteAccountConfirm").onclick=async()=>{
   data=loadGuestLocalData();refreshAppDataViews();cloudRenderAuth();renderPlanCard();
   $("deleteAccountPanel").classList.add("hidden");
   $("deleteAccountPassword").value="";$("deleteAccountPhrase").value="";
-  cloudSetStatus(localCleanupSucceeded?tr("La cuenta se ha eliminado. Los datos locales asociados a esa cuenta se han borrado de este dispositivo."):tr("La cuenta se ha eliminado en el servidor, pero no se pudo limpiar todo el almacenamiento local. Revisa los datos guardados de este sitio en el navegador."));
+  cloudSetStatus(!localCleanupSucceeded?tr("La cuenta se ha eliminado en el servidor, pero no se pudo limpiar todo el almacenamiento local. Revisa los datos guardados de este sitio en el navegador."):serverCleanupVerified?tr("La cuenta se ha eliminado. Los datos locales asociados a esa cuenta se han borrado de este dispositivo."):tr("La cuenta de acceso se ha eliminado, pero no se pudo verificar que todos los registros asociados se hayan borrado en la nube. Contacta con soporte."));
  }catch(error){
   $("deleteAccountStatus").textContent=tr("No se ha confirmado la eliminación. Tus datos locales se han conservado.")+" "+String(error.message||error);
  }finally{button.disabled=false}
