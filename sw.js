@@ -1,4 +1,5 @@
 
+const GE_SW_BUILD_VERSION = "__GE_SW_BUILD_VERSION__";
 importScripts("./app-version.js");
 const CACHE = self.GE_APP_VERSION.cache;
 
