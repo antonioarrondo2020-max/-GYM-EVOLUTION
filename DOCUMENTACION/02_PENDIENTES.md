@@ -1,6 +1,6 @@
 # GYM EVOLUTION — Lista maestra de cierre
 
-Última actualización: 02/12/2026 · V7.12.3 publicada · Rama `main`
+Última actualización: 02/12/2026 · V7.12.4 publicada · Rama `main`
 
 Esta es la única lista maestra. No repetir pruebas ya superadas. Una revisión estática o una prueba con datos ficticios no se presenta como una prueba real de cuenta.
 
@@ -77,3 +77,10 @@ Comprobación de Auth del 29/11/2026: el proyecto contiene actualmente una sola 
 10. [ ] EVO AI externo: permanece aplazado; no enviar datos a un proveedor de IA hasta completar revisión.
 
 **Regla de cierre:** ningún documento legal se considerará definitivo ni la aplicación lista para lanzamiento público por el mero hecho de pasar las pruebas técnicas. La validación jurídica y las pruebas reales pendientes siguen siendo obligatorias.
+
+
+### Corrección adicional — V7.12.4
+- [x] El flujo de eliminación ahora comprueba `cleanup_verified` y distingue eliminación de Auth, verificación de registros y limpieza local.
+- [x] Aviso de verificación incompleta traducido a ES/EN/FR/DE/IT/PT.
+- [x] Confirmadas por consulta de solo lectura las tres FK con `ON DELETE CASCADE`.
+- [ ] Validar el nuevo flujo con una cuenta desechable, sin usar la cuenta principal.
