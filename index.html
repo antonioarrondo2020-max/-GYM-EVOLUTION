@@ -395,6 +395,7 @@ function renderNutritionResult(est){
 }
 function renderNutritionSettings(){
  const settings=data.nutritionSettings||(data.nutritionSettings={}),p=data.profile||{},old=data.nutritionEstimate,snap=old&&old.profileSnapshot;
+ $('nutritionDiet').value=['vegetarian','vegan'].includes(settings.diet)?settings.diet:'omnivore';
  const normalizeSex=v=>({male:"male",masculina:"male",hombre:"male",female:"female",femenina:"female",mujer:"female"}[String(v||"").trim().toLowerCase()]||"");
  const validActivity=v=>["1.2","1.375","1.55","1.725"].includes(String(v));
  const sex=normalizeSex(settings.sex)||normalizeSex(snap&&snap.sex)||"male";
