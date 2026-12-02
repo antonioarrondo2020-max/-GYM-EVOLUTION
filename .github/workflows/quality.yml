@@ -25,6 +25,8 @@ jobs:
         run: npm run build:version
       - name: Audit all six languages and app text
         run: node scripts/check-translations.cjs
+      - name: Audit cookies, trackers, storage and external scripts
+        run: node scripts/privacy-surface-audit.cjs
 
   browser-smoke:
     name: Real browser checks on mobile viewport
