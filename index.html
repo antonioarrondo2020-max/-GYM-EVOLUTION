@@ -26,8 +26,8 @@
 })();
 </script>
 <style>
-:root{--orange:#ff7900;--bg:#101010;--panel:#1c1c1c;--line:#353535;--muted:#aaa;--green:#79d99b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:env(safe-area-inset-bottom)}#startupGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:#101010;color:#f5f5f5;text-align:center;font-weight:800}.startup-brand{display:flex;flex-direction:column;align-items:center;gap:18px}.startup-mark{width:92px;height:92px;display:grid;place-items:center;border-radius:24px;background:#ff7900;color:#17100a;font-size:38px;font-weight:1000;letter-spacing:-3px;box-shadow:0 12px 42px #ff790033}.startup-wordmark{font-size:23px;font-weight:950;letter-spacing:1px}.startup-wordmark b{color:#ff7900}.startup-spinner{width:24px;height:24px;border:3px solid #444;border-top-color:#ff7900;border-radius:50%;animation:startup-spin .8s linear infinite}@keyframes startup-spin{to{transform:rotate(360deg)}}.app-ready #startupGate{display:none}
+:root{--orange:#b6ff00;--bg:#101010;--panel:#1c1c1c;--line:#353535;--muted:#aaa;--green:#79d99b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:env(safe-area-inset-bottom)}#startupGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:#101010;color:#f5f5f5;text-align:center;font-weight:800}.startup-brand{display:flex;flex-direction:column;align-items:center;gap:18px}.startup-mark{width:92px;height:92px;display:grid;place-items:center;border-radius:24px;background:#b6ff00;color:#17100a;font-size:38px;font-weight:1000;letter-spacing:-3px;box-shadow:0 12px 42px #b6ff0033}.startup-wordmark{font-size:23px;font-weight:950;letter-spacing:1px}.startup-wordmark b{color:#b6ff00}.startup-spinner{width:24px;height:24px;border:3px solid #444;border-top-color:#b6ff00;border-radius:50%;animation:startup-spin .8s linear infinite}@keyframes startup-spin{to{transform:rotate(360deg)}}.app-ready #startupGate{display:none}
 header{padding:16px max(14px,env(safe-area-inset-left));padding-top:calc(14px + env(safe-area-inset-top));background:#191919;position:sticky;top:0;border-bottom:1px solid var(--line);z-index:5}
 .brand{font-size:22px;font-weight:950;letter-spacing:1px}.brand b{color:var(--orange)}.tag{font-size:12px;color:var(--muted)}
 nav{display:flex;gap:7px;overflow:auto;margin-top:12px;padding-bottom:2px}button,.tab{background:#303030;color:white;border:0;border-radius:10px;padding:11px 13px;font-weight:750;cursor:pointer}.tab{white-space:nowrap}.tab.active,button.primary{background:var(--orange);color:#111}
@@ -35,7 +35,7 @@ main{max-width:760px;margin:auto;padding:14px 13px 60px}.hidden{display:none!imp
 h1{font-size:22px;margin:8px 0 14px}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:0 0 7px}p{color:#ccc;line-height:1.45}.muted{color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.field{margin:8px 0;min-width:0}label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
 input,select,textarea{width:100%;background:#101010;color:white;border:1px solid #444;border-radius:8px;padding:11px;font:inherit;min-width:0}textarea{min-height:76px;resize:vertical}
-.password-wrap{position:relative}.password-wrap input{padding-right:52px}.password-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);padding:7px 10px;background:transparent;color:#ff9a3d;font-size:19px;line-height:1;border-radius:7px}.password-toggle:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.password-wrap{position:relative}.password-wrap input{padding-right:52px}.password-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);padding:7px 10px;background:transparent;color:#caff4d;font-size:19px;line-height:1;border-radius:7px}.password-toggle:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .notice{border-left:3px solid var(--orange);background:#281b10;padding:11px;border-radius:7px;font-size:13px;color:#eee}
 .plan-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .plan-status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:850;background:#153323;color:#8ce5ad}
@@ -61,7 +61,7 @@ footer{text-align:center;color:#888;font-size:11px;padding:22px 0}
 </head>
 <body>
 <div id="startupGate" role="status" aria-live="polite" aria-label="Cargando GYM EVOLUTION"><div class="startup-brand"><div class="startup-mark">GE</div><div class="startup-wordmark">GYM <b>EVOLUTION</b></div><div class="startup-spinner" aria-hidden="true"></div></div></div>
-<header><div class="brand">GYM <b>EVOLUTION</b></div><div class="tag">Entrena con cabeza. Evoluciona cada semana. · {{version}}</div>
+<header><div class="brand">GYM <b>EVOLUTION</b></div><div class="tag">TU EVOLUCIÓN NO TIENE TECHO. · {{version}}</div>
 <nav id="nav">
 <button class="tab active" data-tab="home">Inicio</button><button class="tab" data-tab="routine">Rutina</button><button class="tab" data-tab="nutrition">Nutrición</button><button class="tab" data-tab="commander">EVO AI</button><button class="tab" data-tab="progress">Progreso</button><button class="tab" data-tab="profile">Perfil</button>
 </nav><div id="testModeBanner" class="test-banner hidden">MODO DE PRUEBAS ACTIVO · Los datos son ficticios y están separados de tu progreso real.</div></header>
