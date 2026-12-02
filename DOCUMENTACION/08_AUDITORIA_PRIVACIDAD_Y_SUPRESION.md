@@ -1,6 +1,6 @@
 # GYM EVOLUTION — Auditoría técnica de privacidad y supresión
 
-Última actualización: 02/12/2026 · V7.12.3 · Estado: implementación técnica revisada; validaciones reales pendientes.
+Última actualización: 02/12/2026 · V7.12.4 · Estado: implementación técnica revisada; validaciones reales pendientes.
 
 **Documento interno. No es una política de privacidad ni certifica por sí solo el cumplimiento RGPD/LSSI.**
 
@@ -101,3 +101,14 @@ El Security Advisor devuelve una única advertencia: `auth_leaked_password_prote
 - Política de privacidad, aviso legal y condiciones: siguen siendo borradores hasta la validación de la abogada.
 - Domicilio del titular: no se publica ni se inventa.
 - Eliminación: la Edge Function activa es v4 y verifica las tres tablas de aplicación; sigue pendiente una prueba destructiva con una cuenta desechable y la confirmación documental de retención del proveedor.
+
+
+## 9. Corrección del flujo de supresión — V7.12.4
+
+Se ha corregido el frontend para comprobar `cleanup_verified` devuelto por la Edge Function `delete-account`. Antes, el cliente comprobaba `success` pero no distinguía una eliminación de Auth exitosa de una verificación incompleta de las filas asociadas. Ahora:
+- La sesión y los datos locales de la cuenta se limpian tras confirmarse la eliminación de Auth.
+- Si la limpieza local falla, se informa de ese problema.
+- Si el servidor no puede verificar que las tres tablas estén vacías, la interfaz no presenta la operación como una eliminación totalmente verificada e indica que se contacte con soporte.
+- El nuevo mensaje está traducido a los seis idiomas.
+
+La base de datos confirma que las tres FK hacia `auth.users` tienen acción `ON DELETE CASCADE` (`confdeltype = c`). No se ha ejecutado ninguna eliminación real durante esta revisión. La prueba extremo a extremo con cuenta desechable sigue pendiente.
