@@ -31,6 +31,7 @@
   let reloading=false;
   let statusKey="notice";
   let buttonKey="update";
+  let lastBackgroundCheck=0;
 
   function refreshText(){
     const m=current();
@@ -90,6 +91,17 @@
     document.body.appendChild(notice);
     refreshText();
     window.addEventListener("gym-language-change",refreshText);
+    const backgroundCheck=async()=>{
+      if(document.visibilityState==="hidden"||!registration||Date.now()-lastBackgroundCheck<5*60*1000)return;
+      lastBackgroundCheck=Date.now();
+      try{
+        await registration.update();
+        if(registration.waiting&&navigator.serviceWorker.controller)show("notice");
+        else if(registration.installing)watchInstalling(registration.installing);
+      }catch(error){/* La app sigue funcionando con la versión instalada. */}
+    };
+    document.addEventListener("visibilitychange",backgroundCheck);
+    window.addEventListener("focus",backgroundCheck);
     update.addEventListener("click",checkForUpdate);
     later.addEventListener("click",hide);
     navigator.serviceWorker.addEventListener("controllerchange",()=>{
