@@ -84,3 +84,9 @@ Comprobación de Auth del 29/11/2026: el proyecto contiene actualmente una sola 
 - [x] Aviso de verificación incompleta traducido a ES/EN/FR/DE/IT/PT.
 - [x] Confirmadas por consulta de solo lectura las tres FK con `ON DELETE CASCADE`.
 - [ ] Validar el nuevo flujo con una cuenta desechable, sin usar la cuenta principal.
+
+
+## Documentación de privacidad preparada — 02/12/2026
+- [x] Creado `DOCUMENTACION/09_BORRADOR_POLITICA_PRIVACIDAD_ABOGADA.md`: borrador completo de trabajo con datos conocidos, categorías de datos, finalidades, bases jurídicas por validar, proveedores, transferencias, conservación, supresión, derechos, seguridad, EVO AI y cookies.
+- [ ] Revisión y aprobación de la abogada. El documento no se publica como política definitiva hasta cerrar todos los campos pendientes.
+- [ ] Completar inspección real de red/cookies y documentación de proveedores para sustituir las reservas técnicas.
