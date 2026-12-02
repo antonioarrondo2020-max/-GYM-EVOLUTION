@@ -1,6 +1,6 @@
 {
   "name": "gym-evolution",
-  "version": "7.12.1",
+  "version": "7.12.2",
   "private": true,
   "scripts": {
     "test:browser": "node scripts/browser-smoke.cjs",
