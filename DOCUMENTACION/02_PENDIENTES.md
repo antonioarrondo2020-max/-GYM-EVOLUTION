@@ -1,6 +1,6 @@
 # GYM EVOLUTION — Lista maestra de cierre
 
-Última actualización: 29/11/2026 · V7.9 publicada · Rama `main`
+Última actualización: 02/12/2026 · V7.12.3 publicada · Rama `main`
 
 Esta es la única lista maestra. No repetir pruebas ya superadas. Una revisión estática o una prueba con datos ficticios no se presenta como una prueba real de cuenta.
 
@@ -46,3 +46,34 @@ Comprobación de Auth del 29/11/2026: el proyecto contiene actualmente una sola 
 - No borrar datos reales, caché ni copias para forzar pruebas.
 - No pedir ni guardar contraseñas, tokens o claves privadas.
 - No afirmar cumplimiento RGPD/LSSI completo: esta auditoría técnica no sustituye la revisión jurídica.
+
+
+---
+
+## Revisión actualizada — 02/12/2026 · V7.12.3
+
+### Comprobado en la auditoría técnica
+- [x] Revisión estática de `index.html` y `sw.js`: no se detectan APIs de cookies ni integraciones conocidas de analítica/publicidad.
+- [x] Identificado `localStorage` como almacenamiento funcional que debe explicarse al usuario.
+- [x] Identificada la descarga de Supabase JS desde jsDelivr como conexión a tercero que debe documentarse.
+- [x] Confirmada la Edge Function `delete-account` activa v4, con `verify_jwt=true`, autenticación reciente, confirmación y comprobación de cascadas en las tres tablas.
+- [x] Confirmado RLS activado en `user_app_data`, `user_entitlements` y `user_roles`.
+- [x] Security Advisor revisado: queda una advertencia, `auth_leaked_password_protection`.
+
+### Cambios técnicos incorporados
+- [x] Añadido `scripts/privacy-surface-audit.cjs` para vigilar cookies, rastreadores, scripts externos, almacenamiento y claves privilegiadas.
+- [x] Añadido el control al workflow de calidad. **Pendiente de validar el resultado final del workflow antes de darlo por superado.**
+
+### Bloqueos que no se pueden resolver sin decisión o intervención externa
+1. [ ] Protección de contraseñas filtradas de Supabase: requiere Pro o superior según la documentación actual. No actualizar plan ni generar costes sin autorización. Verificar en Dashboard la longitud mínima y complejidad configuradas en servidor.
+2. [ ] jsDelivr: decidir con la abogada si se mantiene la dependencia externa o se sirve la biblioteca desde el propio alojamiento; documentar la conexión técnica y sus condiciones.
+3. [ ] Cookies: inspección de red real y análisis jurídico para decidir si existe obligación de política/banner. No instalar un banner sin identificar tecnologías que lo requieran.
+4. [ ] Datos del titular/domicilio: decisión jurídica pendiente; no publicar dirección privada ni inventar un domicilio.
+5. [ ] Bases jurídicas, artículo 9 RGPD, EIPD y plazos de conservación: decisión de la abogada.
+6. [ ] Contratos, subencargados, transferencias y retención de logs/backups de Supabase, GitHub y jsDelivr: recopilar documentación de cada proveedor y validación jurídica.
+7. [ ] Prueba real de dos cuentas y eliminación con cuenta desechable: requiere una identidad de prueba controlada; no utilizar la cuenta principal.
+8. [ ] Prueba real de entrenamiento y sincronización: pendiente del usuario, no sustituible por datos ficticios.
+9. [ ] Premium y pagos: permanecen bloqueados; no activar hasta tener documentación y autorización.
+10. [ ] EVO AI externo: permanece aplazado; no enviar datos a un proveedor de IA hasta completar revisión.
+
+**Regla de cierre:** ningún documento legal se considerará definitivo ni la aplicación lista para lanzamiento público por el mero hecho de pasar las pruebas técnicas. La validación jurídica y las pruebas reales pendientes siguen siendo obligatorias.
