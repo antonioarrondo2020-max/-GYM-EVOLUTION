@@ -322,7 +322,7 @@ function renderNutritionMenu(){
  const diet=["vegetarian","vegan"].includes(data.nutritionSettings?.diet)?data.nutritionSettings.diet:"omnivore";
  const templates=diet==="omnivore"?(nutritionRecipeTemplates[n]||nutritionRecipeTemplates[3]):(nutritionDietRecipeTemplates[diet][n]||nutritionDietRecipeTemplates[diet][3]);
  const swapKey=(mealIndex,itemIndex)=>n+":"+mealIndex+":"+itemIndex;
- const effectiveTemplates=templates.map((meal,mealIndex)=>({...meal,items:meal.items.map(([originalId,grams],itemIndex)=>{const choices=diet==="omnivore"?(nutritionSwapGroups[originalId]||[originalId]):[originalId],saved=data.nutritionSwaps[swapKey(mealIndex,itemIndex)],selected=choices.includes(saved)?saved:originalId;return [selected,grams]})}));
+ const effectiveTemplates=templates.map((meal,mealIndex)=>({...meal,items:meal.items.map(([originalId,grams],itemIndex)=>{const choices=diet==="omnivore"?(nutritionSwapGroups[originalId]||[originalId]):(nutritionDietSwapGroups[diet]?.[originalId]||[originalId]),saved=data.nutritionSwaps[swapKey(mealIndex,itemIndex)],selected=choices.includes(saved)?saved:originalId;return [selected,grams]})}));
  const savedNames=data.meals.length?data.meals.slice(0,n).map(x=>x.name):[];
  const fixed={p:0,c:0,f:0},protein={p:0,c:0,f:0},carb={p:0,c:0,f:0},fat={p:0,c:0,f:0};
  effectiveTemplates.forEach(meal=>meal.items.forEach(([id,g])=>{
