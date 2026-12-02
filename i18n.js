@@ -1467,4 +1467,11 @@ Object.assign(labels.fr,{"Abrir modo supervivencia":"Ouvrir le mode survie"});
 Object.assign(labels.de,{"Abrir modo supervivencia":"Überlebensmodus öffnen"});
 Object.assign(labels.it,{"Abrir modo supervivencia":"Apri modalità sopravvivenza"});
 Object.assign(labels.pt,{"Abrir modo supervivencia":"Abrir modo de sobrevivência"});
+Object.assign(labels.es,{"Preferencia alimentaria:":"Preferencia alimentaria:","Omnívora":"Omnívora","Vegetariana":"Vegetariana","Vegana":"Vegana"});
+Object.assign(labels.en,{"Preferencia alimentaria:":"Dietary preference:","Omnívora":"Omnivore","Vegetariana":"Vegetarian","Vegana":"Vegan"});
+Object.assign(labels.fr,{"Preferencia alimentaria:":"Préférence alimentaire :","Omnívora":"Omnivore","Vegetariana":"Végétarienne","Vegana":"Végétalienne"});
+Object.assign(labels.de,{"Preferencia alimentaria:":"Ernährungsweise:","Omnívora":"Mischkost","Vegetariana":"Vegetarisch","Vegana":"Vegan"});
+Object.assign(labels.it,{"Preferencia alimentaria:":"Preferenza alimentare:","Omnívora":"Onnivora","Vegetariana":"Vegetariana","Vegana":"Vegana"});
+Object.assign(labels.pt,{"Preferencia alimentaria:":"Preferência alimentar:","Omnívora":"Omnívora","Vegetariana":"Vegetariana","Vegana":"Vegana"});
+
 })();
