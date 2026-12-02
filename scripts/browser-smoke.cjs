@@ -36,6 +36,9 @@ const languages = [
     const startupGate = await page.evaluate(() => ({ modeDisabled: testMode === false, legacyFlagCleared: localStorage.getItem("ge_test_mode") === null, toolsHidden: document.querySelector("#testTools")?.classList.contains("hidden") === true }));
     if (!startupGate.modeDisabled || !startupGate.legacyFlagCleared || !startupGate.toolsHidden) throw new Error("El modo de pruebas se activó sin ADMIN al iniciar: " + JSON.stringify(startupGate));
     results.push("modo de pruebas: marca local manipulada no activa el modo y la herramienta queda oculta sin ADMIN: OK");
+    const swBuild = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "sw.js"), "utf8");
+    if (!swBuild.includes("GE_SW_BUILD_VERSION = \"" + require("../package.json").version + "\"")) throw new Error("La huella del Service Worker no coincide con package.json.");
+    results.push("Service Worker: huella de compilación coincide con la versión publicada: OK");
 
     await page.locator('button[data-tab="profile"]').click();
     await page.locator("#geLanguage").waitFor({ state: "visible", timeout: 15000 });
