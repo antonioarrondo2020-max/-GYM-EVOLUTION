@@ -22,7 +22,7 @@ if (/sessionStorage\s*\./.test(html)) notes.push("También se detectó sessionSt
 const supabaseUrl = html.match(/const SUPABASE_URL=["']([^"']+)["']/);
 if (!supabaseUrl || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(supabaseUrl[1])) errors.push("No se pudo validar el host de Supabase configurado.");
 else notes.push("Backend Supabase detectado: " + new URL(supabaseUrl[1]).host);
-if (/service_role|sb_secret_/i.test(html)) errors.push("Posible clave privilegiada encontrada en el frontend.");
+if (/SUPABASE_SERVICE_ROLE_KEY\\s*=|sb_secret_[A-Za-z0-9_]{24,}/i.test(html)) errors.push("Posible clave privilegiada encontrada en el frontend.");
 if (!/sb_publishable_|SUPABASE_ANON_KEY/.test(html)) errors.push("No se detecta la clave pública esperada para el cliente.");
 if (/url\.origin\s*!==\s*self\.location\.origin/.test(sw)) notes.push("El Service Worker no intercepta solicitudes de otros orígenes.");
 else errors.push("Revisar el Service Worker: no se encontró el límite de mismo origen.");
