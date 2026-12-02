@@ -74,7 +74,7 @@ footer{text-align:center;color:#888;font-size:11px;padding:22px 0}
 
 <section id="routine" class="hidden"><h1>Mi rutina</h1><div class="grid"><div class="field"><label>Día</label><select id="day"><option value="0">Torso A</option><option value="1">Pierna A</option><option value="2">Torso B</option><option value="3">Pierna B</option></select></div><div class="field"><label>Fase</label><select id="phase"><option value="2">Vuelta · 2 series</option><option value="3">Normal · 3 series</option></select></div></div><div class="notice" id="phaseText">Vuelta progresiva: 2 series y RIR 3–4.</div><div class="card"><h2>Sesión de entrenamiento</h2><div class="sessionbar"><strong id="sessionClock">00:00</strong><span class="mini" id="sessionStatus">Sesión sin iniciar</span></div><div class="row"><button class="primary" id="startSession">Comenzar entrenamiento</button><button id="finishSession" disabled>Finalizar y guardar</button></div></div><div id="exercises"></div></section>
 
-<section id="nutrition" class="hidden"><h1>Nutrición Evolution</h1><div class="card"><h2>Configura tus comidas</h2><p>Elige cuántas comidas quieres repartir durante el día. Puedes cambiarlo cuando quieras.</p><div class="field"><label>Comidas al día:</label><select id="mealCount"><option value="3">3 comidas</option><option value="4">4 comidas</option><option value="5">5 comidas</option></select></div><div id="meals"></div><button class="primary" id="saveMeals">Guardar alimentación</button><p class="muted" id="mealSaved"></p></div><div class="card"><h2>Calculadora de nutrición</h2><p>Estimación orientativa de energía y macronutrientes, con superávit moderado para ganar masa. No es una prescripción médica ni sustituye a un dietista-nutricionista.</p><div class="grid"><div class="field"><label>Fórmula fisiológica:</label><select id="calcSex"><option value="">Seleccionar</option><option value="male">Masculina</option><option value="female">Femenina</option></select></div><div class="field"><label>Actividad habitual:</label><select id="activity"><option value="1.2">Muy baja</option><option value="1.375">Ligera (1–3 días)</option><option value="1.55" selected>Moderada (3–5 días)</option><option value="1.725">Alta (6–7 días)</option></select></div></div><button class="primary" id="calcNutrition">Calcular mis objetivos</button><div id="nutritionResult" class="notice" style="margin-top:12px">Completa edad, altura y peso en tu perfil para calcular una estimación.</div></div><div class="card"><h2>Guía sencilla</h2><p>Incluye una fuente de proteína en cada comida, hidratos suficientes para entrenar y frutas/verduras a diario. Ajusta las cantidades según evolución del peso, hambre y rendimiento.</p><div class="notice">La calculadora de arriba estima tus calorías y macronutrientes. Usa el resultado como punto de partida y revisa tu evolución durante 2–3 semanas antes de ajustar. Esta guía es orientativa y no sustituye una valoración profesional.</div></div>
+<section id="nutrition" class="hidden"><h1>Nutrición Evolution</h1><div class="card"><h2>Configura tus comidas</h2><p>Elige cuántas comidas quieres repartir durante el día. Puedes cambiarlo cuando quieras.</p><div class="field"><label>"Preferencia alimentaria:"</label><select id="nutritionDiet"><option value="omnivore">Omnívora</option><option value="vegetarian">Vegetariana</option><option value="vegan">Vegana</option></select></div><div class="field"><label>Comidas al día:</label><select id="mealCount"><option value="3">3 comidas</option><option value="4">4 comidas</option><option value="5">5 comidas</option></select></div><div id="meals"></div><button class="primary" id="saveMeals">Guardar alimentación</button><p class="muted" id="mealSaved"></p></div><div class="card"><h2>Calculadora de nutrición</h2><p>Estimación orientativa de energía y macronutrientes, con superávit moderado para ganar masa. No es una prescripción médica ni sustituye a un dietista-nutricionista.</p><div class="grid"><div class="field"><label>Fórmula fisiológica:</label><select id="calcSex"><option value="">Seleccionar</option><option value="male">Masculina</option><option value="female">Femenina</option></select></div><div class="field"><label>Actividad habitual:</label><select id="activity"><option value="1.2">Muy baja</option><option value="1.375">Ligera (1–3 días)</option><option value="1.55" selected>Moderada (3–5 días)</option><option value="1.725">Alta (6–7 días)</option></select></div></div><button class="primary" id="calcNutrition">Calcular mis objetivos</button><div id="nutritionResult" class="notice" style="margin-top:12px">Completa edad, altura y peso en tu perfil para calcular una estimación.</div></div><div class="card"><h2>Guía sencilla</h2><p>Incluye una fuente de proteína en cada comida, hidratos suficientes para entrenar y frutas/verduras a diario. Ajusta las cantidades según evolución del peso, hambre y rendimiento.</p><div class="notice">La calculadora de arriba estima tus calorías y macronutrientes. Usa el resultado como punto de partida y revisa tu evolución durante 2–3 semanas antes de ajustar. Esta guía es orientativa y no sustituye una valoración profesional.</div></div>
 <div class="card"><h2>Menú orientativo y lista de compra</h2><p>Ejemplo práctico de un día con cantidades aproximadas. Puedes cambiar alimentos por las alternativas indicadas. Ajusta las raciones a tus objetivos y a tu hambre.</p><div id="nutritionPerMeal" class="notice" style="margin:10px 0">Calcula tus objetivos para ver el reparto por comida.</div><div id="nutritionMenu" class="mini"></div><h3 style="margin-top:14px">Lista de compra del día</h3><div id="nutritionShopping" class="notice"></div><button class="primary" id="copyNutritionList" style="margin-top:10px">Copiar lista de compra</button><p class="muted" id="nutritionCopyStatus"></p><p class="muted">Elige una sustitución en los selectores de cada comida para actualizar automáticamente las cantidades, los macros y la lista de compra. Las cantidades son orientativas.</p></div></section>
 
 <section id="commander" class="hidden"><h1>EVO AI COMMANDER</h1><div class="card"><span class="pill">VOZ DE COMANDANTE</span><span class="pill">MODO SUPERVIVENCIA</span><h2>Disciplina. Constancia. Evolución.</h2><p id="commanderGreeting">Comandante, tu misión empieza hoy. No necesitas hacerlo perfecto; necesitas cumplir el siguiente paso.</p><div class="row"><button class="primary" id="speak">▶ Escuchar mensaje</button><button id="stopSpeak">■ Silenciar</button></div><p class="muted">La voz utiliza las voces disponibles en tu dispositivo. La selección masculina depende de las voces instaladas.</p></div>
@@ -186,13 +186,18 @@ function mealDefaultsForCount(count){return mealDefaultsByCount[count]||mealDefa
 function localizedMealName(name,index,count){const defaults=mealDefaultsForCount(count||+ $("mealCount").value||3),canonical=defaults[index];return canonical&&(!name||mealDefaultsByCount[3].includes(name)||mealDefaultsByCount[4].includes(name)||mealDefaultsByCount[5].includes(name))?tr(canonical):name}
 function renderMeals(){let count=+ $("mealCount").value||3,defaults=mealDefaultsForCount(count),names=data.meals.length?data.meals.slice(0,count).map(x=>x.name):[];$("meals").innerHTML=Array.from({length:count},(_,i)=>{let base=names[i]||defaults[i]||"Comida "+(i+1);let display=localizedMealName(base,i,count);return `<div class="field"><label>Comida ${i+1}</label><input id="meal${i}" value="${escapeHtml(display)}" placeholder="Nombre de la comida"></div>`}).join("")}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("mealCount").onchange=()=>{renderMeals();renderNutritionMenu()};$("saveMeals").onclick=()=>{let n=+$("mealCount").value,defaults=mealDefaultsForCount(n);data.meals=Array.from({length:n},(_,i)=>{let base=defaults[i]||"Comida "+(i+1),value=$("meal"+i).value.trim();return {name:!value||value===tr(base)?base:value}});persist();renderNutritionMenu();$("mealSaved").textContent="Tu distribución de "+n+" comidas está guardada.";};
+$("mealCount").onchange=()=>{renderMeals();renderNutritionMenu()};$("nutritionDiet").onchange=()=>{data.nutritionSettings=data.nutritionSettings||{};data.nutritionSettings.diet=$("nutritionDiet").value;data.nutritionSwaps={};persist();renderNutritionMenu()};$("saveMeals").onclick=()=>{let n=+$("mealCount").value,defaults=mealDefaultsForCount(n);data.meals=Array.from({length:n},(_,i)=>{let base=defaults[i]||"Comida "+(i+1),value=$("meal"+i).value.trim();return {name:!value||value===tr(base)?base:value}});persist();renderNutritionMenu();$("mealSaved").textContent="Tu distribución de "+n+" comidas está guardada.";};
 const nutritionFoodDB={
  whey:{name:"Proteína whey",p:80,c:8,f:5,group:"protein",minPortion:15},
  creamRice:{name:"Crema de arroz (en seco)",p:7,c:80,f:1,group:"carb"},
  banana:{name:"Plátano",p:1.1,c:23,f:.3,group:"fixed"},
  milk:{name:"Leche entera",p:3.2,c:4.8,f:3.6,group:"protein",unit:"ml",step:10},
  almonds:{name:"Almendras",p:21,c:22,f:50,group:"fat"},
+ egg:{name:"Huevo",p:13,c:1.1,f:11,group:"protein",minPortion:100},
+ lentils:{name:"Lentejas cocidas",p:9,c:20,f:.4,group:"protein",minPortion:120},
+ chickpeas:{name:"Garbanzos cocidos",p:8.9,c:27.4,f:2.6,group:"protein",minPortion:120},
+ soyDrink:{name:"Bebida de soja sin azúcar",p:3.3,c:0.7,f:1.8,group:"protein",unit:"ml",step:10},
+ soyYogurt:{name:"Yogur de soja natural",p:4,c:2.5,f:2.3,group:"protein",minPortion:100},
  chicken:{name:"Pollo",p:23,c:0,f:1.5,group:"protein",minPortion:55},
  rice:{name:"Arroz (en seco)",p:7,c:80,f:.7,group:"carb"},
  vegetables:{name:"Verduras variadas",p:2,c:5,f:.3,group:"fixed"},
@@ -238,6 +243,48 @@ const nutritionRecipeTemplates={
   {name:"Cena",items:[["tuna",80],["potato",220],["vegetables",150],["oil",5]]}
  ]
 };
+const nutritionDietRecipeTemplates={
+ vegetarian:{
+  3:[
+   {name:"Desayuno",items:[["skyr",180],["oats",70],["banana",120],["milk",150],["almonds",12]]},
+   {name:"Comida",items:[["tofu",170],["rice",100],["vegetables",180],["apple",150],["avocado",40],["oil",6]]},
+   {name:"Cena",items:[["egg",120],["bread",90],["potato",220],["vegetables",150],["oil",6]]}
+  ],
+  4:[
+   {name:"Desayuno",items:[["skyr",150],["oats",60],["banana",100],["milk",120]]},
+   {name:"Media mañana",items:[["quark",150],["bread",60],["apple",120]]},
+   {name:"Comida",items:[["tofu",150],["rice",85],["vegetables",180],["avocado",35],["oil",5]]},
+   {name:"Cena",items:[["egg",120],["potato",240],["vegetables",160],["bread",35],["oil",5]]}
+  ],
+  5:[
+   {name:"Desayuno",items:[["skyr",130],["oats",55],["banana",100],["milk",100]]},
+   {name:"Media mañana",items:[["quark",120],["almonds",12],["pear",120]]},
+   {name:"Comida",items:[["tofu",130],["rice",75],["vegetables",160],["avocado",35],["oil",5]]},
+   {name:"Merienda",items:[["egg",100],["bread",55],["apple",100]]},
+   {name:"Cena",items:[["lentils",150],["potato",200],["vegetables",150],["oil",5]]}
+  ]
+ },
+ vegan:{
+  3:[
+   {name:"Desayuno",items:[["soyYogurt",220],["oats",75],["banana",120],["soyDrink",180],["almonds",12]]},
+   {name:"Comida",items:[["tofu",180],["rice",100],["vegetables",180],["apple",150],["avocado",40],["oil",6]]},
+   {name:"Cena",items:[["lentils",180],["bread",90],["potato",180],["vegetables",150],["oil",6]]}
+  ],
+  4:[
+   {name:"Desayuno",items:[["soyYogurt",180],["oats",60],["banana",100],["soyDrink",150]]},
+   {name:"Media mañana",items:[["chickpeas",120],["bread",55],["apple",120]]},
+   {name:"Comida",items:[["tofu",160],["rice",85],["vegetables",180],["avocado",35],["oil",5]]},
+   {name:"Cena",items:[["lentils",160],["potato",220],["vegetables",160],["bread",35],["oil",5]]}
+  ],
+  5:[
+   {name:"Desayuno",items:[["soyYogurt",150],["oats",55],["banana",100],["soyDrink",120]]},
+   {name:"Media mañana",items:[["chickpeas",100],["almonds",12],["pear",120]]},
+   {name:"Comida",items:[["tofu",140],["rice",75],["vegetables",160],["avocado",35],["oil",5]]},
+   {name:"Merienda",items:[["soyYogurt",120],["bread",50],["apple",100]]},
+   {name:"Cena",items:[["lentils",160],["potato",200],["vegetables",150],["oil",5]]}
+  ]
+ }
+};
 function solveNutritionScales(matrix,vector){
  const a=matrix.map((row,i)=>row.concat(vector[i]));
  for(let col=0;col<3;col++){
@@ -258,9 +305,9 @@ function renderNutritionMenu(){
   renderNutritionDistribution();
   return;
  }
- const templates=nutritionRecipeTemplates[n]||nutritionRecipeTemplates[3];
+ const diet=["vegetarian","vegan"].includes(data.nutritionSettings?.diet)?data.nutritionSettings.diet:"omnivore";\n const templates=diet==="omnivore"?(nutritionRecipeTemplates[n]||nutritionRecipeTemplates[3]):(nutritionDietRecipeTemplates[diet][n]||nutritionDietRecipeTemplates[diet][3]);
  const swapKey=(mealIndex,itemIndex)=>n+":"+mealIndex+":"+itemIndex;
- const effectiveTemplates=templates.map((meal,mealIndex)=>({...meal,items:meal.items.map(([originalId,grams],itemIndex)=>{const choices=nutritionSwapGroups[originalId]||[originalId],saved=data.nutritionSwaps[swapKey(mealIndex,itemIndex)],selected=choices.includes(saved)?saved:originalId;return [selected,grams]})}));
+ const effectiveTemplates=templates.map((meal,mealIndex)=>({...meal,items:meal.items.map(([originalId,grams],itemIndex)=>{const choices=diet==="omnivore"?(nutritionSwapGroups[originalId]||[originalId]):[originalId],saved=data.nutritionSwaps[swapKey(mealIndex,itemIndex)],selected=choices.includes(saved)?saved:originalId;return [selected,grams]})}));
  const savedNames=data.meals.length?data.meals.slice(0,n).map(x=>x.name):[];
  const fixed={p:0,c:0,f:0},protein={p:0,c:0,f:0},carb={p:0,c:0,f:0},fat={p:0,c:0,f:0};
  effectiveTemplates.forEach(meal=>meal.items.forEach(([id,g])=>{
@@ -289,7 +336,7 @@ function renderNutritionMenu(){
    const factor=grams/100,p=food.p*factor,c=food.c*factor,f=food.f*factor;
    mealTotals.p+=p;mealTotals.c+=c;mealTotals.f+=f;daily.p+=p;daily.c+=c;daily.f+=f;totals[id]=(totals[id]||0)+grams;
    const amount=food.unit==="ml"?grams+" ml":grams+" g";
-   const originalId=templates[i].items[itemIndex][0],choices=nutritionSwapGroups[originalId];
+   const originalId=templates[i].items[itemIndex][0],choices=diet==="omnivore"?nutritionSwapGroups[originalId]:null;
    const selector=choices?'<label class="mini">'+escapeHtml(tr("Cambiar alimento"))+'<select data-nutrition-slot="'+swapKey(i,itemIndex)+'" aria-label="'+escapeHtml(tr("Cambiar alimento"))+'">'+choices.map(choice=>'<option value="'+choice+'"'+(choice===id?' selected':'')+'>'+escapeHtml(tr(nutritionFoodDB[choice].name))+'</option>').join("")+'</select></label>':"";
    items.push('<div class="field"><span>'+escapeHtml(tr(food.name))+' <b>'+amount+'</b></span>'+selector+'</div>');
   });
@@ -538,7 +585,7 @@ $("loadTestData").onclick=()=>{if(!isVerifiedTester()||!testMode){alert(tr("Acti
 $("resetTestData").onclick=()=>{if(!isVerifiedTester()||!testMode)return;if(!confirm(tr("¿Poner a cero todos los datos de prueba? Tus datos reales no se modificarán.")))return;stopSessionTicker();data=blankData();persist();refreshAppDataViews();updateTestModeUI()};
 $("exitTestMode").onclick=()=>{if(!isVerifiedTester()||!testMode)return;if(!confirm(tr("¿Finalizar las pruebas y borrar los datos ficticios? Tus datos reales se conservarán.")))return;stopSessionTicker();localStorage.removeItem("ge_test_v1");localStorage.removeItem("ge_test_mode");testMode=false;data=loadCurrentLocalData();refreshAppDataViews();updateTestModeUI()};
 window.addEventListener("gym-language-change",()=>{renderMeals();renderNutritionResult(getValidNutritionEstimate());renderNutritionMenu();renderExercises();renderHistory();updateTestModeUI();});
-$("mealCount").value=String(data.meals.length||3);if(data.activeSession){if(!data.activeSession.id)data.activeSession.id=String(data.activeSession.startedAt||Date.now());$("day").value=String(data.activeSession.day??0);$("phase").value=String(data.activeSession.phase||2);$("phaseText").textContent=$("phase").value==="2"?"Vuelta progresiva: 2 series y RIR 3–4.":"Fase normal: 3 series y RIR 1–3."}renderProfile();renderDays();renderExercises();renderMeals();renderNutritionSettings();renderMeasures();renderChallenges();updateSessionUI();if(data.activeSession){sessionTicker=setInterval(updateSessionUI,1000)}if(testMode)persist();updateTestModeUI();Promise.race([cloudInit(),new Promise(resolve=>setTimeout(resolve,8000))]).finally(()=>document.body.classList.add("app-ready"));
+$("mealCount").value=String(data.meals.length||3);$("nutritionDiet").value=["vegetarian","vegan"].includes(data.nutritionSettings?.diet)?data.nutritionSettings.diet:"omnivore";if(data.activeSession){if(!data.activeSession.id)data.activeSession.id=String(data.activeSession.startedAt||Date.now());$("day").value=String(data.activeSession.day??0);$("phase").value=String(data.activeSession.phase||2);$("phaseText").textContent=$("phase").value==="2"?"Vuelta progresiva: 2 series y RIR 3–4.":"Fase normal: 3 series y RIR 1–3."}renderProfile();renderDays();renderExercises();renderMeals();renderNutritionSettings();renderMeasures();renderChallenges();updateSessionUI();if(data.activeSession){sessionTicker=setInterval(updateSessionUI,1000)}if(testMode)persist();updateTestModeUI();Promise.race([cloudInit(),new Promise(resolve=>setTimeout(resolve,8000))]).finally(()=>document.body.classList.add("app-ready"));
 
 </script>
 <script src="./app-version.js" defer></script>
