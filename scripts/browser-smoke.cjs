@@ -75,6 +75,7 @@ const languages = [
     if (!savedThree) throw new Error("La selección de 3 series no se guardó en los datos locales.");
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.body.classList.contains("app-ready"), null, { timeout: 30000 });
+    await page.waitForFunction(() => { try { const saved = JSON.parse(localStorage.getItem("ge_v5_guest") || "{}"); return Number(saved.routinePhase) === 3 && document.querySelector("#phase")?.value === "3"; } catch { return false; } }, null, { timeout: 15000 });
     await page.locator('button[data-tab="routine"]').click();
     const restoredThree = await page.locator("#phase").inputValue();
     const labelThree = await page.locator("#phaseText").innerText();
