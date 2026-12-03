@@ -1,8 +1,29 @@
 # GYM EVOLUTION — Borrador de política de privacidad para revisión jurídica
 
-**Versión de trabajo: 02/12/2026 · No publicar sin revisión y aprobación de la abogada.**
+**Versión de trabajo: 03/12/2026 · No publicar sin revisión y aprobación de la abogada.**
 
 Este documento es una base de redacción construida con la configuración técnica conocida de GYM EVOLUTION. No constituye asesoramiento jurídico ni una declaración de cumplimiento. Los campos marcados como **[CONFIRMAR]** o **[DECISIÓN JURÍDICA]** no deben completarse por suposición.
+
+## 0. Datos técnicos confirmados que pueden utilizarse en la versión informativa
+
+Los siguientes extremos se han contrastado con el repositorio y la configuración técnica documentada a 03/12/2026. Pueden servir como base de redacción, sujetos a que el titular confirme que siguen vigentes:
+
+- Nombre del servicio: **GYM EVOLUTION**.
+- Dirección web: **https://antonioarrondo2020-max.github.io/-GYM-EVOLUTION/**.
+- Canal de contacto facilitado para privacidad: **antonioarrondo91@hotmail.com**.
+- Titularidad prevista: persona física; la identidad legal completa y la dirección que deben publicarse siguen pendientes de confirmación.
+- Alojamiento web: **GitHub Pages**.
+- Servicio de autenticación y sincronización: **Supabase**, con el proyecto configurado en la región **West EU (Irlanda)**.
+- La aplicación carga la biblioteca cliente de Supabase desde **jsDelivr**.
+- La aplicación utiliza almacenamiento local del navegador/dispositivo para conservar datos funcionales; cuando la persona inicia sesión y usa la sincronización, determinados datos se guardan en la nube asociados a su cuenta.
+- La aplicación permite exportar una copia de seguridad en formato JSON.
+- Existe una opción de eliminación de cuenta desde la aplicación. La documentación técnica advierte que no elimina archivos exportados por la persona ni garantiza la purga inmediata de logs o copias de seguridad de los proveedores.
+- La revisión estática del código no encontró APIs de cookies ni integraciones conocidas de analítica o publicidad. Esto **no equivale** a una inspección completa de cookies, almacenamiento y tráfico de red en un navegador real.
+- La versión revisada utiliza respuestas locales programadas para EVO AI; no se ha identificado una integración de IA remota en el código inspeccionado. Esta afirmación deberá revisarse cada vez que se incorpore una nueva integración.
+
+Estos datos describen la configuración técnica observada, no determinan por sí solos quién es jurídicamente responsable, qué bases legales resultan aplicables, qué plazos deben fijarse ni si existe cumplimiento íntegro del RGPD o de la LSSI.
+
+
 
 ## 1. Responsable del tratamiento
 
@@ -114,7 +135,7 @@ No publicar un plazo numérico hasta obtener confirmación documental. La retenc
 
 ## 10. Supresión de cuenta y datos
 
-La aplicación incorpora un procedimiento de eliminación de cuenta que exige autenticación reciente y confirmación expresa. La función elimina la cuenta de autenticación y comprueba la ausencia de registros asociados en las tablas principales de la aplicación. La eliminación de la cuenta activa las relaciones de borrado en cascada configuradas en la base de datos.
+La aplicación incorpora un procedimiento técnico de eliminación de cuenta que exige autenticación reciente y confirmación expresa. El código de la función solicita la eliminación de la cuenta de autenticación y comprueba la ausencia de registros asociados en las tablas principales de la aplicación; la eliminación de la cuenta activa las relaciones de borrado en cascada configuradas en la base de datos. **La documentación técnica disponible no acredita todavía una prueba extremo a extremo reciente con una cuenta real desechable**, por lo que la política final deberá describir únicamente el resultado que se haya validado.
 
 La aplicación limpia las claves locales identificadas con la cuenta afectada cuando la operación remota se confirma. El sistema distingue si pudo verificar la eliminación de los registros en la nube.
 
