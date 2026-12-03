@@ -33,7 +33,8 @@ const languages = [
     if (versionState.generated !== expectedLabel || !versionState.header.includes(expectedLabel) || !versionState.footer.includes(expectedLabel)) {
       throw new Error("La versión generada no coincide con la versión visible: " + JSON.stringify(versionState) + "; esperada " + expectedLabel);
     }
-    const startupGate = await page.evaluate(() => ({ modeDisabled: testMode === false, legacyFlagCleared: localStorage.getItem("ge_test_mode") === null, toolsHidden: document.querySelector("#testTools")?.classList.contains("hidden") === true }));
+    const startupGateHandle = await page.waitForFunction(() => { const state = { modeDisabled: testMode === false, legacyFlagCleared: localStorage.getItem("ge_test_mode") === null, toolsHidden: document.querySelector("#testTools")?.classList.contains("hidden") === true }; return state.modeDisabled && state.legacyFlagCleared && state.toolsHidden ? state : false; }, null, { timeout: 30000 });
+    const startupGate = await startupGateHandle.jsonValue();
     if (!startupGate.modeDisabled || !startupGate.legacyFlagCleared || !startupGate.toolsHidden) throw new Error("El modo de pruebas se activó sin ADMIN al iniciar: " + JSON.stringify(startupGate));
     results.push("modo de pruebas: marca local manipulada no activa el modo y la herramienta queda oculta sin ADMIN: OK");
     const swBuild = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "sw.js"), "utf8");
