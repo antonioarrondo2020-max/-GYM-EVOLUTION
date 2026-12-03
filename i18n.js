@@ -88,7 +88,7 @@ const labels = {
 "Descarga una copia cada 7 días y guárdala fuera de este dispositivo.":"Download a backup every 7 days and store it somewhere other than this device.",
 "Última copia descargada: ":"Last backup downloaded: ",
 "No se pudo guardar el estado de sincronización en este dispositivo. La app intentará sincronizar de nuevo mientras siga abierta.":"The sync status could not be saved on this device. The app will try to sync again while it remains open.",
-"No se pudo registrar la sincronización pendiente en este dispositivo.":"The pending sync could not be recorded on this device.",,
+"No se pudo registrar la sincronización pendiente en este dispositivo.":"The pending sync could not be recorded on this device.",
 "Privacidad y protección de datos":"Privacy and data protection"
 
 },
@@ -158,7 +158,7 @@ const labels = {
 "Descarga una copia cada 7 días y guárdala fuera de este dispositivo.":"Téléchargez une sauvegarde tous les 7 jours et conservez-la ailleurs que sur cet appareil.",
 "Última copia descargada: ":"Dernière sauvegarde téléchargée : ",
 "No se pudo guardar el estado de sincronización en este dispositivo. La app intentará sincronizar de nuevo mientras siga abierta.":"L’état de synchronisation n’a pas pu être enregistré sur cet appareil. L’application réessaiera tant qu’elle restera ouverte.",
-"No se pudo registrar la sincronización pendiente en este dispositivo.":"La synchronisation en attente n’a pas pu être enregistrée sur cet appareil.",,
+"No se pudo registrar la sincronización pendiente en este dispositivo.":"La synchronisation en attente n’a pas pu être enregistrée sur cet appareil.",
 "Privacidad y protección de datos":"Confidentialité et protection des données"
 
 },
@@ -228,7 +228,7 @@ const labels = {
 "Descarga una copia cada 7 días y guárdala fuera de este dispositivo.":"Lade alle 7 Tage eine Sicherung herunter und speichere sie außerhalb dieses Geräts.",
 "Última copia descargada: ":"Letzte heruntergeladene Sicherung: ",
 "No se pudo guardar el estado de sincronización en este dispositivo. La app intentará sincronizar de nuevo mientras siga abierta.":"Der Synchronisierungsstatus konnte auf diesem Gerät nicht gespeichert werden. Die App versucht es erneut, solange sie geöffnet bleibt.",
-"No se pudo registrar la sincronización pendiente en este dispositivo.":"Die ausstehende Synchronisierung konnte auf diesem Gerät nicht gespeichert werden.",,
+"No se pudo registrar la sincronización pendiente en este dispositivo.":"Die ausstehende Synchronisierung konnte auf diesem Gerät nicht gespeichert werden.",
 "Privacidad y protección de datos":"Datenschutz und Schutz personenbezogener Daten"
 
 },
@@ -298,7 +298,7 @@ const labels = {
 "Descarga una copia cada 7 días y guárdala fuera de este dispositivo.":"Scarica una copia di backup ogni 7 giorni e conservala al di fuori di questo dispositivo.",
 "Última copia descargada: ":"Ultimo backup scaricato: ",
 "No se pudo guardar el estado de sincronización en este dispositivo. La app intentará sincronizar de nuevo mientras siga abierta.":"Non è stato possibile salvare lo stato di sincronizzazione su questo dispositivo. L’app riproverà finché resterà aperta.",
-"No se pudo registrar la sincronización pendiente en este dispositivo.":"Non è stato possibile registrare la sincronizzazione in sospeso su questo dispositivo.",,
+"No se pudo registrar la sincronización pendiente en este dispositivo.":"Non è stato possibile registrare la sincronizzazione in sospeso su questo dispositivo.",
 "Privacidad y protección de datos":"Privacy e protezione dei dati"
 
 },
