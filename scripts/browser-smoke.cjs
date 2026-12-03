@@ -67,6 +67,31 @@ const languages = [
     }
 
     await page.locator("#geLanguage").selectOption("es");
+
+    // Regression test: routine phase must survive a full reload using isolated guest storage.
+    await page.locator('button[data-tab="routine"]').click();
+    await page.locator("#phase").selectOption("3");
+    const savedThree = await page.evaluate(() => JSON.parse(localStorage.getItem("ge_v5_guest") || "{}").routinePhase === 3);
+    if (!savedThree) throw new Error("La selección de 3 series no se guardó en los datos locales.");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.body.classList.contains("app-ready"), null, { timeout: 30000 });
+    await page.locator('button[data-tab="routine"]').click();
+    const restoredThree = await page.locator("#phase").inputValue();
+    const labelThree = await page.locator("#phaseText").innerText();
+    const exerciseThree = await page.locator("#exercises").innerText();
+    if (restoredThree !== "3" || !labelThree.includes("3 series") || !exerciseThree.includes("3 series")) {
+      throw new Error("La fase Normal · 3 series no sobrevivió al refresco: selector=" + restoredThree + "; etiqueta=" + labelThree);
+    }
+    await page.locator("#phase").selectOption("2");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.body.classList.contains("app-ready"), null, { timeout: 30000 });
+    await page.locator('button[data-tab="routine"]').click();
+    const restoredTwo = await page.locator("#phase").inputValue();
+    if (restoredTwo !== "2" || !((await page.locator("#phaseText").innerText()).includes("2 series"))) {
+      throw new Error("La fase Vuelta · 2 series no sobrevivió al refresco: selector=" + restoredTwo);
+    }
+    results.push("rutina: 3 series y 2 series se guardan y restauran tras refrescar: OK");
+
     const privacy = await page.evaluate(() => {
       const keyA = "ge_v5_user_privacy-smoke-a";
       const keyB = "ge_v5_user_privacy-smoke-b";
