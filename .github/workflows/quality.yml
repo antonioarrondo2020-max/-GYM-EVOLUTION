@@ -57,9 +57,28 @@ jobs:
       - name: Test app startup, six languages and mobile layout
         run: npm run test:browser
 
+  service-worker-update:
+    name: End-to-end service worker update and offline recovery
+    needs: localization-and-syntax
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test dependency
+        run: npm install
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test previous-to-current update, activation, cache cleanup and offline recovery
+        run: npm run test:update
+
   deploy:
     name: Publish only after all quality checks pass
-    needs: [localization-and-syntax, browser-smoke]
+    needs: [localization-and-syntax, browser-smoke, service-worker-update]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     concurrency:

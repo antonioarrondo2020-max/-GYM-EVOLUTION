@@ -32,3 +32,6 @@ jobs:
         env:
           GYM_EVOLUTION_URL: https://antonioarrondo2020-max.github.io/-GYM-EVOLUTION/
         run: npm run test:browser
+
+      - name: Verify update mechanism in isolated two-release browser test
+        run: npm run test:update
