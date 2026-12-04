@@ -23,6 +23,7 @@ const languages = [
     const response = await page.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 60000 });
     if (!response || !response.ok()) throw new Error("La aplicación no responde correctamente: HTTP " + (response && response.status()));
     await page.waitForFunction(() => document.body.classList.contains("app-ready"), null, { timeout: 30000 });
+    await page.waitForFunction(() => window.GE_LOCAL_DATA_READY === true, null, { timeout: 45000 });
     const packageVersion = require("../package.json").version.split(".");
     const expectedLabel = "V" + packageVersion[0] + "." + packageVersion[1];
     const versionState = await page.evaluate(() => ({
