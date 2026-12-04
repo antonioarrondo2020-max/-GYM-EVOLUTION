@@ -56,8 +56,6 @@ jobs:
           exit 1
       - name: Test app startup, six languages and mobile layout
         run: npm run test:browser
-      - name: Test real service worker update lifecycle
-        run: npm run test:update
 
   service-worker-update:
     name: End-to-end service worker update and offline recovery
