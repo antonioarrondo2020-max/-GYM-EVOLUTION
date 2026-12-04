@@ -56,6 +56,36 @@ const languages = [
     }
     results.push("Service Worker: identidad y caché únicas por publicación: OK");
 
+    // Personal routines: create a plan, add a day and exercise, record it, finish, and verify persistence.
+    await page.locator('button[data-tab="routine"]').click();
+    await page.locator("#customRoutineName").fill("Mi rutina de prueba");
+    await page.locator("#createCustomRoutine").click();
+    await page.locator("#customDayName").fill("Día A");
+    await page.locator("#addCustomDay").click();
+    await page.locator("#customExerciseName").fill("Press personalizado");
+    await page.locator("#customMuscle").fill("Pecho");
+    await page.locator("#customTarget").fill("8–12");
+    await page.locator("#customEquipment").fill("Máquina");
+    await page.locator("#addCustomExercise").click();
+    const customRoutineState = await page.evaluate(() => JSON.parse(localStorage.getItem("ge_v5_guest") || "{}").customRoutines || []);
+    if (customRoutineState.length !== 1 || customRoutineState[0].days?.[0]?.e?.[0]?.[0] !== "Press personalizado") {
+      throw new Error("La rutina propia no se guardó correctamente: " + JSON.stringify(customRoutineState));
+    }
+    await page.locator("#startSession").click();
+    await page.locator("#kg0").fill("20");
+    await page.locator("#rp0").fill("10,10");
+    await page.locator("#ri0").selectOption("3");
+    await page.locator("#exercises .exercise button.primary").click();
+    const recordedCustomExercise = await page.evaluate(() => (JSON.parse(localStorage.getItem("ge_v5_guest") || "{}").history || []).some(x => x.exercise === "Press personalizado"));
+    if (!recordedCustomExercise) throw new Error("El ejercicio de una rutina propia no se registró.");
+    await page.locator("#finishSession").click();
+    const finishedCustomSession = await page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem("ge_v5_guest") || "{}");
+      return saved.sessions?.some(x => x.routineName === "Mi rutina de prueba" && x.day === "Día A");
+    });
+    if (!finishedCustomSession) throw new Error("La sesión de la rutina propia no se guardó.");
+    results.push("rutinas propias: crear, añadir ejercicios, registrar sesión y guardar: OK");
+
     await page.locator('button[data-tab="profile"]').click();
     await page.locator("#geLanguage").waitFor({ state: "visible", timeout: 15000 });
 
