@@ -78,7 +78,8 @@ const languages = [
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.body.classList.contains("app-ready"), null, { timeout: 30000 });
     await page.waitForFunction(() => window.GE_LOCAL_DATA_READY === true, null, { timeout: 45000 });
-    await page.waitForFunction(() => { try { const saved = JSON.parse(localStorage.getItem("ge_v5_guest") || "{}"); return Number(saved.routinePhase) === 3; } catch { return false; } }, null, { timeout: 45000 });
+    const reloadStorageState = await page.evaluate(() => { let saved = null; try { saved = JSON.parse(localStorage.getItem("ge_v5_guest") || "null"); } catch (error) { saved = { parseError: error.message }; } return { guestKeyPresent: localStorage.getItem("ge_v5_guest") !== null, routinePhase: saved?.routinePhase ?? null, syncOwner: localStorage.getItem("ge_cloud_sync_user"), testModeFlag: localStorage.getItem("ge_test_mode"), localDataReady: window.GE_LOCAL_DATA_READY === true, testMode: window.testMode ?? null, keys: Object.keys(localStorage).filter(key => key.startsWith("ge_v5")) }; });
+    if (Number(reloadStorageState.routinePhase) !== 3) throw new Error("La fase no está en ge_v5_guest después de recargar: " + JSON.stringify(reloadStorageState));
     await page.locator('button[data-tab="routine"]').click();
     await page.waitForFunction(() => document.querySelector("#phase")?.value === "3", null, { timeout: 15000 });
     const restoredThree = await page.locator("#phase").inputValue();
