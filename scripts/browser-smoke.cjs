@@ -39,8 +39,21 @@ const languages = [
     if (!startupGate.modeDisabled || !startupGate.legacyFlagCleared || !startupGate.toolsHidden) throw new Error("El modo de pruebas se activó sin ADMIN al iniciar: " + JSON.stringify(startupGate));
     results.push("modo de pruebas: marca local manipulada no activa el modo y la herramienta queda oculta sin ADMIN: OK");
     const swBuild = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "sw.js"), "utf8");
-    if (!swBuild.includes("GE_SW_BUILD_VERSION = \"" + require("../package.json").version + "\"")) throw new Error("La huella del Service Worker no coincide con package.json.");
-    results.push("Service Worker: huella de compilación coincide con la versión publicada: OK");
+    const generatedBuild = await page.evaluate(() => window.GE_APP_VERSION && ({
+      buildId: window.GE_APP_VERSION.buildId,
+      revision: window.GE_APP_VERSION.revision,
+      cache: window.GE_APP_VERSION.cache
+    }));
+    if (!generatedBuild || !generatedBuild.revision || !generatedBuild.buildId.endsWith("+" + generatedBuild.revision)) {
+      throw new Error("No se ha generado una identidad única para esta publicación: " + JSON.stringify(generatedBuild));
+    }
+    if (!swBuild.includes('GE_SW_BUILD_VERSION = "' + generatedBuild.buildId + '"')) {
+      throw new Error("La huella del Service Worker no coincide con el identificador de esta publicación.");
+    }
+    if (!generatedBuild.cache.includes(generatedBuild.revision)) {
+      throw new Error("La caché del Service Worker no cambia entre publicaciones: " + generatedBuild.cache);
+    }
+    results.push("Service Worker: identidad y caché únicas por publicación: OK");
 
     await page.locator('button[data-tab="profile"]').click();
     await page.locator("#geLanguage").waitFor({ state: "visible", timeout: 15000 });
