@@ -501,7 +501,7 @@ $("importFile").onchange=async e=>{
  finally{e.target.value=""}
 };
 $("clear").onclick=()=>{if(confirm(tr("¿Borrar solo los registros de ejercicios? Se conservarán las sesiones, rutinas, perfil, nutrición, peso, medidas y retos."))){data.history=[];persist();renderHistory();renderExercises()}};
-function refreshAppDataViews(){$("phase").value=String(data.activeSession?.phase??data.routinePhase??2);$("phaseText").textContent=$("phase").value==="2"?"Vuelta progresiva: 2 series y RIR 3–4.":"Fase normal: 3 series y RIR 1–3.";renderProfile();renderDays();renderExercises();renderMeals();renderNutritionSettings();renderNutritionMenu();renderMeasures();renderChallenges();renderHistory();updateSessionUI();if(data.activeSession&&!sessionTicker)sessionTicker=setInterval(updateSessionUI,1000);else if(!data.activeSession)stopSessionTicker()}
+function refreshAppDataViews(){$("phase").value=String(data.activeSession?.phase??data.routinePhase??2);$("phaseText").textContent=$("phase").value==="2"?"Vuelta progresiva: 2 series y RIR 3–4.":"Fase normal: 3 series y RIR 1–3.";if(data.activeSession?.routineId)$("routineSource").value=data.activeSession.routineId;refreshRoutineSource();renderProfile();renderDays();renderExercises();renderMeals();renderNutritionSettings();renderNutritionMenu();renderMeasures();renderChallenges();renderHistory();updateSessionUI();if(data.activeSession&&!sessionTicker)sessionTicker=setInterval(updateSessionUI,1000);else if(!data.activeSession)stopSessionTicker()}
 
 /* Supabase Cloud Sync. The publishable/anon key is public by design; never put service_role here. */
 const SUPABASE_URL="https://trqeezjhdsoazeakouft.supabase.co";
