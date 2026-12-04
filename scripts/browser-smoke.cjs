@@ -17,7 +17,7 @@ const languages = [
   const errors = [];
   const results = [];
   try {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, serviceWorkers: "block" });
     page.on("pageerror", error => errors.push(error.message));
     await page.addInitScript(() => localStorage.setItem("ge_test_mode", "1"));
     const response = await page.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 60000 });
