@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "test:browser": "node scripts/browser-smoke.cjs",
+    "test:update": "node scripts/service-worker-update-smoke.cjs",
     "build:version": "node scripts/generate-version.cjs"
   },
   "devDependencies": {
