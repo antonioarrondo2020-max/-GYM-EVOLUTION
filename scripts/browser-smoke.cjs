@@ -112,6 +112,29 @@ const languages = [
       results.push(language.code + ": OK");
     }
 
+    await page.locator('button[data-tab="routine"]').click();
+    const routinePlaceholderExpectations = {
+      es: ["Ej. Lunes · Torso", "Ej. Press de pecho", "Ej. Pecho"],
+      en: ["E.g. Monday · Upper body", "E.g. Chest press", "E.g. Chest"],
+      fr: ["Ex. Lundi · Haut du corps", "Ex. Presse pectorale", "Ex. Pectoraux"],
+      de: ["z. B. Montag · Oberkörper", "z. B. Brustpresse", "z. B. Brust"],
+      it: ["Es. Lunedì · Parte superiore", "Es. Pressa per pettorali", "Es. Pettorali"],
+      pt: ["Ex.: Segunda-feira · Tronco", "Ex.: Press de peito", "Ex.: Peitorais"]
+    };
+    for (const language of languages) {
+      await page.locator("#geLanguage").selectOption(language.code);
+      await page.waitForFunction(code => window.GymI18n?.language === code, language.code, { timeout: 10000 });
+      const placeholders = await page.evaluate(() => [
+        document.querySelector("#customDayName")?.placeholder,
+        document.querySelector("#customExerciseName")?.placeholder,
+        document.querySelector("#customMuscle")?.placeholder
+      ]);
+      if (JSON.stringify(placeholders) !== JSON.stringify(routinePlaceholderExpectations[language.code])) {
+        throw new Error(language.code + ": ejemplos de rutinas sin traducir correctamente. Esperado " + JSON.stringify(routinePlaceholderExpectations[language.code]) + "; recibido " + JSON.stringify(placeholders));
+      }
+    }
+    results.push("rutinas propias: tres ejemplos de campos traducidos correctamente en los seis idiomas: OK");
+
     await page.locator("#geLanguage").selectOption("es");
 
     // Regression test: routine phase must survive a full reload using isolated guest storage.
