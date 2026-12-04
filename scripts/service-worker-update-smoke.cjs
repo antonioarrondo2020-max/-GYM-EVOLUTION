@@ -52,6 +52,9 @@ const server = http.createServer((req, res) => {
 
     await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null, null, { timeout: 30000 });
+    // The production update manager intentionally reloads once when the first worker takes control.
+    // Wait for that initial-install reload to finish before beginning the upgrade scenario.
+    await page.waitForFunction(() => performance.getEntriesByType("navigation")[0]?.type === "reload", null, { timeout: 15000 });
     const firstCache = await page.evaluate(async () => (await caches.keys()).filter(key => key.startsWith("gym-evolution-update-test-")));
     if (!firstCache.includes("gym-evolution-update-test-1")) throw new Error("No se creó la caché inicial: " + JSON.stringify(firstCache));
 
