@@ -122,7 +122,7 @@ const languages = [
       pt: ["Ex.: Segunda-feira · Tronco", "Ex.: Press de peito", "Ex.: Peitorais"]
     };
     for (const language of languages) {
-      await page.locator("#geLanguage").selectOption(language.code);
+      await page.locator("#geLanguage").evaluate((select, code) => { select.value = code; select.dispatchEvent(new Event("change", { bubbles: true })); }, language.code);
       await page.waitForFunction(code => window.GymI18n?.language === code, language.code, { timeout: 10000 });
       const placeholders = await page.evaluate(() => [
         document.querySelector("#customDayName")?.placeholder,
