@@ -19,7 +19,15 @@ const languages = [
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
     page.on("pageerror", error => errors.push(error.message));
-    await page.addInitScript(() => localStorage.setItem("ge_test_mode", "1"));
+    await page.addInitScript(() => {
+      const originalSetItem = Storage.prototype.setItem;
+      Storage.prototype.setItem = function(key, value) {
+        if (key === "ge_v5_guest") console.info("[GE_GUEST_WRITE]", JSON.stringify(value), new Error().stack);
+        return originalSetItem.call(this, key, value);
+      };
+      localStorage.setItem("ge_test_mode", "1");
+    });
+    page.on("console", message => { if (message.text().includes("[GE_GUEST_WRITE]")) console.log(message.text()); });
     const response = await page.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 60000 });
     if (!response || !response.ok()) throw new Error("La aplicación no responde correctamente: HTTP " + (response && response.status()));
     await page.waitForFunction(() => document.body.classList.contains("app-ready"), null, { timeout: 30000 });
