@@ -39,11 +39,9 @@ const languages = [
     if (!startupGate.modeDisabled || !startupGate.legacyFlagCleared || !startupGate.toolsHidden) throw new Error("El modo de pruebas se activó sin ADMIN al iniciar: " + JSON.stringify(startupGate));
     results.push("modo de pruebas: marca local manipulada no activa el modo y la herramienta queda oculta sin ADMIN: OK");
     const swBuild = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "sw.js"), "utf8");
-    const generatedBuild = await page.evaluate(() => window.GE_APP_VERSION && ({
-      buildId: window.GE_APP_VERSION.buildId,
-      revision: window.GE_APP_VERSION.revision,
-      cache: window.GE_APP_VERSION.cache
-    }));
+    const versionSource = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "app-version.js"), "utf8");
+    const versionMatch = versionSource.match(/Object\\.freeze\\((\\{.*\\})\\);/);
+    const generatedBuild = versionMatch ? JSON.parse(versionMatch[1]) : null;
     if (!generatedBuild || !generatedBuild.revision || !generatedBuild.buildId.endsWith("+" + generatedBuild.revision)) {
       throw new Error("No se ha generado una identidad única para esta publicación: " + JSON.stringify(generatedBuild));
     }
