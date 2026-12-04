@@ -40,8 +40,11 @@ const languages = [
     results.push("modo de pruebas: marca local manipulada no activa el modo y la herramienta queda oculta sin ADMIN: OK");
     const swBuild = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "sw.js"), "utf8");
     const versionSource = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "app-version.js"), "utf8");
-    const versionMatch = versionSource.match(/Object\\.freeze\\((\\{.*\\})\\);/);
-    const generatedBuild = versionMatch ? JSON.parse(versionMatch[1]) : null;
+    const versionStart = versionSource.indexOf("Object.freeze(");
+    const versionEnd = versionSource.lastIndexOf(");");
+    const generatedBuild = versionStart >= 0 && versionEnd > versionStart
+      ? JSON.parse(versionSource.slice(versionStart + "Object.freeze(".length, versionEnd))
+      : null;
     if (!generatedBuild || !generatedBuild.revision || !generatedBuild.buildId.endsWith("+" + generatedBuild.revision)) {
       throw new Error("No se ha generado una identidad única para esta publicación: " + JSON.stringify(generatedBuild));
     }
