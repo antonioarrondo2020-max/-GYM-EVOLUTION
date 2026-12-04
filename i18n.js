@@ -1493,4 +1493,11 @@ Object.assign(labels.fr,{"Ej. Torso y pierna":"Ex. Haut et bas du corps"});
 Object.assign(labels.de,{"Ej. Torso y pierna":"z. B. Ober- und Unterkörper"});
 Object.assign(labels.it,{"Ej. Torso y pierna":"Es. Parte superiore e inferiore"});
 Object.assign(labels.pt,{"Ej. Torso y pierna":"Ex.: Tronco e pernas"});
+
+Object.assign(labels.es,{"Ej. Lunes · Torso":"Ej. Lunes · Torso","Ej. Press de pecho":"Ej. Press de pecho","Ej. Pecho":"Ej. Pecho"});
+Object.assign(labels.en,{"Ej. Lunes · Torso":"E.g. Monday · Upper body","Ej. Press de pecho":"E.g. Chest press","Ej. Pecho":"E.g. Chest"});
+Object.assign(labels.fr,{"Ej. Lunes · Torso":"Ex. Lundi · Haut du corps","Ej. Press de pecho":"Ex. Presse pectorale","Ej. Pecho":"Ex. Pectoraux"});
+Object.assign(labels.de,{"Ej. Lunes · Torso":"z. B. Montag · Oberkörper","Ej. Press de pecho":"z. B. Brustpresse","Ej. Pecho":"z. B. Brust"});
+Object.assign(labels.it,{"Ej. Lunes · Torso":"Es. Lunedì · Parte superiore","Ej. Press de pecho":"Es. Pressa per pettorali","Ej. Pecho":"Es. Pettorali"});
+Object.assign(labels.pt,{"Ej. Lunes · Torso":"Ex.: Segunda-feira · Tronco","Ej. Press de pecho":"Ex.: Press de peito","Ej. Pecho":"Ex.: Peitorais"});
 })();
