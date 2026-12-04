@@ -135,7 +135,8 @@ const languages = [
     }
     results.push("rutinas propias: tres ejemplos de campos traducidos correctamente en los seis idiomas: OK");
 
-    await page.locator("#geLanguage").selectOption("es");
+    await page.locator("#geLanguage").evaluate((select, code) => { select.value = code; select.dispatchEvent(new Event("change", { bubbles: true })); }, "es");
+    await page.waitForFunction(() => window.GymI18n?.language === "es", null, { timeout: 10000 });
 
     // Regression test: routine phase must survive a full reload using isolated guest storage.
     await page.locator('button[data-tab="routine"]').click();
